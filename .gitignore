@@ -1,0 +1,17 @@
+/node_modules/
+/.next/
+/out/
+/coverage/
+
+.env*
+!/.env.example
+
+*.log
+/.cache/
+/.tmp/
+/tmp/
+*.tmp
+*.swp
+
+/next-env.d.ts
+*.tsbuildinfo

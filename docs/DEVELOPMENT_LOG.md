@@ -1,0 +1,81 @@
+# Development log
+
+## December 7, 2026 — M01 documentation foundation
+
+### Setup verified locally
+
+- The Git workspace is `C:\SumiTech\sumitech-tms`. At inspection, the workspace contained only Git metadata and the local `main` branch had no commits. Git reported the configured `origin/main` upstream as gone locally.
+- The configured `origin` matched `scolak239/sumitech-tms`.
+
+| Tool | Command | Observed version |
+| --- | --- | --- |
+| Git | `git --version` | 2.55.0 (Windows build 2.55.0.windows.3) |
+| Node.js | `node --version` | 24.18.0 |
+| npm | `npm.cmd --version` | 11.16.0 |
+| Visual Studio Code | `code.cmd --version` | 1.148.0 |
+
+The Visual Studio Code CLI returned its version and emitted a Crashpad access-denied diagnostic. The temporary diagnostic file was removed. The owner reported that PowerShell blocks `npm.ps1`. The documented workaround is to use `npm.cmd` and `npx.cmd` when needed while retaining the existing execution policy.
+
+### Setup reported by the owner
+
+- The private GitHub repository was created and cloned locally.
+- A GitHub Kanban Project Board and the M01 milestone were created.
+
+The local Git check verified the origin configuration. Repository visibility, the Project Board, and the remote milestone are recorded from the owner brief.
+
+### Work completed
+
+- Created the project overview, permanent AI development instructions, product vision, requirements, architecture, roadmap, security, development log, funding framework, and decision record.
+- Recorded the product and budget constraints, proposed frontend and backend architecture, and outstanding product and design questions.
+
+### Documentation verification
+
+- Checked all ten Markdown files for UTF-8 decoding, headings, table structure, and whitespace. Checked 25 relative links and anchors and verified the M01 to M14 roadmap entries in order.
+- Git status showed only the ten untracked documentation files on `main`. This stage had no application test suite.
+
+### Next task for owner approval
+
+Review the documentation and agree on the M02 application shell scope and acceptance criteria before authorizing any application setup.
+
+## December 7, 2026 — M01 application foundation
+
+### Work completed
+
+- Initialized Next.js App Router in the existing repository root with React, strict TypeScript, Tailwind CSS, ESLint, npm, the `src/` directory, and the `@/*` import alias.
+- Added the temporary development landing page, `package-lock.json`, Git ignore rules, and a credential-free `.env.example`. Created the requested local directories for shared components, features, libraries, types, and public assets.
+- Recorded the owner's frontend and modular monolith approvals and the proposed backend decisions. M01 covers initialization and local verification. M02 covers the application shell, dashboard, navigation, UI design, and shadcn/ui installation.
+- Restored the original `AGENTS.md` after the first dev launch appended framework-generated notes. Configured Next.js to keep agent documentation under project ownership and verified the restored file after restarting development mode.
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| npm installation and `npm.cmd ls --depth=0` | Installed the declared dependencies. The lockfile matches their stable versions. npm reported zero vulnerabilities. |
+| `npm.cmd run lint` | Passed with zero warnings using ESLint 10 and the official Next.js and TypeScript rule sets. |
+| `npm.cmd run typecheck` | Passed after generating route types. Strict mode and checking dependency declarations were verified. |
+| `npm.cmd run build` | Passed and prerendered the home page. |
+| `npm.cmd run dev` and HTTP checks | The home page and compiled Tailwind stylesheet returned HTTP 200 on localhost. The page contained all four requested labels. The test server was stopped afterward. |
+| Repository inspection | Verified the directory structure, Markdown links, all 14 milestones, and all seven open product questions. Reviewed Git status and ignored files. |
+
+The verified stack used Node.js 24.18.0, npm 11.16.0, Next.js 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, and ESLint 10.16.0. Windows Application Control blocked native SWC in this workspace. The successful Next.js checks used Webpack and Next.js's official SWC WebAssembly fallback. See the [Windows compiler setup notes](../README.md#windows-compiler-fallback).
+
+## December 7, 2026 — M01 final quality assurance
+
+The owner reported successfully opening and visually verifying the development landing page at `http://localhost:3000`.
+
+- Reviewed all ten project documents against the implementation. Verified 27 local links and anchors, all 14 roadmap milestones, and all seven open product questions. The decision record separates six confirmed decisions from three proposed backend decisions.
+- Verified all 15 originally approved AI development rules and matched the recorded post-restoration `AGENTS.md` hash. The earlier 18-line removal comprised nine lines of generated Next.js agent guidance, seven lines of generated upgrade reminders, and two separating blank lines. The project configuration disables those two generators.
+- Reviewed all application source and configuration files. Verified the three runtime and eleven development dependencies against the installed versions and lockfile, including registry provenance and integrity metadata for the resolved tarballs. The application uses strict TypeScript with declaration checking. The only configured experimental option is `agentUpgrade: false`.
+- Reviewed the 21 initial-commit candidates for secrets, sensitive business data, and third-party source or assets. The credential-pattern scan had zero matches. `.env.example` contains comments only. Git ignore checks cover dependencies, generated builds and types, environment files, logs, coverage, caches, and temporary files.
+
+| Check | Result |
+| --- | --- |
+| `npm.cmd run lint` | Exit 0 with zero warnings. |
+| `npm.cmd run typecheck` | Exit 0 after route type generation. |
+| `npm.cmd run build` | Exit 0. The root route was prerendered. |
+| `npm.cmd audit --include=dev --json` | Exit 0 with zero known vulnerabilities across 232 dependency entries. The initial sandboxed registry request failed. The approved registry retry succeeded. |
+| Git status, ignore, and whitespace checks | Passed. All 21 commit candidates were checked directly because the local branch has no commits or staged files. |
+
+Webpack and the official SWC WebAssembly fallback supported the type and build checks when Windows Application Control blocked native SWC. The validation used the existing local installation.
+
+**Local M01 acceptance passed. Ready for initial commit pending owner approval.** The current branch is `main` and the configured origin is `scolak239/sumitech-tms`. Git reports its upstream tracking ref as absent locally. The initial commit, push, and Git synchronization remain pending.
