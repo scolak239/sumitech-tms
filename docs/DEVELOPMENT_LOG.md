@@ -79,3 +79,11 @@ The owner reported successfully opening and visually verifying the development l
 Webpack and the official SWC WebAssembly fallback supported the type and build checks when Windows Application Control blocked native SWC. The validation used the existing local installation.
 
 **Local M01 acceptance passed. Ready for initial commit pending owner approval.** The current branch is `main` and the configured origin is `scolak239/sumitech-tms`. Git reports its upstream tracking ref as absent locally. The initial commit, push, and Git synchronization remain pending.
+
+## December 7, 2026 — M01 completion and repository synchronization
+
+- Created initial commit `04afcc7440a044da6ac1b130c21cbd82ce31f1be` with the 21 approved M01 files. The commit message was `feat: initialize SumiTech TMS project foundation`.
+- Pushed the initial commit to `origin/main` and established upstream tracking for local `main`. Verified that GitHub and local Git reported the same commit hash and that the working tree was clean after the push. [SumiTech TMS repository](https://github.com/scolak239/sumitech-tms)
+- Completed M01 acceptance on December 7, 2026. The approved documentation and AI development rules, Next.js foundation, temporary landing page, dependency lockfile, and repository hygiene were verified. The owner visually verified the page. ESLint, strict TypeScript checking, and the production build passed, and the npm audit reported zero known vulnerabilities at the time of review.
+- Windows Application Control blocks the native SWC binary in this workspace. The verified development and build workflow uses Webpack and Next.js's official SWC WebAssembly fallback. [Windows compiler setup notes](../README.md#windows-compiler-fallback)
+- The next milestone is **M02 - Application Shell & UI Design**.
