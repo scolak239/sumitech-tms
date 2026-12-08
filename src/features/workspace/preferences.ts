@@ -52,6 +52,10 @@ function browserPreference<Value extends string>(key: string, normalize: (value:
 const workspace = browserPreference("sumitech-demo-workspace", (id) => getDemoWorkspace(id).id);
 const sidebar = browserPreference("sumitech-sidebar", (value) => value === "collapsed" ? "collapsed" : "expanded");
 
+export function getActiveDemoWorkspace() {
+  return getDemoWorkspace(workspace.getSnapshot());
+}
+
 export function useDemoWorkspace() {
   const id = useSyncExternalStore(workspace.subscribe, workspace.getSnapshot, workspace.getServerSnapshot);
   return [getDemoWorkspace(id), workspace.set] as const;

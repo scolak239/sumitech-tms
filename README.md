@@ -25,7 +25,7 @@ M02.1B documents protected environments, backup and recovery, safe record deleti
 
 The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** delivered shared UI primitives, persistent theme and density preferences, and the development Component Showcase. The owner accepted the rendered desktop light and dark direction as the design foundation. [Design system](docs/DESIGN_SYSTEM.md)
 
-**M02.3 — Application Shell & Navigation** is complete. It delivers the responsive customer workspace, a shared route registry, and three synthetic companies whose navigation varies by capability. Module destinations are previews. The owner approved the shell, navigation hierarchy, and final workspace and profile menus. **M02.4 — Global Command Center** is the next implementation task and awaits separate owner authorization. [Navigation](docs/NAVIGATION.md#m023-shell-and-routes) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
+**M02.3 — Application Shell & Navigation** delivered the approved responsive shell, shared route registry, and three synthetic companies whose navigation varies by capability. **M02.4 — Global Command Center** is complete and owner-approved, including local search for eligible pages and display preferences, workspace-scoped recent destinations, and typo tolerance. **M02.5 — Dashboard** is the next implementation task and awaits separate owner authorization. [Navigation](docs/NAVIGATION.md#global-command-center) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
 
 The Manage Orders navigation, order workflows, and dashboard requirements are documented for future stages. [Order and dashboard delivery](docs/ROADMAP.md#order-and-dashboard-delivery)
 
@@ -40,13 +40,16 @@ npm.cmd run dev
 
 Open the [workspace dashboard](http://localhost:3000/workspace) to review the application shell. Select a demo company to see how its navigation changes. The [landing page](http://localhost:3000) also links to the [Component Showcase](http://localhost:3000/dev/components) in development. The showcase uses synthetic transport records and returns 404 in production. Use the local URL printed by Next.js if the port differs.
 
+Select **Search workspace**, or press `Ctrl+K` on Windows and Linux or `Cmd+K` on macOS. Try `new load`, `waiting orders`, or `theme`. Switch from Demo Transport to Demo Logistics and search `accounting` to see capability filtering. [Search behavior](docs/NAVIGATION.md#m024-local-search)
+
 Use Ctrl+C to stop the server. The foundation, workspace preview, and showcase run without environment variables. When a later feature needs local configuration, use the comments in `.env.example` and keep real values in the ignored `.env.local` file.
 
-Run the local checks below. The type check generates Next.js route types before invoking TypeScript.
+Run the local checks below. The type check generates Next.js route types before invoking TypeScript. The command search suite checks ranking, typo tolerance, and capability restrictions.
 
 ```powershell
 npm.cmd run lint
 npm.cmd run typecheck
+npm.cmd run test:command-search
 npm.cmd run build
 ```
 

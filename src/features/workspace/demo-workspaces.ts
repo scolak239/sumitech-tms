@@ -1,6 +1,6 @@
 import { isNavigationGroup, modules, type Capability, type Destination, type ModuleId, type NavigationItem } from "./navigation";
 
-export const demoUser = { name: "Alex Morgan", initials: "AM" };
+export const demoUser = { id: "demo-operator", name: "Alex Morgan", initials: "AM" };
 
 export type DemoWorkspace = {
   id: string;

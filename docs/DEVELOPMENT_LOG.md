@@ -186,3 +186,30 @@ M02.3 awaits owner review. M02 remains the current milestone, and M02.4 — Glob
 - Chrome reconfirmed the workspace recovery paths, keyboard navigation, focus restoration, both sidebar modes, theme and density persistence, and responsive layout from 320 to 2560 px. All 24 production workspace routes returned HTTP 200, and an unknown workspace route returned 404 within the shell. The Component Showcase returned 200 in development and 404 for page and React Server Component requests in production. Manual screen-reader testing remains scheduled for M02.8.
 
 M02.3 is complete. M02 remains the current milestone. M02.4 — Global Command Center is the next implementation task and awaits separate owner authorization. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)
+
+## December 8, 2026 — M02.4 Global Command Center
+
+- Began from the approved M02.3 commit `eb010c866b6e0ac66ce1cef17b522e77e57663de` with a clean `main` tracking `origin/main`.
+- Replaced the header placeholder with a shared Radix command palette. It discovers all eligible destinations from the existing registry and opens the existing display preferences dialog. Added locally ranked labels, synonyms and keywords, categorized results, short suggestions, and bounded recent destination IDs scoped to the demo user and workspace. Capability filtering precedes ranking and runs again at activation. [Search behavior](NAVIGATION.md#m024-local-search) · [Architecture](ARCHITECTURE.md#m024-local-command-search)
+- Chrome verified the header trigger, Ctrl+K, simulated macOS Cmd+K, search and ranking examples, empty announcements, keyboard and touch activation, focus restoration, history from sidebar and palette visits, reload persistence, invalid and blocked storage, and stale-result rejection after a workspace change. The existing switcher, profile preferences, sidebar and mobile drawer passed regression checks.
+- Verified the palette at 320, 390, 768, 1366, 1920, and 2560 px and checked internal scrolling on a 320 × 410 px touch viewport. Comfortable and compact desktop results measured 55 px and 47 px. Tested mobile controls measured at least 44 px. Checked the accessibility tree and 76 contrast pairs. Manual screen-reader testing remains in M02.8.
+- ESLint, strict TypeScript, and the production build passed. Windows Application Control still blocks native SWC. Next.js built using the existing Webpack and WASM fallback, which skips the build lock. The npm audit reported zero known vulnerabilities. The dependency manifest and lockfile are unchanged.
+- All 24 workspace pages returned HTTP 200 with the command trigger in production. An unknown workspace route returned 404 within the shell. The Component Showcase returned 200 in development and 404 for page and React Server Component requests in production. The production artifact scan found no showcase content.
+- Verified the 14-file scope, Git whitespace, local documentation links, all 14 milestones, and the existing registry IDs and paths. The credential scan found no matches. M02 remains the current milestone. M02.4 is in progress pending owner visual and functional approval.
+
+## December 8, 2026 — M02.4 owner review and spelling refinement
+
+- The owner accepted the rendered palette and reported 10 of 11 manual search tests passing. The remaining case, `drvier`, exposed the previous comparison against the plural Drivers label.
+- Added common singular and plural comparisons and a bounded edit-distance fallback for eligible labels, synonyms, and keywords. Direct matches keep their existing priority. Short and identifier-like queries use direct matching. [Search behavior](NAVIGATION.md#m024-local-search)
+- `npm.cmd run test:command-search` passed all 17 regression tests for the owner examples, extra and incorrect letters, direct ranking, and capability restrictions. Chrome verified the owner examples, the `xyz123` empty state, hidden Finance and Fleet filters, and touch activation of Drivers through `drvier`.
+- ESLint, strict TypeScript, the production build, Git whitespace checks, and documentation checks passed. The build used the existing Webpack and WASM fallback. All 24 production workspace routes returned HTTP 200, and the development Component Showcase returned 404 in production. The refinements await owner approval.
+
+## December 8, 2026 — M02.4 final approval
+
+- The owner approved the Global Command Center and final typo tolerance and authorized committing and pushing the 16-file M02.4 change set. The shared shell, design system, and all 24 registered destinations were reviewed. Browser capabilities remain a synthetic demonstration. M03 retains responsibility for production authorization and tenant isolation.
+- The final `npm.cmd run test:command-search` run passed all 17 tests. The command remains available for future changes to the registry and search behavior. The test script is the only package manifest change, and the dependency audit reported zero known vulnerabilities.
+- Chrome reconfirmed matching and ranking, typo examples, capability filtering, workspace-scoped history, keyboard and touch activation, focus restoration, preferences, and responsive layouts from 320 to 2560 px. Cmd+K was verified through macOS shortcut emulation. Manual screen-reader testing remains scheduled for M02.8.
+- ESLint completed with zero warnings. Strict TypeScript, the production build, Git whitespace checks, and documentation checks passed. Windows Application Control still blocks native SWC. The verified Webpack and WASM fallback skips the Next.js build lock.
+- All 24 production workspace routes returned HTTP 200 with the Command Center trigger, and an unknown route returned 404 within the shell. The Component Showcase returned 200 in development and 404 for page and React Server Component requests in production. The production artifact scan found no showcase content. The credential scan found no matches, and the reviewed files use synthetic data.
+
+M02.4 is complete. M02 remains the current milestone. M02.5 — Dashboard is the next implementation task and awaits separate owner authorization. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)

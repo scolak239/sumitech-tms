@@ -41,7 +41,7 @@ The expandable group uses shared order data with filtered views. Evaluate option
 
 The shared App Router layout under `/workspace` renders the sidebar, header, breadcrumbs, and main landmark. `/workspace` opens Dashboard. Registered destinations such as `/workspace/orders/pending` and `/workspace/fleet/vehicles` use one route-driven placeholder. Groups organize their children without landing pages. Unknown workspace paths use the workspace not-found page.
 
-`src/features/workspace/navigation.ts` is the typed registry for sidebar entries, breadcrumbs, route identifiers, icons, modules, descriptions, capability metadata, preview availability, synonyms, favorite eligibility, and the future Create Order quick action. The header labels the Global Command Center as planned. M02.4 will implement it.
+`src/features/workspace/navigation.ts` is the typed registry for sidebar entries, breadcrumbs, route identifiers, icons, modules, descriptions, capability metadata, preview availability, synonyms, keywords, favorite eligibility, and commands. The header opens the Global Command Center from any workspace destination.
 
 **Switch workspace** lists the synthetic companies with their roles and marks the active company. The avatar opens a demo profile menu with the current role, Preferences, and Settings. Preferences opens the existing dialog with the shared theme and density controls. The desktop rail preference and selected synthetic company are stored in the browser.
 
@@ -66,18 +66,39 @@ The Global Command Center is a core capability accessible from every application
 
 | Example query | Intended behavior |
 | --- | --- |
-| `Create order` | Open the transport order creation page when available and authorized. Selecting the result opens the form for user input. |
-| `Accounting` | Suggest relevant financial pages and actions as they become available. |
+| `Create order` | Open the eligible Create Order preview in M02.4. The order form belongs to M04. |
+| `Accounting` | Find eligible Finance pages. Financial actions depend on later module delivery. |
 | `Driver` | Suggest driver-related pages and, once connected, permitted driver records. |
 | An order number | Open the matching authorized transport order. |
 | A vehicle registration number | Open the matching authorized vehicle. |
 
-### Proposed interaction and provider model
+### M02.4 local search
 
-- Open with focus in search. Support arrow keys to move through results, Enter to select, and Escape to close and restore focus. Provide a visible shortcut hint and verify operation where the browser or assistive technology uses the same keys.
-- Use groups such as Pages, Actions, and later Records grouped by module. With an empty query, surface eligible recent pages and frequently used actions. Distinguish an empty history, no matches, and a later provider failure using clear messages.
-- Propose a local registry with labels, categories, keywords, synonyms, destinations, and availability. Prefer exact labels and identifiers where applicable, then test keyword and synonym ranking. Shared presentation and matching rules should make adding a provider predictable.
-- Later record providers should resolve tenant scope and permissions on the server before searching and returning results. Apply authorization to destinations and execution independently of result visibility. Scope future history, suggestions, counts, and caches so they cannot reveal records across tenants or to unauthorized users. [Security requirements](SECURITY.md)
+Open from the header or press `Ctrl+K` on Windows and Linux or `Cmd+K` on macOS. The shortcut leaves editable fields and other open dialogs and menus alone. Search receives focus. Arrow keys move through the results, Enter opens the selection, and Escape restores focus to the opener. Tab moves between search and the close control. Opening a page moves focus into the destination's main region. Display preferences opens the existing dialog.
+
+The palette reads canonical pages from the workspace registry, uses their parent paths for context and categories, and labels module pages as previews. It filters by synthetic entitlements, company settings, technical availability, and capabilities before ranking or counting. It checks the current workspace and capability again when opening a result. Open results use the new context after a workspace change. Browser-side checks describe the demo presentation. Server-side authorization and tenant isolation remain part of M03.
+
+Search normalizes case, spacing, punctuation, and diacritics. Exact labels and synonyms rank ahead of prefixes, partial phrases, mixed-word matches, and keyword-only matches. Multi-word queries can match terms in a different order. Categories follow their strongest match, and registry order breaks score ties.
+
+When direct search has zero matches, a single alphabetic word of at least four characters can match an eligible label, synonym, or keyword through common English singular forms and a bounded edit distance. An insertion, deletion, replacement, or adjacent-letter swap each counts as one edit. Two edits are allowed for words of at least seven letters that share a first letter. The fallback keeps the closest matches from the strongest field, with labels ahead of synonyms and keywords. For example, `drvier` finds Drivers, `vehcile` finds Vehicles, `acounting` finds eligible Finance destinations, and `xyz123` yields an empty result. Run the repeatable regression suite with `npm.cmd run test:command-search`.
+
+| Try | Eligible result |
+| --- | --- |
+| `new load`, `new shipment` | Create Order preview |
+| `unassigned`, `waiting orders` | Pending Orders |
+| `active loads`, `delivered`, `canceled` | Assigned Orders, Completed Orders, Cancelled Orders respectively |
+| `planning`, `GPS` | Dispatch Board, Live Tracking respectively |
+| `trucks`, `equipment`, `service` | Vehicles, Fleet pages, Maintenance respectively |
+| `staff`, `clients` | Employees, Customers respectively |
+| `accounting`, `billing`, `costs`, `profit` | Finance pages, Invoices, Expenses, Profitability respectively |
+| `paperwork`, `analytics` | Documents, Reports respectively |
+| `preferences`, `theme` | Settings, Display preferences respectively |
+
+An empty query shows up to four recent pages, three suggestions, and two quick actions with duplicates removed. Recent history stores at most six stable navigation IDs by demo operator and workspace. It validates stored data and filters invalid or unavailable IDs on read. History works in memory when browser storage is blocked. Search terms are ephemeral. [Search architecture](ARCHITECTURE.md#m024-local-command-search)
+
+### Future provider boundary
+
+The registry feeds the local page and action provider. Future module providers can return typed results with stable IDs, labels, categories, permitted summaries, and an authorized destination or action reference. Resolve tenant scope, effective permissions, and field-level permissions on the server before returning results. Authorize destinations and execution independently of result visibility. Apply the same restrictions to history, suggestions, counts, caches, and AI-assisted navigation. Keep distinct empty states for no matches and provider failure. [Security requirements](SECURITY.md)
 
 ## Future SumiTech AI Assistant
 

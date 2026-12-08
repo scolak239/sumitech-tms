@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, Check, ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen, Search, Settings, SlidersHorizontal } from "lucide-react";
+import { Building2, Check, ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen, Settings, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { useId, useRef, useState, type ReactNode, type Ref } from "react";
 import { DensitySelect, ThemeSelect } from "@/components/display-preferences";
@@ -11,6 +11,7 @@ import {
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { CommandCenter } from "./command-center";
 import { demoUser, demoWorkspaces, type DemoWorkspace } from "./demo-workspaces";
 import { dashboard, getDestination, settings } from "./navigation";
 
@@ -83,74 +84,39 @@ function WorkspaceSwitcher({ workspace, onWorkspaceChange }: { workspace: DemoWo
   );
 }
 
-function ProfileMenu({ workspace }: { workspace: DemoWorkspace }) {
-  const [profileOpen, setProfileOpen] = useState(false);
+function ProfileMenu({ workspace, onPreferences }: { workspace: DemoWorkspace; onPreferences: (returnTo: HTMLElement | null) => void }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const openingProfile = useRef(false);
 
   return (
-    <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <IconButton ref={trigger} label={`Profile menu for ${demoUser.name}`} variant="ghost" className="min-h-11 min-w-11 border-border lg:min-h-control lg:min-w-control">
-            <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-selected text-meta font-semibold text-selected-foreground">{demoUser.initials}</span>
-          </IconButton>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" aria-label="Demo profile" collisionPadding={8} onCloseAutoFocus={(event) => {
-          if (openingProfile.current) event.preventDefault();
-        }}>
-          <DropdownMenuLabel className="flex items-center gap-2.5 pb-1.5">
-            <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-selected text-meta text-selected-foreground">{demoUser.initials}</span>
-            <span className="min-w-0">
-              <span className="block">{demoUser.name}</span>
-              <span className="block text-meta font-normal text-muted-foreground">{workspace.role} · Demo profile</span>
-            </span>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => {
-            openingProfile.current = true;
-            setProfileOpen(true);
-          }}>
-            <SlidersHorizontal aria-hidden="true" /> Preferences
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href={settings.href}><Settings aria-hidden="true" /> {settings.label}</Link>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <Dialog open={profileOpen} onOpenChange={setProfileOpen}>
-        <DialogContent onCloseAutoFocus={(event) => {
-          event.preventDefault();
-          openingProfile.current = false;
-          trigger.current?.focus();
-        }}>
-          <DialogTitle>Profile and preferences</DialogTitle>
-          <DialogDescription>Synthetic profile and browser-local display preferences.</DialogDescription>
-          <dl className="grid gap-3 rounded-panel bg-surface-secondary p-3 text-body sm:grid-cols-2">
-            <div><dt className="text-meta text-muted-foreground">Name</dt><dd className="font-medium">{demoUser.name}</dd></div>
-            <div><dt className="text-meta text-muted-foreground">Role in {workspace.name}</dt><dd className="font-medium">{workspace.role}</dd></div>
-          </dl>
-          <div className="flex flex-wrap gap-3"><ThemeSelect /><DensitySelect /></div>
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-}
-
-function CommandPreview({ narrow = false }: { narrow?: boolean }) {
-  return (
-    <Button
-      variant="ghost"
-      size="small"
-      disabled
-      aria-label="Global Command Center, planned for M02.4"
-      title="Global Command Center is planned for M02.4"
-      className={narrow ? "ms-auto gap-1 px-2 text-meta sm:hidden" : "hidden px-2 sm:inline-flex"}
-    >
-      {!narrow && <Search aria-hidden="true" />}
-      <span>{narrow ? "Commands" : "Command Center"}</span>
-      <span className="text-meta font-normal">Soon</span>
-    </Button>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <IconButton ref={trigger} label={`Profile menu for ${demoUser.name}`} variant="ghost" className="min-h-11 min-w-11 border-border lg:min-h-control lg:min-w-control">
+          <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-selected text-meta font-semibold text-selected-foreground">{demoUser.initials}</span>
+        </IconButton>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" aria-label="Demo profile" collisionPadding={8} onCloseAutoFocus={(event) => {
+        if (!openingProfile.current) return;
+        openingProfile.current = false;
+        event.preventDefault();
+        onPreferences(trigger.current);
+      }}>
+        <DropdownMenuLabel className="flex items-center gap-2.5 pb-1.5">
+          <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-selected text-meta text-selected-foreground">{demoUser.initials}</span>
+          <span className="min-w-0">
+            <span className="block">{demoUser.name}</span>
+            <span className="block text-meta font-normal text-muted-foreground">{workspace.role} · Demo profile</span>
+          </span>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => { openingProfile.current = true; }}>
+          <SlidersHorizontal aria-hidden="true" /> Preferences
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href={settings.href}><Settings aria-hidden="true" /> {settings.label}</Link>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -165,29 +131,49 @@ export function WorkspaceHeader({ pathname, workspace, onWorkspaceChange, collap
 }) {
   const toggleLabel = collapsed ? "Expand sidebar" : "Collapse sidebar";
   const SidebarIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
+  const [preferencesOpen, setPreferencesOpen] = useState(false);
+  const preferencesOrigin = useRef<HTMLElement | null>(null);
+
+  function showPreferences(returnTo: HTMLElement | null) {
+    preferencesOrigin.current = returnTo;
+    setPreferencesOpen(true);
+  }
 
   return (
     <header className="border-b border-border bg-surface">
-      <div className="flex min-h-14 flex-wrap items-center gap-x-2 gap-y-1.5 px-3 py-1.5 sm:gap-x-3 sm:px-5 lg:px-4">
-        {mobileToggle}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <IconButton ref={desktopToggleRef} label={toggleLabel} variant="ghost" className="hidden lg:inline-flex" aria-expanded={!collapsed} aria-controls="desktop-navigation" onClick={onToggle}>
-              <SidebarIcon aria-hidden="true" />
-            </IconButton>
-          </TooltipTrigger>
-          <TooltipContent>{toggleLabel}</TooltipContent>
-        </Tooltip>
-        <div className="order-3 flex basis-full items-center gap-2 py-0.5 sm:order-none sm:flex-1 sm:basis-auto">
-          <Breadcrumbs pathname={pathname} />
-          <CommandPreview narrow />
+      <div className="grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5 px-3 py-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-x-3 sm:px-5 lg:px-4">
+        <div className="col-start-1 row-start-1">
+          {mobileToggle}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <IconButton ref={desktopToggleRef} label={toggleLabel} variant="ghost" className="hidden lg:inline-flex" aria-expanded={!collapsed} aria-controls="desktop-navigation" onClick={onToggle}>
+                <SidebarIcon aria-hidden="true" />
+              </IconButton>
+            </TooltipTrigger>
+            <TooltipContent>{toggleLabel}</TooltipContent>
+          </Tooltip>
         </div>
-        <div className="ms-auto flex min-w-0 items-center gap-2">
-          <CommandPreview />
+        <div className="col-span-2 col-start-1 row-start-2 min-w-0 py-0.5 sm:col-span-1 sm:col-start-2 sm:row-start-1"><Breadcrumbs pathname={pathname} /></div>
+        <CommandCenter workspace={workspace} pathname={pathname} onPreferences={showPreferences} />
+        <div className="col-span-2 col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-2 sm:col-span-1 sm:col-start-4">
           <WorkspaceSwitcher workspace={workspace} onWorkspaceChange={onWorkspaceChange} />
-          <ProfileMenu workspace={workspace} />
+          <ProfileMenu workspace={workspace} onPreferences={showPreferences} />
         </div>
       </div>
+      <Dialog open={preferencesOpen} onOpenChange={setPreferencesOpen}>
+        <DialogContent onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          preferencesOrigin.current?.focus({ preventScroll: true });
+        }}>
+          <DialogTitle>Profile and preferences</DialogTitle>
+          <DialogDescription>Synthetic profile and browser-local display preferences.</DialogDescription>
+          <dl className="grid gap-3 rounded-panel bg-surface-secondary p-3 text-body sm:grid-cols-2">
+            <div><dt className="text-meta text-muted-foreground">Name</dt><dd className="font-medium">{demoUser.name}</dd></div>
+            <div><dt className="text-meta text-muted-foreground">Role in {workspace.name}</dt><dd className="font-medium">{workspace.role}</dd></div>
+          </dl>
+          <div className="flex flex-wrap gap-3"><ThemeSelect /><DensitySelect /></div>
+        </DialogContent>
+      </Dialog>
     </header>
   );
 }

@@ -62,6 +62,12 @@ Keep company membership scope explicit when users belong to several companies. T
 
 The synthetic context filters navigation and shows the preview unavailable state. All served workspace content is synthetic. Production company membership, tenant scoping, and permissions will require M03 server-side enforcement before protected records or actions are introduced. The temporary root landing page links into the workspace. `/dev/components` retains its development-only behavior. [Navigation](NAVIGATION.md#m023-shell-and-routes)
 
+## M02.4 local command search
+
+`src/features/workspace/command-search.ts` adapts the canonical destination registry to the command result model. It adds the existing display preferences action and filters commands through the same demo capability policy as the sidebar before ranking. `command-center.tsx` owns the dialog, keyboard and focus behavior, and activation-time capability checks. `command-history.ts` stores only bounded, validated destination IDs by synthetic user and workspace, with an in-memory fallback. Matching takes place locally in the browser. [Search behavior](NAVIGATION.md#m024-local-search)
+
+Future order, driver, vehicle, trailer, customer, partner, invoice, and document providers should supply authorized result metadata to the shared presentation boundary. Authorized application actions and AI-assisted navigation can use those references. Server-side providers must scope searches, fields, counts, destinations, and actions to the active tenant and effective permissions. [Future provider boundary](NAVIGATION.md#future-provider-boundary)
+
 ## Confirmed resilience and audit architecture requirements
 
 - Isolate development, staging, and production with distinct databases and credentials. Plan least-privilege application access and controlled migration and recovery access. Protect database backups, document and object storage, and required configuration through encrypted, isolated backup and recovery boundaries. [Data protection](DATA_PROTECTION.md)

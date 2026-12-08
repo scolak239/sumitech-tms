@@ -7,7 +7,8 @@
     "build": "next build --webpack",
     "start": "next start --hostname localhost",
     "lint": "eslint . --max-warnings 0",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:command-search": "tsc --ignoreConfig --strict --target ES2022 --module Node16 --rootDir src/features/workspace --outDir .cache/command-search-tests src/features/workspace/command-search.ts && node --test tests/command-search.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-alert-dialog": "1.2.4",
