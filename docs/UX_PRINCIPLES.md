@@ -63,7 +63,7 @@ The owner approved the following starting direction. Exact visual refinements wi
 | Persistence | Use browser-local presentation preferences during M02. Plan account-level preference persistence after authentication and company context are available. |
 | Navigation wording | Use **Business Partners** as the parent of Customers, Partners, and Contacts. |
 
-Dashboard widgets and navigation will adapt to user responsibilities and effective access. Use labeled synthetic examples for M02 capability states. [Design system](DESIGN_SYSTEM.md#approved-defaults-and-review-viewports) · [Dynamic customer navigation](NAVIGATION.md#dynamic-customer-navigation)
+Dashboard widgets and navigation adapt to user responsibilities and effective access. Use labeled synthetic examples for M02 capability states. Prioritize a prominent order table, current backlog, period outcomes, ETA, alerts, upcoming stops, and resource availability for daily dispatch work. Label current snapshots separately from reporting-period metrics. Use explicit alert text alongside color and preserve visible action eligibility. [Operational dashboard](DASHBOARD.md) · [Dynamic customer navigation](NAVIGATION.md#dynamic-customer-navigation)
 
 ## Open UX questions and risks
 

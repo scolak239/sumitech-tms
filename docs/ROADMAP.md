@@ -23,7 +23,7 @@ Security and quality assurance run across M01 to M14. Each milestone includes re
 
 ## M02 work breakdown
 
-The project owner closed M01 after GitHub synchronization. M02 is the current milestone. The owner approved all three M02.1 documentation stages, the M02.2 design system, the M02.3 shell, and the M02.4 Global Command Center with its final typo tolerance. M02.4 is complete.
+The project owner closed M01 after GitHub synchronization. M02 is the current milestone. The owner approved all three M02.1 documentation stages, the M02.2 design system, the M02.3 shell, the M02.4 Global Command Center with its final typo tolerance, and the M02.5 operational Dashboard and requirements. M02.6 is next and awaits separate owner authorization.
 
 | Stage | Intended outcome | Status |
 | --- | --- | --- |
@@ -33,12 +33,12 @@ The project owner closed M01 after GitHub synchronization. M02 is the current mi
 | M02.2 — Design System & UI Components | Implement shared components, theme and density settings, and a development-only showcase. | Complete |
 | M02.3 — Application Shell & Navigation | Build the responsive shell and approved navigation, including the Manage Orders group with synthetic capability-aware visibility. | Complete |
 | M02.4 — Global Command Center | Add accessible local page and action discovery with keyboard shortcuts, synonyms, categories, and recent pages. | Complete |
-| M02.5 — Dashboard | Build an operational dashboard with labeled synthetic content, order summaries and resource columns, and available shell actions. | Next implementation task, awaiting separate owner authorization |
-| M02.6 — Productivity & Personalization | Add approved shell-level favorites, theme and density preferences, and available Quick Create actions. Establish shared patterns for later modules. | Planned |
+| M02.5 — Dashboard | Demonstrate a synthetic operational dashboard, ETA, alerts, resource availability, and conditional finance and activity. Document the owner-confirmed lifecycle, departure actions, and split billing requirements. | Complete and owner-approved |
+| M02.6 — Productivity & Personalization | Add approved shell-level favorites, theme and density preferences, and available Quick Create actions. Establish shared patterns for later modules. | Next, awaiting owner authorization |
 | M02.7 — AI Assistant Interface | Design the integrated assistant interface and clearly labeled synthetic demonstration states. | Planned |
 | M02.8 — Final Quality Assurance | Verify shell accessibility and responsiveness, task paths, both themes and densities, reduced motion, command discovery, and clear demonstration labels. Include manual screen-reader testing of shared components and shell interactions. | Planned |
 
-Business record search and actions follow the relevant modules. M02.5 and future assistant integration require separate approval. [UX principles](UX_PRINCIPLES.md) · [Design system](DESIGN_SYSTEM.md#m022-rendered-review) · [Navigation](NAVIGATION.md)
+Business record search and actions follow the relevant modules. M02.6 and future assistant integration require separate approval. [UX principles](UX_PRINCIPLES.md) · [Design system](DESIGN_SYSTEM.md#m022-rendered-review) · [Navigation](NAVIGATION.md)
 
 M02 may prepare a local navigation registry and a clearly labeled synthetic capability context for the customer application shell. Its design and implementation scope remains customer-facing. [Delivery boundaries](PLATFORM_ADMINISTRATION.md#delivery-boundaries)
 
@@ -48,12 +48,28 @@ M02 may prepare a local navigation registry and a clearly labeled synthetic capa
 | --- | --- |
 | M02.2 | Document the additional order, assignment, and dashboard requirements. |
 | M02.3 | Add the Manage Orders navigation structure and demonstrate capability-aware visibility with synthetic context. |
-| M02.5 | Demonstrate order summaries and reporting periods, resource columns, and links to the order views using synthetic data. |
+| M02.5 | Demonstrate lifecycle examples, order summaries and reporting periods, resource columns, and links to the order views using synthetic data. |
 | M04 | Implement real order management and the lifecycle foundation. Define order data, shared views, and core transitions. Plan future bulk creation and imports. |
 | M05 | Implement dispatch and operational resource assignment. Finalize dispatch-related transitions, assignment validation, and audit behavior. |
 | M06 | Implement fleet, trailer, and driver management. |
 
 See the [order and dashboard requirements](REQUIREMENTS.md#order-management-dispatch-and-dashboard) and [Manage Orders navigation](NAVIGATION.md#manage-orders).
+
+## Operational delivery dependencies
+
+| Milestone | Extended responsibilities and dependencies |
+| --- | --- |
+| M02.5 | Deliver the synthetic Dashboard and requirements documentation, including the clarified statuses, departure examples, independent alerts, resource snapshots, and conditional finance and activity. [Dashboard](DASHBOARD.md) |
+| M04 | Establish orders and commercial shipments, parent-child leg and customer role references, multi-stop appointments, cargo and BOL associations, configurable order columns, lifecycle rules, manual ETA fields, and the Split Order foundation. Use the approved M03 authorization and audit foundations. [Order lifecycle](ORDER_LIFECYCLE.md) |
+| M05 | Implement dispatch and assignment as separate actions, per-stop pickup and delivery actions, transit commencement, independent alerts, relay and handover, per-order speed, manual location-based ETA, and remaining Split Order workflows on M04 foundations. Evaluate routing with separate approval for integration. Depend on canonical equipment, facility, and document capabilities before enabling workflows that require them. [ETA and alerts](ETA_AND_ALERTS.md) · [Split Order](SPLIT_ORDER.md) |
+| M06 | Define truck, trailer, and driver resource relationships, hook and unhook states, availability, and vehicle-specific defaults. Supply physical equipment state and availability to dispatch and relay. |
+| M07 | Supply tenant-scoped customer lookup by name and number, in-context customer creation, and facilities and addresses to Split Order and other order workflows. |
+| M08 | Finalize shipment-level revenue, leg costs, explicit validated allocation when billing different customers, invoice rules, detention, and financial and cargo reporting without duplicate totals. Audit authorized financial changes. |
+| M09 | Supply BOL and transport document handling, Partial POD and handover documents, and Final POD. |
+| M10 | Add GPS, telematics, automatic location updates, and advanced automated ETA. Manual ETA remains available independently. |
+| M12 | Deliver driver app arrival, departure, location and handover confirmations, digital signatures, and POD uploads using approved operational and document workflows. |
+
+Sequence dependent features against approved module contracts and boundaries. Use a single owning workflow for authorization, business rules, and persistence. Live status and order changes, split transactions, trailer operations, POD signatures, billing changes, GPS, routing APIs, and production audit writes belong to their approved later modules.
 
 ## Approved M03 direction
 

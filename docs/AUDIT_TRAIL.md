@@ -20,14 +20,16 @@ Provide a consistent **History** interface for critical records across the relev
 
 | Area | Examples to record when applicable |
 | --- | --- |
-| Transport orders | Creation, modification, cancellation, deletion, restoration, status changes, and rate changes |
+| Transport orders | Creation, modification, completion, cancellation, deletion, restoration, status changes, and rate changes |
 | Planning and dispatch | Assignment, reassignment, and unassignment of drivers, vehicles, trailers where applicable, and responsible dispatchers. Audit dispatch actions and instructions sent to drivers. [Order resource assignment](REQUIREMENTS.md#resource-assignment-and-dispatch) |
-| Execution | Pickup and delivery confirmations and resulting status changes |
-| Financial records | Expense modifications and invoice creation, issuance, sending, and correction |
-| Documents | Document changes and record links where relevant |
+| Execution | Pickup arrival and departure, commencement of transit, delivery arrival and departure, Departed Empty, trailer hook and unhook, trailer location changes, cargo handover, and other cargo or equipment confirmations. Link each event to its applicable stop and resulting status where relevant. |
+| ETA and alerts | Saved ETA changes with stop reference, before and after values, estimate source and method, and update actor. Audit future operational alert changes according to approved policy. [ETA and alerts](ETA_AND_ALERTS.md) |
+| Split orders and relay | Split creation, original and resulting routes, parent, child, and shipment references, location and customer, trailer handling, reassignment, handover, and later leg changes. [Split integrity](SPLIT_ORDER.md#proposed-transactional-implementation-boundary) |
+| Financial records | Every Bill To Customer override, previous and new values, subsequent authorized financial changes including leg allocation, expense modifications, and invoice creation, issuance, sending, and correction. Associate child overrides with the applicable child, parent, and original shipment identifiers. |
+| Documents | Partial POD receipt, Final POD receipt, document changes, and record links where relevant |
 | Automated sources | Integration-driven changes, AI-assisted actions, and automated workflow actions |
 
-Use the module's approved lifecycle policy to interpret cancellation, correction, deletion, and restoration. Surface recoverability through a permission-controlled Recycle Bin for eligible records. [Safe deletion and recovery](DATA_PROTECTION.md#safe-deletion-and-recovery)
+Record actual event time and recording time independently, along with actor, source, applicable stop and location, and relevant notes. A combined pickup departure and transit action produces two distinct operational events. Corrections, delayed entry, and repeated stops must preserve attribution and stop references. Use the module's approved lifecycle policy to interpret cancellation, correction, deletion, and restoration. Surface recoverability through a permission-controlled Recycle Bin for eligible records. [Order lifecycle](ORDER_LIFECYCLE.md#operational-history-and-future-reporting) · [Safe deletion and recovery](DATA_PROTECTION.md#safe-deletion-and-recovery)
 
 ## Administrative and security events
 
@@ -50,7 +52,7 @@ Capture the following fields as applicable to the event and its approved purpose
 | Tenant identifier | Identify the tenant for tenant-scoped events. Represent a platform-wide event with explicit platform scope. |
 | Actor and actor type | Identify the authenticated or registered actor. Support human users, platform administrators, integrations, API clients, AI assistants, and automated system processes. |
 | Effective user and original administrator | Identify the user on whose behalf an action occurred where applicable. During impersonation, retain the original administrator identity separately from the effective user. |
-| UTC timestamp | Store the event time in UTC. Apply locale and time zone preferences when displaying it. |
+| UTC timestamps | Store the recording time and, where applicable, the actual event time in UTC as separate fields. Apply locale and time zone preferences when displaying them. |
 | Action and resource | Record the action type, resource type, and resource identifier where known. |
 | Previous and new field values | Capture relevant, approved changes. Redact or summarize fields according to audit purpose and access rules. |
 | Source and correlation | Identify the action source, such as a UI, API client, integration, assistant, or workflow. Store a request or correlation identifier when available. |

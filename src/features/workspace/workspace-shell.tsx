@@ -91,7 +91,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               <WorkspaceNavigation items={items} pathname={pathname} activeAncestors={activeAncestors} onNavigate={() => setMobileOpen(false)} />
             </DialogContent>
           </Dialog>
-          <main id="workspace-main" tabIndex={-1} className="mx-auto w-full max-w-[78rem] px-4 py-6 sm:px-6 lg:py-8">
+          <main id="workspace-main" tabIndex={-1} className={cn("mx-auto w-full px-4 py-6 lg:py-8", pathname === dashboardPath ? "max-w-[104rem]" : "max-w-[78rem] sm:px-6")}>
             {unavailable
               ? <WorkspaceUnavailable title={entry.destination.label} description={`This page is unavailable in ${workspace.name}. Switch demo workspaces or return to Dashboard.`} />
               : children}

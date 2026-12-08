@@ -68,6 +68,14 @@ The synthetic context filters navigation and shows the preview unavailable state
 
 Future order, driver, vehicle, trailer, customer, partner, invoice, and document providers should supply authorized result metadata to the shared presentation boundary. Authorized application actions and AI-assisted navigation can use those references. Server-side providers must scope searches, fields, counts, destinations, and actions to the active tenant and effective permissions. [Future provider boundary](NAVIGATION.md#future-provider-boundary)
 
+## M02.5 operational dashboard
+
+The existing Dashboard route renders a client projection of a typed synthetic dataset selected by demo company after hydration. The dashboard model derives backlog, event-period outcomes, appointments, ETA, alerts, resource summaries, activity, and posted finance amounts. The fixtures use the owner-defined statuses and independent alerts. Recent activity can present actual event time alongside recording time. The projection uses the same registry and synthetic capability rules as the workspace to select fields, summaries, and links. [Reporting and capability boundaries](DASHBOARD.md)
+
+For live orders, preserve the original commercial shipment independently of operational leg routes and events. Plan an ordered sequence of parent and child legs and repeatable stop-specific arrival and departure history with separate actual and recording times. Model assignment, dispatch instructions, transit commencement, trailer connection and location, cargo handover, and document receipt as distinct events or state changes. Derive completion from the applicable cargo, document, stop, and shipment rules. M04 and M05 will settle detailed transition and storage design. [Order lifecycle](ORDER_LIFECYCLE.md)
+
+Preserve the original transport customer, parent billing record, and shipment rate reference separately from the child Bill To Customer, approved leg allocations, and leg costs. Model pickup, delivery, and handover locations separately from commercial parties. A scoped and audited child override changes the child billing relationship. M08 defines validated allocations and invoices. Keep split creation, reference continuity, resource changes, and critical audit writes within a reliable transactional boundary with server-side authorization and tenant scoping. [Split Order](SPLIT_ORDER.md)
+
 ## Confirmed resilience and audit architecture requirements
 
 - Isolate development, staging, and production with distinct databases and credentials. Plan least-privilege application access and controlled migration and recovery access. Protect database backups, document and object storage, and required configuration through encrypted, isolated backup and recovery boundaries. [Data protection](DATA_PROTECTION.md)

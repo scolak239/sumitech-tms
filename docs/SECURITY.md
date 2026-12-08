@@ -26,6 +26,7 @@
 - Reserve changes to entitlements, plans, pricing, owner privileges, platform-controlled feature access, and ownership assignments for appropriately authorized platform staff. Limit company delegation to explicitly delegable permissions and entitled features. Protect against privilege escalation and loss of the last valid company owner.
 - Authorize and audit password resets, account recovery, and ownership changes. Preserve audit attribution for platform and customer roles. Keep authentication secrets out of administrative screens and logs.
 - Apply the same effective access policy to customer navigation and protected requests. Treat hidden controls and M02 mock capability contexts as presentation. Validate direct requests and re-evaluate after company or access changes. [Platform permission requirements](PLATFORM_ADMINISTRATION.md#confirmed-permission-hierarchy)
+- Apply tenant and field authorization to dashboard data, derived counts, activity, alerts, finance, and related order or resource links before exposing any live output. Company switching must replace scoped data. Authorize future stop, ETA, relay, and split operations server-side, validate related order, customer, facility, resource, and document references within the tenant, and retain reliable audit attribution and recovery boundaries. [Dashboard capability boundaries](DASHBOARD.md#order-table-and-capability-boundaries) · [Split integrity](SPLIT_ORDER.md#proposed-transactional-implementation-boundary)
 
 ## Privileged support and privacy review
 

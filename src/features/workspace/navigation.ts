@@ -23,7 +23,7 @@ export const modules = {
 } as const;
 
 export type ModuleId = keyof typeof modules;
-export type Capability = `${ModuleId}.view` | "orders.create";
+export type Capability = `${ModuleId}.view` | "orders.create" | "dashboard.financials.view" | "dashboard.activity.view";
 export type WorkspacePath = typeof dashboardPath | `${typeof dashboardPath}/${string}`;
 
 type NavigationLabel = { id: string; label: string; icon: LucideIcon; keywords?: readonly string[] };

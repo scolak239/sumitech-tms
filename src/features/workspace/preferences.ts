@@ -61,6 +61,13 @@ export function useDemoWorkspace() {
   return [getDemoWorkspace(id), workspace.set] as const;
 }
 
+const noServerWorkspace = () => null;
+
+export function useHydratedDemoWorkspace() {
+  const id = useSyncExternalStore(workspace.subscribe, workspace.getSnapshot, noServerWorkspace);
+  return id === null ? null : getDemoWorkspace(id);
+}
+
 export function useSidebarPresentation() {
   const presentation = useSyncExternalStore(sidebar.subscribe, sidebar.getSnapshot, sidebar.getServerSnapshot);
   return [presentation, sidebar.set] as const;

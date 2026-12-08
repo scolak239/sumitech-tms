@@ -19,14 +19,14 @@ export const demoWorkspaces: readonly DemoWorkspace[] = [
   {
     id: "transport", name: "Demo Transport", role: "Company Owner",
     entitledModules: allModules, enabledModules: allModules, availableModules: allModules,
-    capabilities: [...viewCapabilities, "orders.create"],
+    capabilities: [...viewCapabilities, "orders.create", "dashboard.financials.view", "dashboard.activity.view"],
   },
   {
     id: "logistics", name: "Demo Logistics", role: "Operations Manager",
     entitledModules: allModules.filter((module) => module !== "finance"),
     enabledModules: allModules.filter((module) => module !== "reports"),
     availableModules: allModules.filter((module) => module !== "tracking"),
-    capabilities: viewCapabilities,
+    capabilities: [...viewCapabilities, "dashboard.activity.view"],
   },
   {
     id: "freight", name: "Demo Freight", role: "Dispatcher",

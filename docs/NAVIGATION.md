@@ -37,6 +37,8 @@ Propose a short favorites section for pinned destinations, a visible command cen
 
 The expandable group uses shared order data with filtered views. Evaluate optional sidebar counters for authorized orders only and avoid a separate expensive query per view on routine navigation. M02.3 demonstrates the structure and visibility using a synthetic capability context. [Order requirements](REQUIREMENTS.md#order-management-dispatch-and-dashboard) · [Delivery stages](ROADMAP.md#order-and-dashboard-delivery)
 
+The Dashboard links to the existing eligible order views and module previews through the shared registry. Future order list and detail surfaces should offer status-aware, permission-aware quick actions for ETA, stop events, and Split Order. [Dashboard](DASHBOARD.md) · [Order actions](ORDER_LIFECYCLE.md#future-configurable-order-tables-and-actions)
+
 ## M02.3 shell and routes
 
 The shared App Router layout under `/workspace` renders the sidebar, header, breadcrumbs, and main landmark. `/workspace` opens Dashboard. Registered destinations such as `/workspace/orders/pending` and `/workspace/fleet/vehicles` use one route-driven placeholder. Groups organize their children without landing pages. Unknown workspace paths use the workspace not-found page.

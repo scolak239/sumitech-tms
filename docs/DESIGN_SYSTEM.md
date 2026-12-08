@@ -91,3 +91,7 @@ The owner reviewed desktop light and dark screenshots on December 8, 2026 and ac
 ## M02.4 command palette
 
 The Command Center uses the shared Radix dialog, input, button variants, semantic tokens, and Lucide icons. The desktop palette sits near the upper center. On narrow screens the modal fits within the viewport and its result list scrolls internally. Result selection uses the existing selected and focus tokens plus an Enter glyph. The input and result rows target at least 44 px on narrow screens. Desktop rows adapt to presentation density. The manual screen-reader review remains scheduled for M02.8. [Keyboard and search behavior](NAVIGATION.md#m024-local-search)
+
+## M02.5 operational presentation
+
+Place four compact KPI cards in one row where space permits. Prioritize the Transport Orders table, with a labeled horizontal scroll region for constrained screens. Reuse shared density and semantic indicators. Expose lifecycle, ETA interpretation, and alerts as separate labeled values. Use text for missing assignments and inapplicable equipment. Give the activity bars a visible Pickup and Delivery legend, exact counts, and semantic headers. [Dashboard](DASHBOARD.md)

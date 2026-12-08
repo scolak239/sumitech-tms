@@ -15,13 +15,14 @@ type SampleOrder = {
   equipment: string;
   status: string;
   tone: StatusTone;
+  alert?: string;
   amount: number;
 };
 
 const orders: readonly SampleOrder[] = [
-  { id: "TMS-1042", origin: "Ljubljana", destination: "Graz", pickup: "2026-12-10T07:30:00+01:00", equipment: "Curtainsider", status: "Dispatched", tone: "info", amount: 1240 },
-  { id: "TMS-1043", origin: "Koper", destination: "Trieste", pickup: "2026-12-10T08:15:00+01:00", equipment: "Container", status: "Delivered", tone: "success", amount: 580 },
-  { id: "TMS-1044", origin: "Maribor", destination: "Vienna", pickup: "2026-12-10T09:00:00+01:00", equipment: "Box trailer", status: "At risk", tone: "warning", amount: 870.50 },
+  { id: "TMS-1042", origin: "Ljubljana", destination: "Graz", pickup: "2026-12-10T07:30:00+01:00", equipment: "Curtainsider", status: "In Route", tone: "info", amount: 1240 },
+  { id: "TMS-1043", origin: "Koper", destination: "Trieste", pickup: "2026-12-10T08:15:00+01:00", equipment: "Container", status: "Completed", tone: "success", amount: 580 },
+  { id: "TMS-1044", origin: "Maribor", destination: "Vienna", pickup: "2026-12-10T09:00:00+01:00", equipment: "Box trailer", status: "In Transit", tone: "info", alert: "Expected delivery delay", amount: 870.50 },
   { id: "TMS-1045", origin: "Celje", destination: "Zagreb", pickup: "2026-12-10T11:30:00+01:00", equipment: "Refrigerated", status: "Draft", tone: "neutral", amount: 735 },
   { id: "TMS-1046", origin: "Novo Mesto", destination: "Villach", pickup: "2026-12-11T06:45:00+01:00", equipment: "Curtainsider", status: "Cancelled", tone: "error", amount: 1120 },
 ];
@@ -54,6 +55,7 @@ function OrderPreview({ order }: { order: SampleOrder }) {
             <dt className="text-meta text-muted-foreground">Status</dt>
             <dd><StatusIndicator tone={order.tone}>{order.status}</StatusIndicator></dd>
           </div>
+          {order.alert && <div><dt className="text-meta text-muted-foreground">Alerts</dt><dd>{order.alert}</dd></div>}
           <div>
             <dt className="text-meta text-muted-foreground">Rate</dt>
             <dd className="tabular-nums">{rateFormat.format(order.amount)}</dd>
@@ -88,6 +90,7 @@ const columns: readonly TableColumn<SampleOrder>[] = [
   },
   { id: "equipment", header: "Equipment", cell: (order) => order.equipment },
   { id: "status", header: "Status", cell: (order) => <StatusIndicator tone={order.tone}>{order.status}</StatusIndicator> },
+  { id: "alerts", header: "Alerts", cell: (order) => order.alert ? <StatusIndicator tone="warning">Needs attention</StatusIndicator> : <span className="text-muted-foreground">No alerts</span> },
   { id: "rate", header: "Rate", numeric: true, cell: (order) => <span className="font-medium">{rateFormat.format(order.amount)}</span> },
 ];
 

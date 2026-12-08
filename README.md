@@ -25,9 +25,9 @@ M02.1B documents protected environments, backup and recovery, safe record deleti
 
 The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** delivered shared UI primitives, persistent theme and density preferences, and the development Component Showcase. The owner accepted the rendered desktop light and dark direction as the design foundation. [Design system](docs/DESIGN_SYSTEM.md)
 
-**M02.3 — Application Shell & Navigation** delivered the approved responsive shell, shared route registry, and three synthetic companies whose navigation varies by capability. **M02.4 — Global Command Center** is complete and owner-approved, including local search for eligible pages and display preferences, workspace-scoped recent destinations, and typo tolerance. **M02.5 — Dashboard** is the next implementation task and awaits separate owner authorization. [Navigation](docs/NAVIGATION.md#global-command-center) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
+**M02.3 — Application Shell & Navigation** delivered the responsive shell, shared route registry, and three synthetic company contexts. **M02.4 — Global Command Center** delivered capability-aware search, recent destinations, and typo tolerance. The owner approved **M02.5 — Dashboard** as complete, including the synthetic operational overview, ETA and alerts, and conditional summaries. **M02.6 — Productivity & Personalization** is the next implementation task and awaits separate owner authorization. [Dashboard](docs/DASHBOARD.md) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
 
-The Manage Orders navigation, order workflows, and dashboard requirements are documented for future stages. [Order and dashboard delivery](docs/ROADMAP.md#order-and-dashboard-delivery)
+The order lifecycle, manual ETA, and relay and split workflows are documented for their respective modules. [Order lifecycle](docs/ORDER_LIFECYCLE.md) · [ETA and alerts](docs/ETA_AND_ALERTS.md) · [Split Order](docs/SPLIT_ORDER.md)
 
 ## Local development
 
@@ -38,7 +38,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the [workspace dashboard](http://localhost:3000/workspace) to review the application shell. Select a demo company to see how its navigation changes. The [landing page](http://localhost:3000) also links to the [Component Showcase](http://localhost:3000/dev/components) in development. The showcase uses synthetic transport records and returns 404 in production. Use the local URL printed by Next.js if the port differs.
+Open the workspace dashboard and compare Today, This Week, and This Month. Switch among the demo companies to compare their orders and available widgets. The landing page also links to the Component Showcase in development. The showcase uses synthetic transport records and returns 404 in production. Use the local URL printed by Next.js if the port differs. [Workspace dashboard](http://localhost:3000/workspace) · [Component Showcase](http://localhost:3000/dev/components)
 
 Select **Search workspace**, or press `Ctrl+K` on Windows and Linux or `Cmd+K` on macOS. Try `new load`, `waiting orders`, or `theme`. Switch from Demo Transport to Demo Logistics and search `accounting` to see capability filtering. [Search behavior](docs/NAVIGATION.md#m024-local-search)
 
@@ -50,6 +50,7 @@ Run the local checks below. The type check generates Next.js route types before 
 npm.cmd run lint
 npm.cmd run typecheck
 npm.cmd run test:command-search
+npm.cmd run test:dashboard
 npm.cmd run build
 ```
 
@@ -75,7 +76,11 @@ $env:NEXT_SWC_PATH = Join-Path (Get-Location).Path '.cache\next-swc'
 | [Roadmap](docs/ROADMAP.md) | Milestones M01 through M14 and the M02 work breakdown |
 | [UX principles](docs/UX_PRINCIPLES.md) | Permanent design philosophy, accessibility, and proposed productivity scope |
 | [Design system](docs/DESIGN_SYSTEM.md) | Proposed light and dark tokens, density, and interaction patterns |
-| [Navigation](docs/NAVIGATION.md) | Proposed sidebar, Global Command Center, and future AI Assistant |
+| [Navigation](docs/NAVIGATION.md) | Approved sidebar, Global Command Center, and future AI Assistant |
+| [Dashboard](docs/DASHBOARD.md) | Operational widgets, reporting definitions, and demo capabilities |
+| [Order lifecycle](docs/ORDER_LIFECYCLE.md) | Multi-stop operations, configurable columns, and planned quick actions |
+| [ETA and alerts](docs/ETA_AND_ALERTS.md) | Manual estimation without GPS and independent alert severity |
+| [Split Order](docs/SPLIT_ORDER.md) | Relay legs, handover, trailer handling, POD, and shipment integrity |
 | [Platform administration](docs/PLATFORM_ADMINISTRATION.md) | Internal administration, company feature access, controlled support, and commercial scope |
 | [Data protection](docs/DATA_PROTECTION.md) | Backup and recovery requirements, production isolation, and record recovery |
 | [Audit trail](docs/AUDIT_TRAIL.md) | Business history, administrative events, write reliability, and audit access |

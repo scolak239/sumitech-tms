@@ -55,13 +55,13 @@ function ControlsExample() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle>Badges and statuses</CardTitle></CardHeader>
+          <CardHeader><CardTitle>Badges, statuses, and alerts</CardTitle></CardHeader>
           <CardContent className="flex flex-wrap items-center gap-2">
             <Badge>Internal reference</Badge>
             <StatusIndicator>Draft</StatusIndicator>
-            <StatusIndicator tone="info">Dispatched</StatusIndicator>
-            <StatusIndicator tone="success">Delivered</StatusIndicator>
-            <StatusIndicator tone="warning">At risk</StatusIndicator>
+            <StatusIndicator tone="info">In Route</StatusIndicator>
+            <StatusIndicator tone="success">Completed</StatusIndicator>
+            <StatusIndicator tone="warning">Needs attention</StatusIndicator>
             <StatusIndicator tone="error">Cancelled</StatusIndicator>
           </CardContent>
         </Card>

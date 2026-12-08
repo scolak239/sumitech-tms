@@ -56,11 +56,15 @@ The proposed productivity scope for M02 covers shell-level favorites, recent pag
 
 Use the expandable Manage Orders group in Operations. The navigation requirements define its six destinations, shared filtered views, and considerations for permission-aware counters. [Manage Orders navigation](NAVIGATION.md#manage-orders)
 
-### Proposed lifecycle
+### Confirmed operational lifecycle
 
-The proposed normal sequence is **Draft → Pending Assignment → Assigned → Dispatched → Accepted → En Route to Pickup → Loaded → In Transit → At Delivery → Delivered → Completed**. **Cancelled** is also a proposed primary status. Finalize valid transitions, the conditions for cancellation, and exceptions during M04 and M05. Track operational risk indicators such as **At risk** separately from the primary lifecycle status.
+Use **Pending Assignment**, **In Route**, **Arrived at Pickup**, **Departed from Pickup**, **In Transit**, **Arrived at Delivery**, **Departed from Delivery**, and **Departed Empty** as operational statuses. Retain **Completed** and **Cancelled** as management outcomes. **Assigned Orders** is the navigation view for assigned and active orders. Use **In Route** once the driver, truck, and trailer where applicable are assigned. Physical movement, dispatch instructions, acceptance, and loading have separate operational events or confirmations.
+
+Record repeated arrivals and departures per stop. Support **Depart Only**, **Depart & In Transit**, and starting transit later as distinct event paths. At delivery, capture arrival separately from final delivery and completion. Confirm actual departure, POD upload or receipt where applicable, trailer handling, cargo state, and optional notes. Allow an already-occurring physical departure to be recorded with a separate alert for missing required POD. Confirm completion only after applicable cargo, document, stop, and shipment requirements are satisfied. Finalize valid transitions, cancellation, and exceptions during M04 and M05. [Order lifecycle](ORDER_LIFECYCLE.md)
 
 Support orders planned weeks or months in advance and future bulk creation and imports. Resource assignment and sending dispatch instructions to the driver are distinct actions.
+
+Keep scheduled, estimated, actual, and recorded times distinct and identify the actor, source, applicable stop, and relevant notes for operational events. Plan pickup and delivery dwell, elapsed transport time, delays, and detention. Use separate evidence for verified driving time and driver hours. [Audit trail](AUDIT_TRAIL.md#business-record-history)
 
 ### Resource assignment and dispatch
 
@@ -70,13 +74,21 @@ Future assignment validation must cover resource availability, overlapping assig
 
 ### Dashboard order widget
 
-The dashboard Transport Orders widget shows Order ID, Route, Driver, Truck, Trailer, and Current status. Identify unassigned resources clearly and distinguish equipment for which a trailer is inapplicable. Show pending, assigned, completed, and cancelled summaries with explicit reporting periods and direct navigation to the corresponding order views. Restrict results and counts to the user's effective permissions. Define reporting periods and their date basis during dashboard design.
+The dashboard Transport Orders widget shows Order ID, Customer, route and appointment times, Driver, Truck, Trailer, Next-stop ETA, current lifecycle status, and Alerts. Identify unassigned resources clearly and distinguish equipment for which a trailer is inapplicable. Show current pending and assigned work across periods and period-specific completed and cancelled counts. Provide links to available order views, upcoming stops, resource snapshots, scheduled activity, and conditional finance and recent activity. Restrict details and counts to effective permissions. [Operational dashboard](DASHBOARD.md)
 
 ### Configurable order tables
 
 Plan permission-aware columns for Order ID, Customer, Customer reference, Pickup location and date/time, Delivery location and date/time, Driver, Truck, Trailer, Equipment type, Dispatcher, Status, Rate, Distance, Profit, Created by, and Last updated. Plan column visibility and ordering, saved views, filtering, sorting, and bulk operations. Enforce effective permissions for financial fields such as Rate and Profit on the server, including when a user opens a saved view or requests a bulk operation.
 
-M02.2 records these requirements. M02.3 covers synthetic capability-aware navigation and M02.5 covers the dashboard demonstration. M04, M05, and M06 cover the respective business workflows. [Order and dashboard delivery](ROADMAP.md#order-and-dashboard-delivery)
+### Manual ETA, alerts, and relay transport
+
+Support manual order and stop ETA updates without GPS, including location and speed inputs, explicit road-distance fallback, and provenance. Distinguish predicted delays from actual late arrivals. [ETA and alerts](ETA_AND_ALERTS.md)
+
+Support planned and confirmed split or relay legs connected to the original commercial shipment. Default the child to the original transport customer, Bill To Customer, shipment reference, agreed shipment rate reference, BOL, pieces, weight, and relevant cargo details. Keep pickup and delivery facilities and the split or handover location distinct from commercial parties. Validate trailer reservation, handover, and partial and final POD independently. A loaded dropped trailer stays unavailable to unrelated shipments.
+
+Plan a Split Order Billing Information section with the current Bill To Customer and number, original agreed shipment rate, and proposed child Bill To Customer. Default to keeping the original Bill To Customer. Require appropriate permission to select another tenant customer by name or number for the child, with in-context customer creation planned where applicable. Preserve the parent billing record, original transport customer, and agreed rate. Leave revenue, charges, and invoices unchanged on override alone. Require explicit validated allocation for separate leg billing, finalize allocation and invoice rules in M08, and audit every billing override and authorized financial change. Preserve transaction integrity and count cargo and commercial amounts once. [Split Order](SPLIT_ORDER.md)
+
+M02.3 covers synthetic capability-aware navigation. M02.5 covers the synthetic dashboard and requirements documentation. Order mutations and persistence, Split Order transactions, trailer operations, POD signatures, billing changes, GPS, routing APIs, and production audit persistence follow the approved module sequence. [Delivery sequence](ROADMAP.md#operational-delivery-dependencies)
 
 ## Future features
 
