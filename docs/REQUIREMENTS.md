@@ -50,6 +50,34 @@ Use M02 to design the responsive web application shell and shared UI patterns wi
 
 The proposed productivity scope for M02 covers shell-level favorites, recent pages, appearance and density preferences, and shared interaction patterns. Record previews and editing, saved filters, configurable columns, and persistence of module list state follow the relevant business modules. [Productivity scope](UX_PRINCIPLES.md#proposed-productivity-and-personalization-scope)
 
+## Order management, dispatch, and dashboard
+
+### Navigation and order views
+
+Use the expandable Manage Orders group in Operations. The navigation requirements define its six destinations, shared filtered views, and considerations for permission-aware counters. [Manage Orders navigation](NAVIGATION.md#manage-orders)
+
+### Proposed lifecycle
+
+The proposed normal sequence is **Draft → Pending Assignment → Assigned → Dispatched → Accepted → En Route to Pickup → Loaded → In Transit → At Delivery → Delivered → Completed**. **Cancelled** is also a proposed primary status. Finalize valid transitions, the conditions for cancellation, and exceptions during M04 and M05. Track operational risk indicators such as **At risk** separately from the primary lifecycle status.
+
+Support orders planned weeks or months in advance and future bulk creation and imports. Resource assignment and sending dispatch instructions to the driver are distinct actions.
+
+### Resource assignment and dispatch
+
+Associate transport orders with a driver, a truck or other suitable vehicle, a trailer where applicable, and a responsible dispatcher. Support equipment configurations that operate without a trailer. Plan quick assignment and reassignment from the order list.
+
+Future assignment validation must cover resource availability, overlapping assignments, equipment compatibility, maintenance restrictions, and relevant compliance requirements. Audit every assignment, reassignment, unassignment, and dispatch action. [Business record history](AUDIT_TRAIL.md#business-record-history)
+
+### Dashboard order widget
+
+The dashboard Transport Orders widget shows Order ID, Route, Driver, Truck, Trailer, and Current status. Identify unassigned resources clearly and distinguish equipment for which a trailer is inapplicable. Show pending, assigned, completed, and cancelled summaries with explicit reporting periods and direct navigation to the corresponding order views. Restrict results and counts to the user's effective permissions. Define reporting periods and their date basis during dashboard design.
+
+### Configurable order tables
+
+Plan permission-aware columns for Order ID, Customer, Customer reference, Pickup location and date/time, Delivery location and date/time, Driver, Truck, Trailer, Equipment type, Dispatcher, Status, Rate, Distance, Profit, Created by, and Last updated. Plan column visibility and ordering, saved views, filtering, sorting, and bulk operations. Enforce effective permissions for financial fields such as Rate and Profit on the server, including when a user opens a saved view or requests a bulk operation.
+
+M02.2 records these requirements. M02.3 covers synthetic capability-aware navigation and M02.5 covers the dashboard demonstration. M04, M05, and M06 cover the respective business workflows. [Order and dashboard delivery](ROADMAP.md#order-and-dashboard-delivery)
+
 ## Future features
 
 Mobile, GPS and other external integrations, accounting, documents and compliance, reporting, and AI automation are planned for later work. Their exact scope and sequencing within the roadmap are subject to validation. See the [product vision](PRODUCT_VISION.md) and [roadmap](ROADMAP.md).

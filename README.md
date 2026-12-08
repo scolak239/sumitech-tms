@@ -23,7 +23,9 @@ M02.1A extends those documents with the internal SumiTech Platform Admin require
 
 M02.1B documents protected environments, backup and recovery, safe record deletion, and business and administrative audit requirements. Operational backups, tested recovery, critical audit logging, and verified production access controls are required before accepting real customer data. [Data protection](docs/DATA_PROTECTION.md) · [Audit trail](docs/AUDIT_TRAIL.md)
 
-The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** is the next implementation task and awaits owner authorization to begin. The approved visual direction guides component work, with exact refinements subject to rendered review. [Approved design direction](docs/DESIGN_SYSTEM.md#approved-visual-direction-and-candidate-tokens)
+The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** is complete. It delivers shared UI primitives, persistent theme and density preferences, and the development Component Showcase. The owner accepted the rendered desktop light and dark direction as the design foundation. **M02.3 — Application Shell & Navigation** is the next implementation task and awaits separate authorization. [Design system](docs/DESIGN_SYSTEM.md) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
+
+The Manage Orders navigation, order workflows, and dashboard requirements are documented for future stages. [Order and dashboard delivery](docs/ROADMAP.md#order-and-dashboard-delivery)
 
 ## Local development
 
@@ -34,7 +36,9 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the development landing page. Use Ctrl+C to stop the server. M01 runs without environment variables. When a later feature needs local configuration, use the comments in `.env.example` and keep real values in the ignored `.env.local` file.
+Open [http://localhost:3000/dev/components](http://localhost:3000/dev/components) to review the Component Showcase. The [development landing page](http://localhost:3000) also links to it. Use the local URL printed by Next.js if the port differs. The showcase uses synthetic transport records, and production requests to the route return 404.
+
+Use Ctrl+C to stop the server. The foundation and showcase run without environment variables. When a later feature needs local configuration, use the comments in `.env.example` and keep real values in the ignored `.env.local` file.
 
 Run the local checks below. The type check generates Next.js route types before invoking TypeScript.
 

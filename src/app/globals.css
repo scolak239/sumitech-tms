@@ -1,1 +1,167 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: system-ui, "Segoe UI", sans-serif;
+
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.25rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.3125rem;
+  --text-section: 1.125rem;
+  --text-section--line-height: 1.625rem;
+  --text-title: 1.5rem;
+  --text-title--line-height: 2rem;
+
+  --color-background: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-elevated: var(--elevated);
+  --color-foreground: var(--primary-text);
+  --color-muted-foreground: var(--secondary-text);
+  --color-border: var(--divider);
+  --color-control-border: var(--control-border);
+  --color-primary: var(--primary-fill);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary-foreground: var(--primary-label);
+  --color-hover: var(--hover-surface);
+  --color-selected: var(--selected-surface);
+  --color-selected-foreground: var(--selected-text);
+  --color-focus: var(--focus);
+  --color-disabled: var(--disabled-surface);
+  --color-disabled-foreground: var(--disabled-label);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-label);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-pressed: var(--destructive-pressed);
+  --color-scrim: var(--scrim);
+  --color-status-neutral: var(--neutral-surface);
+  --color-status-neutral-foreground: var(--neutral-text);
+  --color-status-info: var(--info-surface);
+  --color-status-info-foreground: var(--info-text);
+  --color-status-success: var(--success-surface);
+  --color-status-success-foreground: var(--success-text);
+  --color-status-warning: var(--warning-surface);
+  --color-status-warning-foreground: var(--warning-text);
+  --color-status-error: var(--error-surface);
+  --color-status-error-foreground: var(--error-text);
+
+  --radius-badge: 4px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --radius-overlay: 12px;
+  --shadow-panel: var(--panel-shadow);
+  --shadow-overlay: var(--overlay-shadow);
+  --spacing-control: var(--control-height);
+  --spacing-row: var(--row-height);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f5f7fa;
+  --surface: #ffffff;
+  --surface-secondary: #edf1f6;
+  --elevated: #ffffff;
+  --primary-text: #182230;
+  --secondary-text: #475467;
+  --divider: #d0d5dd;
+  --control-border: #667085;
+  --primary-fill: #245b78;
+  --primary-hover: #1c4a62;
+  --primary-pressed: #163b50;
+  --primary-label: #ffffff;
+  --hover-surface: #eef2f6;
+  --selected-surface: #e5f0f6;
+  --selected-text: #16445c;
+  --focus: #006c91;
+  --disabled-surface: #e9edf2;
+  --disabled-label: #596579;
+  --destructive: #8d2f35;
+  --destructive-label: #ffffff;
+  --destructive-hover: #78252b;
+  --destructive-pressed: #652028;
+  --scrim: rgb(16 24 32 / 52%);
+  --neutral-text: #475467;
+  --neutral-surface: #eef2f6;
+  --info-text: #204d6d;
+  --info-surface: #e8f2fa;
+  --success-text: #146044;
+  --success-surface: #e5f4ed;
+  --warning-text: #704300;
+  --warning-surface: #fff2d8;
+  --error-text: #8d2f35;
+  --error-surface: #fcebed;
+  --panel-shadow: 0 1px 3px rgb(24 34 48 / 10%);
+  --overlay-shadow: 0 8px 24px rgb(24 34 48 / 14%);
+  --control-height: 2.5rem;
+  --row-height: 2.75rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #111820;
+  --surface: #19232e;
+  --surface-secondary: #202c38;
+  --elevated: #202c38;
+  --primary-text: #eef2f6;
+  --secondary-text: #aebac8;
+  --divider: #384554;
+  --control-border: #8695a8;
+  --primary-fill: #86bcd8;
+  --primary-hover: #a3cce1;
+  --primary-pressed: #6ba6c3;
+  --primary-label: #13212b;
+  --hover-surface: #263545;
+  --selected-surface: #263e51;
+  --selected-text: #c9e6f5;
+  --focus: #a9dbf5;
+  --disabled-surface: #293544;
+  --disabled-label: #a0adbb;
+  --destructive: #f4aeb4;
+  --destructive-label: #32151c;
+  --destructive-hover: #f8c0c5;
+  --destructive-pressed: #eaa0a7;
+  --scrim: rgb(5 10 16 / 68%);
+  --neutral-text: #c6d1dd;
+  --neutral-surface: #293544;
+  --info-text: #a8d4f0;
+  --info-surface: #243d52;
+  --success-text: #a7debf;
+  --success-surface: #19382d;
+  --warning-text: #f5d095;
+  --warning-surface: #463319;
+  --error-text: #f4aeb4;
+  --error-surface: #492a30;
+  --panel-shadow: 0 1px 3px rgb(0 0 0 / 28%);
+  --overlay-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+:root[data-density="compact"] {
+  --control-height: 2rem;
+  --row-height: 2.25rem;
+}
+
+@media (pointer: coarse) {
+  :root,
+  :root[data-density="compact"] {
+    --control-height: 2.75rem;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

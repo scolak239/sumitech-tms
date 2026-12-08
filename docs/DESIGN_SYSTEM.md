@@ -6,7 +6,7 @@ Use soft neutral backgrounds, muted professional accents, clear typography, cons
 
 ## Approved visual direction and candidate tokens
 
-The approved M02.2 starting direction uses soft cool-neutral surfaces, muted blue primary accents, a system font stack, Lucide icons, and light, dark, and system themes. Exact color values, typography scale, and other visual refinements are candidates for owner review in rendered components.
+The approved M02.2 direction uses soft cool-neutral surfaces, muted blue primary accents, a system font stack, Lucide icons, and light, dark, and system themes. The candidate tokens below informed the rendered design the owner accepted. The implemented tokens are defined in `src/app/globals.css`. [Rendered review](#m022-rendered-review)
 
 ### Color
 
@@ -79,4 +79,11 @@ Design for desktop operations first and verify responsive tablet and mobile layo
 
 ## M02.2 rendered review
 
-Once implementation is authorized, review exact colors, type scale, spacing, control sizing, and other visual refinements with the owner in rendered tables, forms, and overlay examples. Check contrast and focus states in both themes and verify that long labels, compact spacing, touch targets, and reduced motion remain usable.
+The owner reviewed desktop light and dark screenshots on December 8, 2026 and accepted the rendered direction as the design foundation. Preserve the existing palette, typography, table density, status indicators, button styles, and minimal appearance. Use the development Component Showcase at `/dev/components` to check contrast and focus in both themes, compare both densities, and inspect long labels, touch targets, and reduced motion.
+
+## M02.2 implementation
+
+- Centralized the light and dark palette, semantic colors, type scale, surface and overlay shadows, radii, and sizing in `src/app/globals.css`. Tailwind utilities reference these tokens. Added secondary and elevated surfaces and destructive action variants to cover the rendered examples.
+- Used `next-themes` to apply the selected light, dark, or system appearance before paint. Preferences are stored in the browser. The root document applies the stored density before paint, with comfortable as the default. Comfortable and compact table rows target 44 px and 36 px on desktop, with density-aware controls and larger targets on coarse pointers. Global reduced-motion styles minimize transitions and animation.
+- Added source-owned shadcn-style primitives in `src/components/ui/` using targeted Radix packages for overlays and tabs, Lucide icons, native form controls, and Sonner notifications. The operational table provides headers, numeric alignment, labelled horizontal overflow, and loading and empty states. [shadcn/ui manual installation](https://ui.shadcn.com/docs/installation/manual)
+- The showcase uses synthetic records and interactive examples. Its server route serves a development preview and returns 404 in production. [Local development](../README.md#local-development)

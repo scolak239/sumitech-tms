@@ -21,7 +21,7 @@ Provide a consistent **History** interface for critical records across the relev
 | Area | Examples to record when applicable |
 | --- | --- |
 | Transport orders | Creation, modification, cancellation, deletion, restoration, status changes, and rate changes |
-| Planning and dispatch | Vehicle and trailer assignment, driver assignment and reassignment, dispatch actions, and instructions sent to drivers |
+| Planning and dispatch | Assignment, reassignment, and unassignment of drivers, vehicles, trailers where applicable, and responsible dispatchers. Audit dispatch actions and instructions sent to drivers. [Order resource assignment](REQUIREMENTS.md#resource-assignment-and-dispatch) |
 | Execution | Pickup and delivery confirmations and resulting status changes |
 | Financial records | Expense modifications and invoice creation, issuance, sending, and correction |
 | Documents | Document changes and record links where relevant |

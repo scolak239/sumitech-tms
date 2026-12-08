@@ -130,3 +130,23 @@ M02.1B covers documentation. Production recovery objectives, retention schedules
 Final review covered all 16 Markdown documents, 143 local links and anchors, all 14 main milestones, decision statuses, and the 15-file documentation commit inventory. Git whitespace and credential-pattern checks passed.
 
 M02 remains the current milestone. M02.2 is ready for separate implementation authorization. The owner authorized synchronization of the documentation baseline. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)
+
+## December 8, 2026 — M02.2 design system and UI components
+
+- Added semantic light and dark tokens, shared UI primitives, and a development-only showcase with synthetic transport orders. Theme and density persist in the browser. Comfortable and compact desktop rows measure 44 px and 36 px. The M01 landing page links to the showcase in development. [Design system](DESIGN_SYSTEM.md#m022-implementation)
+- The owner reviewed the desktop light and dark screenshots and accepted the rendered palette, typography, table density, status indicators, button styles, and minimal appearance as the design foundation. [Decision record](DECISIONS.md#confirmed-on-december-8-2026)
+- Documented the Manage Orders navigation, proposed lifecycle, resource assignment and dispatch, audit events, dashboard summaries and resource fields, and configurable order tables. Implementation follows the assigned later stages. [Order requirements](REQUIREMENTS.md#order-management-dispatch-and-dashboard) · [Delivery stages](ROADMAP.md#order-and-dashboard-delivery)
+
+| Check | Result |
+| --- | --- |
+| `npm.cmd run lint` | Passed with zero warnings. |
+| `npm.cmd run typecheck` | Passed Next.js route type generation and strict TypeScript checking. |
+| `npm.cmd run build` | Passed using the existing Webpack and WASM fallback. Windows Application Control blocked native SWC. Next.js reported that it skipped its build lock with WASM bindings. |
+| `npm.cmd audit --include=dev --json` | The npm advisory service reported zero known vulnerabilities across runtime and development dependencies. The sandboxed request was blocked and the read-only request succeeded with registry access. |
+| HTTP and production artifacts | Development `/` and `/dev/components` returned 200. Production `/` returned 200 without a showcase link. Direct and React Server Component requests to the showcase resolved to 404. The production server and browser artifacts contained no showcase content in the scan. |
+| Responsive Chrome checks | No page-level horizontal overflow at 320, 390, 768, 1366, 1920, or 2560 px. Table scrolling stayed inside its container at 390 px. Tested touch controls and section links measured at least 44 px tall. |
+| Accessibility and interaction | Checked 68 token contrast pairs across both themes. Verified keyboard menus and tabs, dialog focus containment and restoration, form error focus, reduced motion, toast feedback, and accessible names for representative controls and landmarks in Chrome's accessibility tree. Manual screen-reader testing remains outstanding and is tracked under M02.8. |
+| Presentation preferences | Chrome verified light, dark, and system modes, response to system appearance changes, both densities, and persistence across reloads. |
+| Repository hygiene | Checked whitespace in tracked and new files, local documentation links and anchors, all 14 main milestones, and the 32-file change inventory. The credential-pattern scan found no matches. |
+
+The owner approved M02.2 and authorized committing and pushing the verified changes. M02.2 is complete. M02 remains the current milestone. M02.3 — Application Shell & Navigation is the next implementation task and awaits separate authorization. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)

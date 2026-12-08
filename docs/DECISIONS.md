@@ -30,6 +30,13 @@ The owner accepted the M02.1A architectural direction in D018–D021 and approve
 
 The owner gave final approval to M02.1, M02.1A, and M02.1B as documentation stages. The approval includes dynamic permission-aware navigation, production isolation and least privilege, automated backups and disaster recovery, safe deletion and restoration, the three audit visibility levels, and the readiness checks before real customer data. D024 records the starting direction for M02.2. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)
 
+## Confirmed on December 8, 2026
+
+| ID | Decision | Rationale and effect |
+| --- | --- | --- |
+| D032 | Use the rendered desktop light and dark M02.2 design as the foundation. Preserve the palette, typography, table density, status indicators, button styles, and minimal appearance. | Centralized CSS tokens and source-owned shadcn-style primitives use targeted Radix packages, native form controls, Lucide icons, and Sonner. Theme and density remain browser-local, and the showcase is development-only. [Design system implementation](DESIGN_SYSTEM.md#m022-implementation) |
+| D033 | Use a Manage Orders group with views over shared order data. Model resource assignment and dispatch as distinct actions. Include resource fields and links to filtered order views on the dashboard. | M02.2 records the requirements. M02.3 and M02.5 cover synthetic navigation and dashboard demonstrations. Lifecycle transitions stay proposed until M04 and M05. Evaluate sidebar counters against access and query costs during implementation. [Order requirements](REQUIREMENTS.md#order-management-dispatch-and-dashboard) |
+
 ## Accepted provisional engineering targets on December 7, 2026
 
 | ID | Target | Validation required |

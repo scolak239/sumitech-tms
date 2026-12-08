@@ -13,7 +13,7 @@ The structure below is a design proposal for the product over time. Availability
 | Sidebar item or group | Proposed destinations |
 | --- | --- |
 | Dashboard | Dashboard |
-| Operations | Transport Orders, Dispatch Board, Live Tracking |
+| Operations | Manage Orders, Dispatch Board, Live Tracking |
 | Fleet | Vehicles, Trailers, Maintenance |
 | People | Drivers, Employees |
 | Business Partners | Customers, Partners, Contacts |
@@ -24,7 +24,20 @@ The structure below is a design proposal for the product over time. Availability
 
 Propose a short favorites section for pinned destinations, a visible command center trigger, and a shared place for available Quick Create actions. A route or action should have one canonical label and destination across entry points. Confirm the group order and the most useful defaults with the owner and representative users.
 
-The owner approved **Business Partners** as the starting group label, with **Customers**, **Partners**, and **Contacts** as its child destinations. The other sidebar arrangement decisions remain proposals.
+The owner approved **Business Partners** as the starting group label, with **Customers**, **Partners**, and **Contacts** as its child destinations. The owner also confirmed **Manage Orders** within **Operations**. The remaining sidebar arrangement decisions are proposals.
+
+## Manage Orders
+
+| Destination | Scope |
+| --- | --- |
+| Create Order | Open the order creation workflow when available and permitted. |
+| All Orders | Show all orders the user is permitted to see, regardless of lifecycle status. |
+| Pending Orders | Show orders awaiting resource assignment, including orders created or imported in advance. |
+| Assigned Orders | Show assigned orders and active transport orders. |
+| Completed Orders | Show completed orders. |
+| Cancelled Orders | Show cancelled orders. |
+
+The expandable group uses shared order data with filtered views. Evaluate optional sidebar counters for authorized orders only and avoid a separate expensive query per view on routine navigation. M02.3 demonstrates the structure and visibility using a synthetic capability context. [Order requirements](REQUIREMENTS.md#order-management-dispatch-and-dashboard) · [Delivery stages](ROADMAP.md#order-and-dashboard-delivery)
 
 ## Dynamic customer navigation
 
