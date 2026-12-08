@@ -23,7 +23,7 @@ Security and quality assurance run across M01 to M14. Each milestone includes re
 
 ## M02 work breakdown
 
-The project owner closed M01 after GitHub synchronization. M02 is the current milestone. The owner approved all three M02.1 documentation stages and the rendered M02.2 desktop light and dark direction. M02.2 is complete and M02.3 is the next implementation task.
+The project owner closed M01 after GitHub synchronization. M02 is the current milestone. The owner approved all three M02.1 documentation stages, the M02.2 design system, and the M02.3 shell, navigation, and final UI refinements. M02.3 is complete. M02.4 is the next implementation task and awaits separate owner authorization.
 
 | Stage | Intended outcome | Status |
 | --- | --- | --- |
@@ -31,14 +31,14 @@ The project owner closed M01 after GitHub synchronization. M02 is the current mi
 | M02.1A — Platform Administration Requirements | Extend M02.1 documentation with the platform and customer boundaries, commercial and entitlement requirements, permission hierarchy, support safeguards, and candidate UX defaults before M02.2. | Documentation complete |
 | M02.1B — Data Protection, Backup, Disaster Recovery & Audit Trail Requirements | Document environment isolation, backup and recovery objectives, safe deletion, critical audit events, and the readiness checks required before real customer data. | Documentation complete |
 | M02.2 — Design System & UI Components | Implement shared components, theme and density settings, and a development-only showcase. | Complete |
-| M02.3 — Application Shell & Navigation | Build the responsive shell and approved navigation, including the Manage Orders group with synthetic capability-aware visibility. | Next implementation task, awaiting authorization |
-| M02.4 — Global Command Center | Add accessible local page and action discovery with keyboard shortcuts, synonyms, categories, and recent pages. | Planned |
+| M02.3 — Application Shell & Navigation | Build the responsive shell and approved navigation, including the Manage Orders group with synthetic capability-aware visibility. | Complete |
+| M02.4 — Global Command Center | Add accessible local page and action discovery with keyboard shortcuts, synonyms, categories, and recent pages. | Next implementation task, awaiting authorization |
 | M02.5 — Dashboard | Build an operational dashboard with labeled synthetic content, order summaries and resource columns, and available shell actions. | Planned |
 | M02.6 — Productivity & Personalization | Add approved shell-level favorites, theme and density preferences, and available Quick Create actions. Establish shared patterns for later modules. | Planned |
 | M02.7 — AI Assistant Interface | Design the integrated assistant interface and clearly labeled synthetic demonstration states. | Planned |
 | M02.8 — Final Quality Assurance | Verify shell accessibility and responsiveness, task paths, both themes and densities, reduced motion, command discovery, and clear demonstration labels. Include manual screen-reader testing of shared components and shell interactions. | Planned |
 
-M02.3 awaits separate owner authorization. Business record search and actions follow the relevant modules. Future assistant integration requires separate approval. [UX principles](UX_PRINCIPLES.md) · [Design system](DESIGN_SYSTEM.md#m022-rendered-review) · [Navigation](NAVIGATION.md)
+M02.4 awaits separate owner authorization. Business record search and actions follow the relevant modules. Future assistant integration requires separate approval. [UX principles](UX_PRINCIPLES.md) · [Design system](DESIGN_SYSTEM.md#m022-rendered-review) · [Navigation](NAVIGATION.md)
 
 M02 may prepare a local navigation registry and a clearly labeled synthetic capability context for the customer application shell. Its design and implementation scope remains customer-facing. [Delivery boundaries](PLATFORM_ADMINISTRATION.md#delivery-boundaries)
 

@@ -1,0 +1,59 @@
+import { isNavigationGroup, modules, type Capability, type Destination, type ModuleId, type NavigationItem } from "./navigation";
+
+export const demoUser = { name: "Alex Morgan", initials: "AM" };
+
+export type DemoWorkspace = {
+  id: string;
+  name: string;
+  role: string;
+  entitledModules: readonly ModuleId[];
+  enabledModules: readonly ModuleId[];
+  availableModules: readonly ModuleId[];
+  capabilities: readonly Capability[];
+};
+
+const allModules = Object.keys(modules) as ModuleId[];
+const viewCapabilities = allModules.map((module): Capability => `${module}.view`);
+
+export const demoWorkspaces: readonly DemoWorkspace[] = [
+  {
+    id: "transport", name: "Demo Transport", role: "Company Owner",
+    entitledModules: allModules, enabledModules: allModules, availableModules: allModules,
+    capabilities: [...viewCapabilities, "orders.create"],
+  },
+  {
+    id: "logistics", name: "Demo Logistics", role: "Operations Manager",
+    entitledModules: allModules.filter((module) => module !== "finance"),
+    enabledModules: allModules.filter((module) => module !== "reports"),
+    availableModules: allModules.filter((module) => module !== "tracking"),
+    capabilities: viewCapabilities,
+  },
+  {
+    id: "freight", name: "Demo Freight", role: "Dispatcher",
+    entitledModules: allModules, enabledModules: allModules, availableModules: allModules,
+    capabilities: ["dashboard.view", "orders.view", "orders.create", "dispatch.view", "drivers.view", "settings.view"],
+  },
+];
+
+const defaultWorkspace = demoWorkspaces[0];
+
+export function getDemoWorkspace(id: string | null) {
+  return demoWorkspaces.find((workspace) => workspace.id === id) ?? defaultWorkspace;
+}
+
+export function isVisibleInDemo(destination: Destination, workspace: DemoWorkspace) {
+  return destination.availability !== "unavailable"
+    && workspace.availableModules.includes(destination.module)
+    && workspace.entitledModules.includes(destination.module)
+    && workspace.enabledModules.includes(destination.module)
+    && workspace.capabilities.includes(destination.capability);
+}
+
+export function visibleNavigation(items: readonly NavigationItem[], workspace: DemoWorkspace): NavigationItem[] {
+  return items.flatMap((item): NavigationItem[] => {
+    if (!isNavigationGroup(item)) return isVisibleInDemo(item, workspace) ? [item] : [];
+
+    const children = visibleNavigation(item.children, workspace);
+    return children.length ? [{ ...item, children }] : [];
+  });
+}

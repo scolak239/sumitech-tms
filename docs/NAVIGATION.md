@@ -4,13 +4,13 @@
 
 Keep application navigation consistent, quick to scan, and expandable as modules are delivered. Make frequent destinations available through favorites, global search, or shortcuts. Target one or two navigation interactions for common operational workflows wherever practical. Make unavailable capabilities clear in design demonstrations, and expose available routes and actions in the working shell. [UX principles](UX_PRINCIPLES.md)
 
-## Proposed sidebar
+## Approved sidebar hierarchy
 
-Use a collapsible sidebar with labeled module groups. Show the current destination and expand its group when useful. Compact navigation should retain accessible names and let people reveal full labels. On narrow screens, consider a keyboard-accessible drawer that provides the same destinations and returns focus to its trigger when dismissed.
+Use a collapsible 240 px sidebar with labeled module groups and a 64 px collapsed rail. Show the current destination and expand its ancestors on route changes. Desktop rows have a 40 px comfortable and 32 px compact minimum height at the default text size. Compact navigation retains accessible names and reveals full labels in tooltips and menus. The narrow-screen drawer uses the same destinations with 44 px minimum rows and returns focus to its trigger when dismissed.
 
-The structure below is a design proposal for the product over time. Availability follows module delivery and access permissions.
+The owner approved this hierarchy for M02.3. Availability follows the capability context. Destinations currently render previews for future modules.
 
-| Sidebar item or group | Proposed destinations |
+| Sidebar item or group | Destinations |
 | --- | --- |
 | Dashboard | Dashboard |
 | Operations | Manage Orders, Dispatch Board, Live Tracking |
@@ -24,8 +24,6 @@ The structure below is a design proposal for the product over time. Availability
 
 Propose a short favorites section for pinned destinations, a visible command center trigger, and a shared place for available Quick Create actions. A route or action should have one canonical label and destination across entry points. Confirm the group order and the most useful defaults with the owner and representative users.
 
-The owner approved **Business Partners** as the starting group label, with **Customers**, **Partners**, and **Contacts** as its child destinations. The owner also confirmed **Manage Orders** within **Operations**. The remaining sidebar arrangement decisions are proposals.
-
 ## Manage Orders
 
 | Destination | Scope |
@@ -38,6 +36,16 @@ The owner approved **Business Partners** as the starting group label, with **Cus
 | Cancelled Orders | Show cancelled orders. |
 
 The expandable group uses shared order data with filtered views. Evaluate optional sidebar counters for authorized orders only and avoid a separate expensive query per view on routine navigation. M02.3 demonstrates the structure and visibility using a synthetic capability context. [Order requirements](REQUIREMENTS.md#order-management-dispatch-and-dashboard) · [Delivery stages](ROADMAP.md#order-and-dashboard-delivery)
+
+## M02.3 shell and routes
+
+The shared App Router layout under `/workspace` renders the sidebar, header, breadcrumbs, and main landmark. `/workspace` opens Dashboard. Registered destinations such as `/workspace/orders/pending` and `/workspace/fleet/vehicles` use one route-driven placeholder. Groups organize their children without landing pages. Unknown workspace paths use the workspace not-found page.
+
+`src/features/workspace/navigation.ts` is the typed registry for sidebar entries, breadcrumbs, route identifiers, icons, modules, descriptions, capability metadata, preview availability, synonyms, favorite eligibility, and the future Create Order quick action. The header labels the Global Command Center as planned. M02.4 will implement it.
+
+**Switch workspace** lists the synthetic companies with their roles and marks the active company. The avatar opens a demo profile menu with the current role, Preferences, and Settings. Preferences opens the existing dialog with the shared theme and density controls. The desktop rail preference and selected synthetic company are stored in the browser.
+
+The same demo user has a different role in Demo Transport, Demo Logistics, and Demo Freight. The shell tests each destination against synthetic module availability, entitlements, company settings, and user capabilities. Groups with zero visible children are omitted. Switching to a company where the current page is hidden returns to Dashboard. Opening a hidden destination directly shows a demo-unavailable state with a Dashboard link. Browser state drives demonstration presentation only. Production authorization and tenant isolation belong to the server-side policy planned for M03. [Architecture](ARCHITECTURE.md#m023-customer-workspace) · [Platform access policy](PLATFORM_ADMINISTRATION.md#confirmed-permission-hierarchy)
 
 ## Dynamic customer navigation
 

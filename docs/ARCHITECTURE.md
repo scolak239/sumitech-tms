@@ -56,6 +56,12 @@ Prepare the M02 customer navigation registry to associate routes, actions, and w
 
 Keep company membership scope explicit when users belong to several companies. The approved direction for controlled support access uses a dedicated session that preserves both the platform actor and effective customer context. The minimum administration foundation belongs to M03. Session design, route structure, and detailed permissions require implementation review. [Delivery boundaries](PLATFORM_ADMINISTRATION.md#delivery-boundaries)
 
+## M02.3 customer workspace
+
+`src/app/workspace/layout.tsx` provides one persistent customer shell for Dashboard and destinations under `/workspace`. Known destination pages render shared server-side placeholder content and static route metadata. Interactive shell controls read a synthetic, browser-local context in `src/features/workspace/`. A typed registry supplies path lookup and hierarchy to the route handler, sidebar, and breadcrumbs. Unknown workspace paths use the segment not-found page.
+
+The synthetic context filters navigation and shows the preview unavailable state. All served workspace content is synthetic. Production company membership, tenant scoping, and permissions will require M03 server-side enforcement before protected records or actions are introduced. The temporary root landing page links into the workspace. `/dev/components` retains its development-only behavior. [Navigation](NAVIGATION.md#m023-shell-and-routes)
+
 ## Confirmed resilience and audit architecture requirements
 
 - Isolate development, staging, and production with distinct databases and credentials. Plan least-privilege application access and controlled migration and recovery access. Protect database backups, document and object storage, and required configuration through encrypted, isolated backup and recovery boundaries. [Data protection](DATA_PROTECTION.md)
@@ -81,6 +87,5 @@ Database implementation, authentication providers, hosting, and other backend in
 ## Assumptions and open decisions
 
 - One application deployment is expected to be manageable during early development. Revisit the deployment model when usage, reliability, or operational requirements warrant it.
-- M02 will define the application shell's routes, navigation, and shared UI conventions within the approved App Router structure.
 - The identity provider, session strategy, tenant model, database enforcement, and audit storage design require review before identity or tenant data is implemented.
 - Hosting, data residency, backup objectives, background processing, and integration providers remain open pending workload, privacy, and budget requirements.

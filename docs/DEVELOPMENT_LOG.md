@@ -150,3 +150,39 @@ M02 remains the current milestone. M02.2 is ready for separate implementation au
 | Repository hygiene | Checked whitespace in tracked and new files, local documentation links and anchors, all 14 main milestones, and the 32-file change inventory. The credential-pattern scan found no matches. |
 
 The owner approved M02.2 and authorized committing and pushing the verified changes. M02.2 is complete. M02 remains the current milestone. M02.3 — Application Shell & Navigation is the next implementation task and awaits separate authorization. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)
+
+## December 8, 2026 — M02.3 application shell and navigation
+
+- Began from the approved M02.2 commit `d48330b9348711d6accf8312cf7d7c7b0bb3eb26` with a clean `main` tracking `origin/main`.
+- Added the shared `/workspace` layout, Dashboard preview, and 23 module destinations using one placeholder renderer. The registry supplies sidebar links, breadcrumbs, route titles, and capability metadata, including the nested Manage Orders destinations. The Command Center entry identifies M02.4 as planned. [Navigation](NAVIGATION.md#m023-shell-and-routes)
+- Reused the approved design tokens, Lucide icons, shared overlays, and theme and density controls. Added the collapsible independently scrolling sidebar, responsive navigation drawer, synthetic profile, and browser-local selection of the demo workspace and desktop sidebar mode. [Design system](DESIGN_SYSTEM.md)
+- Demonstrated synthetic company entitlements, configuration, technical availability, and capabilities using three companies. Switching to a company where the open page is unavailable returns to Dashboard. Opening a hidden destination directly shows a recovery link. M03 retains responsibility for production authorization and tenant isolation. [Workspace architecture](ARCHITECTURE.md#m023-customer-workspace)
+
+| Check | Result |
+| --- | --- |
+| `npm.cmd run lint` and `npm.cmd run typecheck` | Passed with zero ESLint warnings and strict TypeScript enabled. |
+| `npm.cmd run build` | Passed with Webpack and the SWC WASM fallback. Windows Application Control blocked native SWC, and Next.js reported that it skipped its build lock with WASM bindings. |
+| Development and production routes | All 24 production workspace destinations returned HTTP 200 with correct titles, breadcrumbs, and preview content. An unknown workspace URL returned 404 within the shell. The showcase returned HTTP 200 in development and 404 for page and React Server Component requests in production. The production artifact scan found no showcase content. |
+| `npm.cmd audit --include=dev --json` | The npm advisory service reported zero known vulnerabilities. The existing dependency manifest and lockfile are unchanged. |
+| Chrome navigation and presentation | Verified direct access, refresh, browser back and forward, breadcrumbs, current and ancestor styles, icon tooltips, independently scrolling sidebar, all three synthetic workspace contexts, Dashboard fallback, profile Settings navigation, and persistence of workspace, sidebar, theme, and density. |
+| Chrome layout and accessibility | No page-level horizontal overflow at 320, 390, 768, 1366, 1920, and 2560 px. Verified drawer layout at mobile and tablet widths, 44 px tested touch controls, skip link, focus containment and restoration, representative accessible names, and reduced motion. Checked 74 token contrast pairs across both themes. Manual screen-reader testing remains tracked in M02.8. |
+| Repository hygiene | Checked 171 local links and anchors, all 14 main milestones, tracked and new file whitespace, and credential patterns. Verified the 18-file change inventory. |
+
+M02.3 awaits owner review. M02 remains the current milestone, and M02.4 — Global Command Center awaits separate authorization. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)
+
+## December 8, 2026 — M02.3 owner visual review and final UI refinements
+
+- The owner accepted the rendered light and dark shell, Manage Orders navigation, Pending Orders preview, collapsed sidebar, workspace switching, and profile preferences as the visual direction.
+- Reused the shared Radix menu for **Switch workspace**. The options show synthetic companies, their roles, and the active choice. The avatar menu shows initials, name, and the current demo role. **Preferences** opens the existing theme and density dialog, and **Settings** opens the settings preview. [Workspace navigation](NAVIGATION.md#m023-shell-and-routes)
+- Retained the 240 px expanded and 64 px collapsed sidebar, the approximately 56 px desktop header, and the 40 px comfortable and 32 px compact desktop rows. Narrow-screen navigation rows have a 44 px minimum.
+- Chrome verified all three workspace roles, checked indicators, keyboard selection and Escape, focus restoration, Dashboard recovery and direct hidden-route handling, profile actions, appearance preferences after reload, and nested navigation in both sidebar modes. The workspace menu and active company name fit at 320 px. Layout checks passed at the six previously tested widths, and the contrast check passed 76 shared token pairs across both themes. Manual screen-reader testing remains in M02.8.
+- ESLint, strict TypeScript, and the production build passed. Windows Application Control still blocks native SWC. Next.js built successfully using Webpack and the WASM fallback, which skips the build lock. All 24 workspace routes returned HTTP 200 in production. The development Component Showcase returned 200, and its production page and React Server Component requests resolved to 404. The production artifact scan found no showcase content.
+- Git whitespace and documentation link checks passed. The 19-file M02.3 change set remains unstaged and uses the existing dependencies. The final refinements await owner approval.
+
+## December 8, 2026 — M02.3 final approval
+
+- The owner approved the application shell, all 24 registered destinations and their hierarchy, and the final workspace and profile menus. The owner authorized committing and pushing the 19-file M02.3 change set.
+- Final verification passed ESLint with zero warnings, strict TypeScript, the Webpack production build, Git whitespace checks, and documentation link checks. The npm audit reported zero known vulnerabilities. The credential scan found no matches, and the workspace uses synthetic data. Windows Application Control still blocks native SWC. The verified WASM fallback skips the Next.js build lock.
+- Chrome reconfirmed the workspace recovery paths, keyboard navigation, focus restoration, both sidebar modes, theme and density persistence, and responsive layout from 320 to 2560 px. All 24 production workspace routes returned HTTP 200, and an unknown workspace route returned 404 within the shell. The Component Showcase returned 200 in development and 404 for page and React Server Component requests in production. Manual screen-reader testing remains scheduled for M02.8.
+
+M02.3 is complete. M02 remains the current milestone. M02.4 — Global Command Center is the next implementation task and awaits separate owner authorization. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)

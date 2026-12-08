@@ -23,7 +23,9 @@ M02.1A extends those documents with the internal SumiTech Platform Admin require
 
 M02.1B documents protected environments, backup and recovery, safe record deletion, and business and administrative audit requirements. Operational backups, tested recovery, critical audit logging, and verified production access controls are required before accepting real customer data. [Data protection](docs/DATA_PROTECTION.md) · [Audit trail](docs/AUDIT_TRAIL.md)
 
-The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** is complete. It delivers shared UI primitives, persistent theme and density preferences, and the development Component Showcase. The owner accepted the rendered desktop light and dark direction as the design foundation. **M02.3 — Application Shell & Navigation** is the next implementation task and awaits separate authorization. [Design system](docs/DESIGN_SYSTEM.md) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
+The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** delivered shared UI primitives, persistent theme and density preferences, and the development Component Showcase. The owner accepted the rendered desktop light and dark direction as the design foundation. [Design system](docs/DESIGN_SYSTEM.md)
+
+**M02.3 — Application Shell & Navigation** is complete. It delivers the responsive customer workspace, a shared route registry, and three synthetic companies whose navigation varies by capability. Module destinations are previews. The owner approved the shell, navigation hierarchy, and final workspace and profile menus. **M02.4 — Global Command Center** is the next implementation task and awaits separate owner authorization. [Navigation](docs/NAVIGATION.md#m023-shell-and-routes) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
 
 The Manage Orders navigation, order workflows, and dashboard requirements are documented for future stages. [Order and dashboard delivery](docs/ROADMAP.md#order-and-dashboard-delivery)
 
@@ -36,9 +38,9 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [http://localhost:3000/dev/components](http://localhost:3000/dev/components) to review the Component Showcase. The [development landing page](http://localhost:3000) also links to it. Use the local URL printed by Next.js if the port differs. The showcase uses synthetic transport records, and production requests to the route return 404.
+Open the [workspace dashboard](http://localhost:3000/workspace) to review the application shell. Select a demo company to see how its navigation changes. The [landing page](http://localhost:3000) also links to the [Component Showcase](http://localhost:3000/dev/components) in development. The showcase uses synthetic transport records and returns 404 in production. Use the local URL printed by Next.js if the port differs.
 
-Use Ctrl+C to stop the server. The foundation and showcase run without environment variables. When a later feature needs local configuration, use the comments in `.env.example` and keep real values in the ignored `.env.local` file.
+Use Ctrl+C to stop the server. The foundation, workspace preview, and showcase run without environment variables. When a later feature needs local configuration, use the comments in `.env.example` and keep real values in the ignored `.env.local` file.
 
 Run the local checks below. The type check generates Next.js route types before invoking TypeScript.
 

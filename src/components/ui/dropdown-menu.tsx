@@ -6,6 +6,10 @@ import { cn } from "@/lib/utils";
 
 export const DropdownMenu = DropdownMenuPrimitive.Root;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
+export const DropdownMenuItemIndicator = DropdownMenuPrimitive.ItemIndicator;
+
+const menuItemClass = "flex min-h-control cursor-default select-none items-center gap-2 rounded-control px-2.5 text-body outline-offset-[-2px] data-disabled:pointer-events-none data-disabled:text-disabled-foreground data-highlighted:bg-selected data-highlighted:text-selected-foreground [&_svg]:size-4";
 
 export function DropdownMenuContent({ className, sideOffset = 6, ...props }: ComponentProps<typeof DropdownMenuPrimitive.Content>) {
   return (
@@ -25,7 +29,21 @@ export function DropdownMenuItem({ className, ...props }: ComponentProps<typeof 
     <DropdownMenuPrimitive.Item
       {...props}
       data-slot="dropdown-menu-item"
-      className={cn("flex min-h-control cursor-default select-none items-center gap-2 rounded-control px-2.5 text-body outline-offset-[-2px] data-disabled:pointer-events-none data-disabled:text-disabled-foreground data-highlighted:bg-selected data-highlighted:text-selected-foreground [&_svg]:size-4", className)}
+      className={cn(menuItemClass, className)}
+    />
+  );
+}
+
+export function DropdownMenuLabel({ className, ...props }: ComponentProps<typeof DropdownMenuPrimitive.Label>) {
+  return <DropdownMenuPrimitive.Label {...props} className={cn("px-2.5 pt-1.5 text-body font-semibold", className)} />;
+}
+
+export function DropdownMenuRadioItem({ className, ...props }: ComponentProps<typeof DropdownMenuPrimitive.RadioItem>) {
+  return (
+    <DropdownMenuPrimitive.RadioItem
+      {...props}
+      data-slot="dropdown-menu-radio-item"
+      className={cn(menuItemClass, className)}
     />
   );
 }
