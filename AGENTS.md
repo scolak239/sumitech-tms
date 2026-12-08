@@ -18,6 +18,18 @@ These instructions apply throughout the SumiTech TMS repository.
 - Use synthetic development data. Do not use proprietary source code, confidential information, internal documentation, customer data, or other protected resources belonging to third parties.
 - Use `npm.cmd` and `npx.cmd` when needed in the documented PowerShell environment. Do not change Windows execution policies.
 
+## Access control
+
+- Keep platform and customer-company authorization separate. Enforce protected operations server-side with deny-by-default decisions. Treat navigation visibility and mock capability contexts as presentation. [Platform administration requirements](docs/PLATFORM_ADMINISTRATION.md)
+
+## Data protection and audit
+
+- Keep development and staging on synthetic data and separate from production. AI development agents must never access the production database, and production credentials must stay out of GitHub. Follow the production change, recovery, and audit requirements for any approved work on critical records. [Data protection](docs/DATA_PROTECTION.md) · [Audit trail](docs/AUDIT_TRAIL.md)
+
+## Product UX
+
+- Follow the approved **Keep it simple. Make it powerful.** philosophy and the accessibility, readability, consistency, and operational productivity requirements when designing or implementing UI. [UX principles](docs/UX_PRINCIPLES.md)
+
 ## Verification and closeout
 
 - Include testing and verification appropriate to the implemented functionality.

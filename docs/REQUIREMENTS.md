@@ -16,9 +16,39 @@
 - Design a responsive, accessible web interface. Use strong typing, reusable components, separate responsibilities, and minimal dependencies where practical.
 - Maintain security and quality assurance throughout development.
 
+## Confirmed M02 scope and UX requirements
+
+- M02.1 establishes the permanent UX philosophy, navigation requirements, and approved starting visual direction in documentation. M02.2 and later implementation stages require owner approval to begin.
+- Design the shell and dashboard with synthetic content for long-duration operational use. Prioritize readable information, consistent interactions, fast navigation, and short paths to frequent work.
+- Target WCAG 2.2 AA. Support keyboard use, visible focus, screen readers, accessible forms and validation, readable contrast and typography, responsive layouts, and reduced motion. English is the initial application language. Components must support localized strings and configurable date, time, number, and currency formatting. [UX principles](UX_PRINCIPLES.md)
+- Support light, dark, and system appearance preferences and compact and comfortable density. Represent statuses through semantic colors and text or icon cues. Use the approved starting direction and review exact visual refinements in rendered components. [Design system](DESIGN_SYSTEM.md)
+- Provide the Global Command Center from every application page. M02 covers local discovery of available pages and actions. Business record search follows its relevant modules and must enforce permissions and tenant isolation. [Global Command Center](NAVIGATION.md#global-command-center)
+- Deliver the AI Assistant interface with clearly labeled demonstration states in M02. Future assistant actions use authorized application operations and server-side authorization. Sensitive, destructive, financial, or externally visible actions require confirmation. Backend dependencies, external AI services, and live business workflows belong to separately approved work. [Future AI Assistant](NAVIGATION.md#future-sumitech-ai-assistant)
+
+## Confirmed platform administration requirements
+
+- Use one shared application codebase across customer companies, with separate customer-facing and privileged Platform Admin areas. Keep platform staff permissions and customer-company permissions independent.
+- Support users with multiple company memberships, scoped administrative search, and consolidated account, company, access, session, and support history. Apply permission checks to search and sensitive fields such as pricing.
+- Configure company feature entitlements, technical availability, and company settings independently of user permissions. Apply a consistent access policy across customer presentation and protected web, API, assistant, and mobile operations. Deactivation preserves customer data.
+- Restrict changes to commercial entitlements, plans, company pricing, owner privileges, platform-controlled features, and ownership to specifically authorized staff. Enforce customer delegation limits and protect the last valid company owner.
+- Authorize and audit account recovery and support access. Later **Login as User** must use a dedicated, time-limited, read-only-by-default support session with MFA, customer authorization, visible notice, revocation, and separate administrator and target identities.
+- Support configurable, effective-dated commercial terms, pricing history, and existing customer pricing protection. Plan manual administration and invoicing for the first customers, with billing automation remaining a later approval.
+
+M02.1A documents these requirements. M02 may prepare future-ready customer navigation and synthetic capability demonstrations. The minimum viable Platform Admin, company memberships, feature registry, entitlements, role-based authorization, and secure account lifecycle are part of the approved M03 direction. Detailed permissions, entitlement precedence edge cases, and implementation choices remain open. [Full platform requirements](PLATFORM_ADMINISTRATION.md) · [Approved M03 direction](ROADMAP.md#approved-m03-direction)
+
+## Confirmed data protection and audit requirements
+
+- Separate development, staging, and production databases and credentials. Use synthetic data for routine engineering and test work. Restrict production access, protect credentials, and explicitly authorize and audit emergency access.
+- Automate, monitor, and verify encrypted isolated backups for databases, documents and objects, and required application configuration. Support point-in-time recovery, full database recovery, and controlled tenant recovery. Test restores and protect risky migrations with verified recovery points.
+- Define module-specific retention, correction, and safe deletion policies. Record deletion and restoration history for eligible business records. Provide permission-controlled recovery and clear previews and confirmations for bulk actions.
+- Make critical business mutations and their audit records atomic or equivalently reliable. Provide permission-aware record, company, and platform audit views with data minimization, restricted modification, and authorized retention and exports.
+- Include security, backup, and basic audit capabilities across plans. Require operational production backups, successful restore tests, critical audit logging, and verified production access controls before accepting any real customer data. Recovery and retention targets require approval and validation. [Data protection](DATA_PROTECTION.md) · [Audit trail](AUDIT_TRAIL.md)
+
 ## Proposed initial product scope
 
 Use M02 to design the responsive web application shell and shared UI patterns with synthetic content. Use M03 to establish authentication and company management before handling company-scoped records. A candidate pilot would then let authorized staff manage a basic transport order, plan its dispatch, and refer to relevant fleet, driver, customer, or partner information. The owner will confirm the pilot boundary, workflows, and acceptance criteria before implementation.
+
+The proposed productivity scope for M02 covers shell-level favorites, recent pages, appearance and density preferences, and shared interaction patterns. Record previews and editing, saved filters, configurable columns, and persistence of module list state follow the relevant business modules. [Productivity scope](UX_PRINCIPLES.md#proposed-productivity-and-personalization-scope)
 
 ## Future features
 

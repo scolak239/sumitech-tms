@@ -6,6 +6,20 @@ SumiTech TMS will serve transportation and logistics companies as a commercial s
 
 SumiTech is building the product independently as a bootstrapped business. The product should remain modular, maintainable, and practical for a solo founder to develop. Accessibility, security, and privacy are part of the design from the start.
 
+## Confirmed product experience
+
+**Keep it simple. Make it powerful.** Design for transportation professionals who spend 8–10 hours per day in operational software. Make frequent work fast to find, keep information readable across long shifts, and use consistent, accessible interaction patterns across modules. [UX principles](UX_PRINCIPLES.md)
+
+The Global Command Center is a core capability for finding available pages and actions, with authorized record discovery to follow as business modules ship. The future SumiTech AI Assistant supports navigation, permitted information lookup, and authorized application actions. Consequential actions require appropriate user confirmation. M02 covers the assistant interface and labeled demonstrations. [Navigation and assistant requirements](NAVIGATION.md)
+
+## Confirmed internal platform direction
+
+The shared product codebase will serve the customer-facing SumiTech TMS and a distinct SumiTech Platform Admin area. Authorized SumiTech personnel will use the internal area to manage companies, user access, feature entitlements, commercial agreements, and controlled support. Tenant-specific combinations of features and commercial terms are administered through configuration. The first customer relationships can be administered and invoiced manually while later automation is evaluated. [Platform administration requirements](PLATFORM_ADMINISTRATION.md)
+
+## Confirmed data protection direction
+
+Transportation companies need to trust the platform with planned loads, operating history, and financial records. Automated, monitored, and tested backups, recovery procedures, and traceability of critical changes are foundational responsibilities. Security, backup, and basic audit capabilities are part of every subscription. Before the platform accepts real customer data, verify that recovery and production access controls work and that critical audit logging is operational. [Data protection](DATA_PROTECTION.md) · [Audit trail](AUDIT_TRAIL.md)
+
 ## Future capabilities
 
 | Area | Planned capabilities |

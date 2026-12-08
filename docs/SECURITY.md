@@ -20,6 +20,30 @@
 | Privacy and retention | Identify what personal data is needed, how it is used, and how long it is retained. Plan deletion and request handling against applicable GDPR requirements. |
 | Backup and recovery | Define recovery objectives, protect backups, and verify that restore procedures preserve data integrity and tenant isolation. |
 
+## Platform and company authorization
+
+- Enforce separate privileged authorizations for platform personnel and customer-company users, with deny-by-default server checks. Scope platform search, records, pricing fields, sessions, and audit history to the administrator's responsibilities. Company permissions are evaluated in the active membership.
+- Reserve changes to entitlements, plans, pricing, owner privileges, platform-controlled feature access, and ownership assignments for appropriately authorized platform staff. Limit company delegation to explicitly delegable permissions and entitled features. Protect against privilege escalation and loss of the last valid company owner.
+- Authorize and audit password resets, account recovery, and ownership changes. Preserve audit attribution for platform and customer roles. Keep authentication secrets out of administrative screens and logs.
+- Apply the same effective access policy to customer navigation and protected requests. Treat hidden controls and M02 mock capability contexts as presentation. Validate direct requests and re-evaluate after company or access changes. [Platform permission requirements](PLATFORM_ADMINISTRATION.md#confirmed-permission-hierarchy)
+
+## Privileged support and privacy review
+
+Before implementing **Login as User**, approve a security and privacy review of a dedicated support session. Require strong administrator authentication with MFA, dedicated permission, mandatory reason, ticket linkage where applicable, appropriate customer authorization, visible session banner, an expiry and immediate termination, and read-only access by default. Write access requires explicit authorization. Preserve the original administrator identity, target user, and tenant in administrative audit events.
+
+Limit support access to the authorized support scope and the target user's effective permissions. Restrict sensitive security, financial, and destructive operations. Protect authentication secrets, prevent cross-tenant access, and account for revocation, expiry, and denied operations in audit and test plans. [Controlled support access](PLATFORM_ADMINISTRATION.md#controlled-support-access)
+
+Assess applicable GDPR obligations, customer authorization and notice, contractual support instructions, data minimization, access and retention of audit records, and whether a privacy impact assessment is required. Review tenant switching, session termination, change attribution, and permission changes using synthetic accounts before use with customer data. [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)
+
+## Production data protection
+
+- Isolate development, staging, and production with separate databases and credentials. Keep routine development and testing on synthetic data. Restrict production schema and destructive operations, use least-privilege application accounts, and test controlled migrations before deployment.
+- AI development agents have no production database access. Keep production credentials out of GitHub. Require explicit authorization and audit logging for emergency privileged access.
+- Protect encrypted backup storage with separate access controls and deletion safeguards. Verify backup integrity, monitor failures, test restores, and require explicit authorization and isolation for full or tenant-specific recovery. [Data protection requirements](DATA_PROTECTION.md)
+- Use append-only audit events with restricted modification and deletion. Evaluate tamper evidence or immutability for critical security events. Apply tenant isolation, minimized field values, authorized search and export, and purpose-based retention. Review recovery and audit retention against applicable GDPR obligations. [Audit integrity and retention](AUDIT_TRAIL.md#access-integrity-and-retention) · [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)
+
+Require operational production backups, successfully tested recovery, critical audit logging, and verified production access controls before accepting real customer data.
+
 ## Proposed verification for implementation
 
 - Model threats and trust boundaries for features that handle identities, tenant data, documents, and external services.

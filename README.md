@@ -11,11 +11,19 @@ SumiTech TMS is an independent, bootstrapped commercial SaaS product for transpo
 | Development language | English |
 | Development team | Solo founder supported by AI development tools |
 | Initial infrastructure budget | EUR 0 |
-| Current milestone | M01 - Project Foundation |
+| Current milestone | M02 - Application Shell & UI Design |
 
 ## Current scope
 
-M01 establishes the project documentation and a locally runnable Next.js foundation. The home page identifies the development environment. The application shell, dashboard, navigation, UI design, and shadcn/ui installation are planned for M02.
+M01 delivered the project documentation and a locally runnable Next.js foundation. The home page identifies the development environment. The project owner closed M01 after repository synchronization.
+
+M02.1 defines the product's permanent UX principles, accessibility requirements, and approved starting visual and navigation direction. The roadmap lays out the later application shell, Global Command Center, dashboard, personalization, and AI Assistant interface work. [M02 work breakdown](docs/ROADMAP.md#m02-work-breakdown)
+
+M02.1A extends those documents with the internal SumiTech Platform Admin requirements, including company feature access, commercial management, and controlled customer support. The two application areas share one codebase. M02 keeps its customer-facing shell and synthetic demonstrations, while a minimum Platform Admin foundation is part of the approved M03 direction. [Platform administration requirements](docs/PLATFORM_ADMINISTRATION.md)
+
+M02.1B documents protected environments, backup and recovery, safe record deletion, and business and administrative audit requirements. Operational backups, tested recovery, critical audit logging, and verified production access controls are required before accepting real customer data. [Data protection](docs/DATA_PROTECTION.md) · [Audit trail](docs/AUDIT_TRAIL.md)
+
+The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** is the next implementation task and awaits owner authorization to begin. The approved visual direction guides component work, with exact refinements subject to rendered review. [Approved design direction](docs/DESIGN_SYSTEM.md#approved-visual-direction-and-candidate-tokens)
 
 ## Local development
 
@@ -55,7 +63,13 @@ $env:NEXT_SWC_PATH = Join-Path (Get-Location).Path '.cache\next-swc'
 | [Product vision](docs/PRODUCT_VISION.md) | Product goals, intended users, and long-term capabilities |
 | [Requirements](docs/REQUIREMENTS.md) | Confirmed scope, proposed pilot scope, and open product questions |
 | [Architecture](docs/ARCHITECTURE.md) | Confirmed frontend stack, module boundaries, and proposed backend |
-| [Roadmap](docs/ROADMAP.md) | Milestones M01 through M14 |
+| [Roadmap](docs/ROADMAP.md) | Milestones M01 through M14 and the M02 work breakdown |
+| [UX principles](docs/UX_PRINCIPLES.md) | Permanent design philosophy, accessibility, and proposed productivity scope |
+| [Design system](docs/DESIGN_SYSTEM.md) | Proposed light and dark tokens, density, and interaction patterns |
+| [Navigation](docs/NAVIGATION.md) | Proposed sidebar, Global Command Center, and future AI Assistant |
+| [Platform administration](docs/PLATFORM_ADMINISTRATION.md) | Internal administration, company feature access, controlled support, and commercial scope |
+| [Data protection](docs/DATA_PROTECTION.md) | Backup and recovery requirements, production isolation, and record recovery |
+| [Audit trail](docs/AUDIT_TRAIL.md) | Business history, administrative events, write reliability, and audit access |
 | [Security](docs/SECURITY.md) | Security and privacy requirements and future verification |
 | [Development log](docs/DEVELOPMENT_LOG.md) | Setup and completed development work |
 | [Funding](docs/FUNDING.md) | Grant, eligibility, expense, and evidence tracking |

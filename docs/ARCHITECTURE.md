@@ -39,6 +39,32 @@ Empty directories can be created as the first files are added to them. Git track
 
 Keep presentation, application workflows, domain rules, and persistence responsibilities separate where they appear. An application workflow should authorize the caller and resolve tenant scope on the server before reading or writing tenant data. Database access should preserve that tenant scope and follow the authorization model.
 
+## Confirmed customer and platform boundaries
+
+Use the shared codebase for all tenants. Within the modular monolith, plan two distinct application areas. SumiTech TMS handles customer operations under the active company membership. SumiTech Platform Admin handles authorized internal operations under separate privileged policy. Each area needs server-side route, data, and action authorization. The internal search and commercial administration experience belong to the privileged area. [Platform architecture](PLATFORM_ADMINISTRATION.md#confirmed-product-boundary)
+
+## Proposed M02 frontend design
+
+- Put shared shell and presentation patterns in the approved frontend structure. Use semantic tokens for color, spacing, typography, and interaction states so theme and density preferences apply consistently across modules. Follow the approved starting direction when composing shadcn/ui components and review exact token values in rendered examples. [Design system](DESIGN_SYSTEM.md)
+- Use a local registry of available pages and actions to supply navigation and command discovery in M02. Propose a common result format and provider boundary so later authorized module search can participate without coupling the shell to individual data models. [Navigation proposal](NAVIGATION.md)
+- Keep browser-local presentation preferences and demonstration data in the M02 frontend. Decide the later account-level storage and tenant scoping before handling real personalized history or records.
+- Keep the assistant panel focused on interface and demonstrations in M02. Future command discovery and assistant requests may refer to a shared set of approved actions. The owning module remains responsible for authorization and execution, including company scope checks and reauthorization after relevant confirmation. [Security requirements](SECURITY.md)
+
+### Proposed capability integration
+
+Prepare the M02 customer navigation registry to associate routes, actions, and widgets with feature and permission requirements. A labeled synthetic capability context can supply demonstration states. Use a server-side policy boundary in later authorized implementation to evaluate availability, entitlements, configuration, dependencies, and effective permissions in the active company. Authorized capability results can drive presentation, while protected requests are evaluated on the server across web, API, assistant, and mobile clients. [Proposed precedence](PLATFORM_ADMINISTRATION.md#proposed-evaluation-and-precedence)
+
+Keep company membership scope explicit when users belong to several companies. The approved direction for controlled support access uses a dedicated session that preserves both the platform actor and effective customer context. The minimum administration foundation belongs to M03. Session design, route structure, and detailed permissions require implementation review. [Delivery boundaries](PLATFORM_ADMINISTRATION.md#delivery-boundaries)
+
+## Confirmed resilience and audit architecture requirements
+
+- Isolate development, staging, and production with distinct databases and credentials. Plan least-privilege application access and controlled migration and recovery access. Protect database backups, document and object storage, and required configuration through encrypted, isolated backup and recovery boundaries. [Data protection](DATA_PROTECTION.md)
+- Provide full database recovery and an isolated, validated workflow for the controlled recovery of one tenant. Align database recovery points with recoverable object versions and configuration. Infrastructure and storage choices remain subject to approval.
+- Design critical mutation and audit persistence as one reliable boundary. The module owns business outcomes and supplies relevant, minimized event context for the shared audit architecture. Consider same-transaction persistence or a durable transactional outbox during implementation review. [Audit event architecture](AUDIT_TRAIL.md#central-audit-event-architecture)
+- Keep the three history surfaces scoped by resource, company, and platform permissions. Maintain separate recovery authorization and record privileged restore operations in the audit trail.
+
+Operational backups, validated recovery procedures, critical audit logging, and verified production access controls are required before real customer data. [Pre-customer readiness](DATA_PROTECTION.md#privacy-and-readiness-before-customer-data)
+
 ## Proposed backend capabilities
 
 | Capability | Proposed direction |

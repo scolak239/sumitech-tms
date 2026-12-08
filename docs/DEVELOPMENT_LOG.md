@@ -87,3 +87,46 @@ Webpack and the official SWC WebAssembly fallback supported the type and build c
 - Completed M01 acceptance on December 7, 2026. The approved documentation and AI development rules, Next.js foundation, temporary landing page, dependency lockfile, and repository hygiene were verified. The owner visually verified the page. ESLint, strict TypeScript checking, and the production build passed, and the npm audit reported zero known vulnerabilities at the time of review.
 - Windows Application Control blocks the native SWC binary in this workspace. The verified development and build workflow uses Webpack and Next.js's official SWC WebAssembly fallback. [Windows compiler setup notes](../README.md#windows-compiler-fallback)
 - The next milestone is **M02 - Application Shell & UI Design**.
+
+## December 7, 2026 — M02.1 design philosophy and UX requirements
+
+The project owner confirmed M01 was closed after GitHub synchronization. M02 is the current milestone.
+
+- Documented **Keep it simple. Make it powerful.**, long-duration operational usability, WCAG 2.2 AA as a design target, and English-first localization requirements. Preserved the approved agent rules and added one reference for applying the permanent UX principles. [UX principles](UX_PRINCIPLES.md)
+- Proposed visual tokens for both themes, comfortable and compact density, and shared interaction states. Recorded owner approval points for the palette, typography, defaults, and component examples. [Design system](DESIGN_SYSTEM.md)
+- Documented the proposed sidebar, M02 local command discovery, later authorized record search, and the demonstration scope and future safeguards for the AI Assistant. Separated shell-level productivity proposals from work for later business modules. [Navigation](NAVIGATION.md)
+- Updated the project overview, vision, requirements, architecture, decisions, and roadmap to record the confirmed design requirements, proposed choices, and all eight M02 stages. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)
+
+Verified Markdown structure, local links and anchors, Git whitespace, and preservation of the prior decisions, agent rules, and open product questions. Checked 48 candidate color contrast combinations across both themes. Rendered components will need accessibility review when implemented.
+
+Changes are limited to documentation. M02.2 component implementation awaits owner approval of the visual direction and the first component examples.
+
+## December 7, 2026 — M02.1A platform administration requirements
+
+The owner reviewed M02.1 and approved documenting a centralized, privileged SumiTech Platform Admin area in the shared application codebase.
+
+- Documented company and user management, multiple memberships, scoped administrative search, configurable commercial terms, permission boundaries, and controlled support access. Recorded the proposed entitlement precedence, internal role scopes, and open security and commercial decisions. [Platform administration requirements](PLATFORM_ADMINISTRATION.md)
+- Added the M02.1A documentation extension and proposed the minimum Platform Admin foundation for M03. M02 keeps its customer-facing shell, local capability demonstrations, and candidate visual defaults. [Roadmap](ROADMAP.md#approved-m03-direction) · [UX direction](UX_PRINCIPLES.md#approved-m022-ux-direction)
+- Verified preservation of existing M02.1 text, approved rules and decisions, and all 14 main milestones. Checked document structure, local links and anchors, and Git whitespace for tracked and untracked Markdown files.
+
+M02.2 remains the next implementation approval point. The proposed access policy, M03 expansion, and candidate UX defaults are recorded for owner review.
+
+## December 7, 2026 — M02.1B data protection, recovery, and audit trail
+
+The owner accepted the M02.1A architectural direction for Platform Admin, centralized entitlements, the permission hierarchy and multi-company membership, controlled support sessions, configurable commercial management, and expanded M03 scope. Detailed permissions, entitlement precedence edge cases, commercial terms, retention, and production infrastructure remain for future implementation review. [Decision record](DECISIONS.md)
+
+- Documented isolated environments and privileged access safeguards, automated backups, authorized full and tenant recovery, safe deletion, and the proposed engineering objectives and record recovery window. [Data protection](DATA_PROTECTION.md)
+- Defined the centralized audit event architecture, business record history, company and platform access, audit reliability, and privacy safeguards. Planned a separately authorized Backup & Recovery Center. [Audit trail](AUDIT_TRAIL.md) · [Backup & Recovery Center](PLATFORM_ADMINISTRATION.md#backup--recovery-center)
+- Added M02.1B as a documentation extension. Recorded M03 foundation work, M04–M12 module integration, and M13 exercises. The readiness checks apply before any real customer data is accepted. [Roadmap](ROADMAP.md#data-protection-and-audit-delivery)
+
+M02.1B covers documentation. Production recovery objectives, retention schedules, and detailed implementation policies require future approval.
+
+## December 7, 2026 — Final M02.1 documentation approval
+
+- The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. The approved requirements cover the shared multi-tenant codebase, centralized Platform Admin, multi-company membership, entitlements and permission hierarchy, controlled support, commercial administration, and dynamic permission-aware navigation. [Decision record](DECISIONS.md)
+- The owner confirmed automated backups, disaster recovery, isolated environments, least-privilege production access, safe deletion and restoration, centralized audit events, record history, company and platform audit logs, and the pre-customer-data readiness checks. Recovery objectives and retention periods were accepted as provisional engineering targets subject to infrastructure, cost, feasibility, security, and privacy validation. [Data protection](DATA_PROTECTION.md#provisional-production-objectives) · [Audit trail](AUDIT_TRAIL.md)
+- The owner approved the M02.2 starting direction, including a desktop-first operational experience, responsive layouts, the Business Partners label, browser-local presentation preferences, and the visual direction and density defaults. Exact visual refinements are for rendered review. [Approved UX direction](UX_PRINCIPLES.md#approved-m022-ux-direction) · [Design system](DESIGN_SYSTEM.md#approved-visual-direction-and-candidate-tokens)
+
+Final review covered all 16 Markdown documents, 143 local links and anchors, all 14 main milestones, decision statuses, and the 15-file documentation commit inventory. Git whitespace and credential-pattern checks passed.
+
+M02 remains the current milestone. M02.2 is ready for separate implementation authorization. The owner authorized synchronization of the documentation baseline. [M02 work breakdown](ROADMAP.md#m02-work-breakdown)
