@@ -99,3 +99,7 @@ Place four compact KPI cards in one row where space permits. Prioritize the Tran
 ## M02.6 personalization controls
 
 Use the existing star icon and pressed state for Favorites, Radix menus for the header and collapsed rail, and shared dialogs for widget and column choices. Provide labeled up/down buttons, an ordered preview, and explicit reset, cancel, and save controls. Keep the Dashboard's full-width KPI group and order table, and compact the remaining widget rows as items are hidden. [Personalization](PERSONALIZATION.md)
+
+## M02.7 conversational controls
+
+Use the shared icon button, semantic colors, a concise Preview disclosure, plain-text messages, and a labeled composer. Keep the desktop panel non-modal with expand and restore controls. The narrow-screen presentation contains focus in a full-screen modal, and closing restores the trigger. Keep the transcript independently scrollable and respect appearance, density, and reduced motion. [Assistant preview](AI_ASSISTANT.md#m027-preview)

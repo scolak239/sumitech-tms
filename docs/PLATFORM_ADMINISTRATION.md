@@ -139,6 +139,8 @@ Provide controlled recovery requests, explicit recovery approval, and a tenant-s
 
 ## Commercial management
 
+The owner confirmed that Basic excludes the AI Assistant. Designated higher-tier entitlements can configure assistant, memory, analysis, actions, automation, budget, and usage. Fundamental AI protections are mandatory across packages. Company enablement and individual access can restrict an entitlement. The future company AI Activity Center and authorized conversation review are company-scoped responsibilities with dedicated permissions. Internal support follows the approved exceptional access process. [AI entitlement and governance](AI_GOVERNANCE_AND_SECURITY.md)
+
 | Area | Confirmed capability requirements |
 | --- | --- |
 | Catalogue and entitlements | Configurable subscription plans, plan versions, feature bundles, and individual add-ons |

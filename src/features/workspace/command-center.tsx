@@ -175,7 +175,7 @@ export function CommandCenter({ workspace, pathname, onPreferences }: {
         || event.ctrlKey === event.metaKey || event.key.toLowerCase() !== "k") return;
       const target = event.target instanceof Element ? event.target : null;
       if (open || target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
-      if (document.querySelector('[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"], [role="menu"][data-state="open"]')) return;
+      if (target?.closest("[data-assistant-docked]") || document.querySelector('[role="dialog"][data-state="open"]:not([data-assistant-docked]), [role="alertdialog"][data-state="open"], [role="menu"][data-state="open"]')) return;
 
       event.preventDefault();
       previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;

@@ -31,6 +31,8 @@
 
 ## Privileged support and privacy review
 
+Live AI requires independent server enforcement of effective tenant, user, entitlement, data, and action policy. Validate retrieval, treat retrieved content and model output as untrusted, constrain provider egress and tool execution, and protect both memory and conversation metadata. Dedicated authorized review and controlled support access apply to retained conversations. [AI governance and security](AI_GOVERNANCE_AND_SECURITY.md)
+
 Before implementing **Login as User**, approve a security and privacy review of a dedicated support session. Require strong administrator authentication with MFA, dedicated permission, mandatory reason, ticket linkage where applicable, appropriate customer authorization, visible session banner, an expiry and immediate termination, and read-only access by default. Write access requires explicit authorization. Preserve the original administrator identity, target user, and tenant in administrative audit events.
 
 Limit support access to the authorized support scope and the target user's effective permissions. Restrict sensitive security, financial, and destructive operations. Protect authentication secrets, prevent cross-tenant access, and account for revocation, expiry, and denied operations in audit and test plans. [Controlled support access](PLATFORM_ADMINISTRATION.md#controlled-support-access)

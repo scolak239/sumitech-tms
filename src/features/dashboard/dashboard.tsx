@@ -256,7 +256,7 @@ function WorkspaceDashboard({ workspace }: { workspace: DemoWorkspace }) {
   const [period, setPeriod] = useState(preferences.defaultPeriod);
   const layout = preferences.dashboard;
   const access = dashboardAccess(workspace);
-  const data = deriveDashboard(dashboardFixtures(workspace.id), access, period);
+  const data = deriveDashboard(dashboardFixtures(workspace.dataWorkspaceId ?? workspace.id), access, period);
   const widgets = eligibleWidgets(layout, access).filter(({ id }) => !layout.hiddenWidgets.includes(id));
   const alertsVisible = widgets.some(({ id }) => id === "operational-alerts");
 

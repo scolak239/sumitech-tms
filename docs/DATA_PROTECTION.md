@@ -60,6 +60,8 @@ Define which workflows and data are covered, how the objectives will be measured
 
 ## Privacy and readiness before customer data
 
+AI conversation retention, memory retention, and business audit retention are separate policy concerns. The future service must scope knowledge by tenant and user, minimize retrieval, apply correction or removal to derived stores, and align retention with backups and restore procedures. Verify applicable AI protections and approved provider processing before exposing real customer information. The M02.7 preview uses only transient synthetic-session state. [AI memory integrity](AI_MEMORY_AND_LEARNING.md#proposed-metadata-and-integrity-boundary) · [AI data protection](AI_GOVERNANCE_AND_SECURITY.md#provider-independent-security)
+
 Review GDPR purpose and storage limitations, authorized access, data location, retention, recovery handling, and any obligations to honor erasure or restriction. Set separate approved policies for backups, operational records, and audit records. Validate the ability to restore data and the effectiveness of the safeguards with representative exercises. [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)
 
 Before accepting any real customer data, including pilot data, verify all four conditions.

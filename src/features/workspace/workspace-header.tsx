@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CommandCenter } from "./command-center";
+import { Assistant } from "../assistant/assistant";
 import { demoUser, demoWorkspaces, type DemoWorkspace } from "./demo-workspaces";
 import { FavoriteToggle } from "./favorite-toggle";
 import { dashboard, getDestination, settings } from "./navigation";
@@ -162,8 +163,9 @@ export function WorkspaceHeader({ pathname, workspace, ready, onWorkspaceChange,
           {ready && destination && <FavoriteToggle workspace={workspace} destinationId={destination.id} />}
         </div>
         <CommandCenter workspace={workspace} pathname={pathname} onPreferences={showPreferences} />
-        <div className="col-span-2 col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-2 sm:col-span-1 sm:col-start-4">
+        <div className="col-span-2 col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-1.5 sm:col-span-1 sm:col-start-4 sm:gap-2">
           {ready && <QuickCreate workspace={workspace} />}
+          <Assistant workspace={workspace} ready={ready} />
           <WorkspaceSwitcher workspace={workspace} onWorkspaceChange={onWorkspaceChange} />
           <ProfileMenu workspace={workspace} onPreferences={showPreferences} />
         </div>

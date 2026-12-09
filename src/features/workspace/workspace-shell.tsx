@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { getDemoWorkspace, isVisibleInDemo, visibleNavigation } from "./demo-workspaces";
 import { dashboardPath, getDestination, navigation } from "./navigation";
 import { visibleFavorites } from "./personalization";
-import { useDemoWorkspace, useHydratedDemoWorkspace, usePersonalPreferences, useSidebarPresentation } from "./preferences";
+import { isRejectedAssistantEntry, useDemoWorkspace, useHydratedDemoWorkspace, usePersonalPreferences, useSidebarPresentation } from "./preferences";
 import { WorkspaceHeader } from "./workspace-header";
 import { WorkspaceBrand, WorkspaceNavigation } from "./workspace-navigation";
 import { WorkspaceUnavailable } from "./workspace-page";
@@ -28,6 +28,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const collapsed = presentation === "collapsed";
   const entry = getDestination(pathname);
   const unavailable = entry && !isVisibleInDemo(entry.destination, workspace);
+  const rejectedAssistantEntry = ready && isRejectedAssistantEntry(pathname);
   const items = visibleNavigation(navigation, workspace);
   const favorites = ready && preferences.showFavorites ? visibleFavorites(preferences.favoriteIds, workspace) : undefined;
   const activeAncestors = unavailable ? [] : entry?.ancestors.map(({ id }) => id) ?? [];
@@ -97,7 +98,9 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             </DialogContent>
           </Dialog>
           <main id="workspace-main" tabIndex={-1} className={cn("mx-auto w-full px-4 py-6 lg:py-8", pathname === dashboardPath ? "max-w-[104rem]" : "max-w-[78rem] sm:px-6")}>
-            {unavailable
+            {rejectedAssistantEntry
+              ? <WorkspaceUnavailable title="Page unavailable" description="This navigation request is unavailable in its demo workspace." />
+              : unavailable
               ? <WorkspaceUnavailable title={entry.destination.label} description={`This page is unavailable in ${workspace.name}. Switch demo workspaces or return to Dashboard.`} />
               : children}
           </main>

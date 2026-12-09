@@ -10,10 +10,13 @@ export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 
-export function DialogContent({ className, children, ...props }: ComponentProps<typeof DialogPrimitive.Content>) {
+export function DialogContent({ className, children, overlay = true, closeLabel = "Close dialog", ...props }: ComponentProps<typeof DialogPrimitive.Content> & {
+  overlay?: boolean;
+  closeLabel?: string;
+}) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim" />
+      {overlay && <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim" />}
       <DialogPrimitive.Content
         {...props}
         data-slot="dialog-content"
@@ -21,7 +24,7 @@ export function DialogContent({ className, children, ...props }: ComponentProps<
       >
         {children}
         <DialogPrimitive.Close asChild>
-          <IconButton label="Close dialog" variant="ghost" className="absolute end-2 top-2">
+          <IconButton label={closeLabel} variant="ghost" className="absolute end-2 top-2">
             <X aria-hidden="true" />
           </IconButton>
         </DialogPrimitive.Close>

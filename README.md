@@ -25,7 +25,7 @@ M02.1B documents protected environments, backup and recovery, safe record deleti
 
 The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** delivered shared UI primitives, persistent theme and density preferences, and the development Component Showcase. The owner accepted the rendered desktop light and dark direction as the design foundation. [Design system](docs/DESIGN_SYSTEM.md)
 
-**M02.3 — Application Shell & Navigation** delivered the responsive shell, shared route registry, and three synthetic company contexts. **M02.4 — Global Command Center** delivered capability-aware search, recent destinations, and typo tolerance. The owner approved **M02.5 — Dashboard** and **M02.6 — Productivity & Personalization** as complete. M02.6 adds Favorites, Quick Create, Dashboard and column customization, and workspace preferences. **M02.7 — AI Assistant Interface** is the next implementation task and awaits separate owner authorization. [Dashboard](docs/DASHBOARD.md) · [Personalization](docs/PERSONALIZATION.md) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
+**M02.3 — Application Shell & Navigation** delivered the responsive shell, shared route registry, and synthetic company contexts. **M02.4 — Global Command Center** delivered capability-aware search, recent destinations, and typo tolerance. The owner approved **M02.5 — Dashboard**, **M02.6 — Productivity & Personalization**, and **M02.7 — AI Assistant Interface** as complete. M02.7 delivers the local conversational preview, keyboard submission, eligible new-tab navigation, and future memory, learning, and governance requirements. **M02.8 — Final Quality Assurance** is next and awaits separate owner authorization. [Dashboard](docs/DASHBOARD.md) · [Personalization](docs/PERSONALIZATION.md) · [AI Assistant](docs/AI_ASSISTANT.md) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
 
 The order lifecycle, manual ETA, and relay and split workflows are documented for their respective modules. [Order lifecycle](docs/ORDER_LIFECYCLE.md) · [ETA and alerts](docs/ETA_AND_ALERTS.md) · [Split Order](docs/SPLIT_ORDER.md)
 
@@ -44,6 +44,8 @@ Select **Search workspace**, or press `Ctrl+K` on Windows and Linux or `Cmd+K` o
 
 Select the star beside a breadcrumb to pin a page. Use **Create** for the Create Order preview, **Customize Dashboard** for widgets, **Columns** in Transport Orders, and **Preferences** in the profile menu to manage workspace defaults. [Personalization](docs/PERSONALIZATION.md)
 
+In Demo Transport, select the **SumiTech AI Assistant** icon for the local conversational preview. Use **New Chat** and the history control to review session behavior. Other demo contexts show company disablement, user access restrictions, and Basic entitlement. [Assistant preview](docs/AI_ASSISTANT.md#m027-preview)
+
 Use Ctrl+C to stop the server. The foundation, workspace preview, and showcase run without environment variables. When a later feature needs local configuration, use the comments in `.env.example` and keep real values in the ignored `.env.local` file.
 
 Run the local checks below. The type check generates Next.js route types before invoking TypeScript. The command search suite checks ranking, typo tolerance, and capability restrictions.
@@ -54,6 +56,7 @@ npm.cmd run typecheck
 npm.cmd run test:command-search
 npm.cmd run test:dashboard
 npm.cmd run test:personalization
+npm.cmd run test:assistant
 npm.cmd run build
 ```
 
@@ -79,7 +82,10 @@ $env:NEXT_SWC_PATH = Join-Path (Get-Location).Path '.cache\next-swc'
 | [Roadmap](docs/ROADMAP.md) | Milestones M01 through M14 and the M02 work breakdown |
 | [UX principles](docs/UX_PRINCIPLES.md) | Permanent design philosophy, accessibility, and proposed productivity scope |
 | [Design system](docs/DESIGN_SYSTEM.md) | Proposed light and dark tokens, density, and interaction patterns |
-| [Navigation](docs/NAVIGATION.md) | Approved sidebar, Global Command Center, and future AI Assistant |
+| [Navigation](docs/NAVIGATION.md) | Approved sidebar, Global Command Center, and assistant entry |
+| [AI Assistant](docs/AI_ASSISTANT.md) | Local preview, authorized context, and delivery boundaries |
+| [AI memory and learning](docs/AI_MEMORY_AND_LEARNING.md) | Memory scope, continuous learning, and controlled adaptation |
+| [AI governance and security](docs/AI_GOVERNANCE_AND_SECURITY.md) | AI entitlements, oversight, autonomy, and security |
 | [Dashboard](docs/DASHBOARD.md) | Operational widgets, reporting definitions, and demo capabilities |
 | [Personalization](docs/PERSONALIZATION.md) | Favorites, Quick Create, Dashboard layout, columns, and workspace preferences |
 | [Order lifecycle](docs/ORDER_LIFECYCLE.md) | Multi-stop operations, configurable columns, and planned quick actions |

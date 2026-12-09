@@ -69,10 +69,12 @@ Dashboard widgets and navigation adapt to user responsibilities and effective ac
 
 ## Open UX questions and risks
 
+The local assistant accepts free-form requests from eligible workspace pages. Preserve the current workspace alongside the desktop conversation and contain focus in the narrow-screen modal. Use Enter to send and Shift+Enter for a newline. Keep focus in the composer after sending and respect readers who have scrolled back. Open a clear, eligible page request in a new tab and present an accessible link if the browser blocks it. Clear, authorized, low-risk requests should avoid redundant interactions while honoring mandatory confirmations. [Assistant interface](AI_ASSISTANT.md#m027-preview)
+
 | Question for owner review | Risk to validate |
 | --- | --- |
 | Which daily tasks of the three approved desktop personas should drive the first navigation and dashboard examples? | One default ordering may slow people whose work centers on a different module. |
 | Which desktop and touch devices should define the density and layout review? | Compact data layouts can reduce readability and usable target sizes, especially with zoom or touch. |
 | Which locale, time zone, and currency defaults should the first business modules use? | An ambiguous dispatch time or currency can cause an operational error. |
 | Which presentation preferences should migrate from browser-local storage to account scope after sign-in? | Shared devices can expose history or preferences unless scope and retention are defined. |
-| Which demo states help users understand the assistant and future module actions? | Realistic demos can imply that the application will search records or execute actions. |
+| How should later action reviews surface the proposed changes, affected records, and confirmation requirements? | Use clear outcomes and authorized context when live services become available. |

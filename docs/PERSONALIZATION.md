@@ -32,6 +32,8 @@ Preferences lists the supported Command Center shortcuts. Use **Ctrl+K** on Wind
 
 ## Storage and authorization
 
+Assistant conversation state is separate from browser-local display and navigation preferences. It lives in memory under the active demo company and user scope. The existing Command Center history continues to contain eligible page IDs. [Assistant preview](AI_ASSISTANT.md#m027-preview)
+
 Versioned browser-local storage holds stable IDs, ordering, and presentation choices. For a missing, invalid, or unsupported payload, use defaults. Deduplicate known IDs, discard removed entries, and append new widgets in registry order with default visibility. The same browser preference utility backs the shell and existing recent history and provides an in-memory fallback when writes are blocked. Values in memory last for the current page session.
 
 Compute availability from the demo company's effective capabilities before using any preference. Widget and column configuration use the same Dashboard access result as presentation. The browser data and capability checks demonstrate the experience using synthetic records. M03 establishes authenticated account storage, company membership and tenant scoping, and server-side authorization. A future authenticated workspace entry can resolve an account preference after checking current access. [Architecture](ARCHITECTURE.md#m026-personalization) · [Security](SECURITY.md)

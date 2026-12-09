@@ -82,6 +82,8 @@ Keep the event transport, storage design, and failure handling subject to implem
 
 ## Delivery and open decisions
 
+Future AI activity uses the central audit boundary for proposals, confirmations, blocked and executed requests, permission and autonomy changes, memory approvals, automation, and authorized conversation review. Preserve tenant attribution, requesting user, policy, purpose, correlation, timing, outcome, and minimized field changes. Conversation content and audit evidence have separate retention policies. [AI audit requirements](AI_GOVERNANCE_AND_SECURITY.md#audit-retention-and-recovery)
+
 M03 establishes the centralized foundation and authentication and administrative audit events. M04–M12 integrate reliable events and record history as modules ship. M13 tests integrity, access boundaries, and recovery. Critical audit logging and verified production access controls are required before real customer data is accepted. [Roadmap](ROADMAP.md#data-protection-and-audit-delivery)
 
 - Confirm which mutations are critical for each module, which field changes to record, and how to display meaningful history without unnecessary personal data.

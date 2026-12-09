@@ -121,9 +121,11 @@ The assistant will work within the application to find information, navigate to 
 
 M02 delivers the assistant interface and clearly identified synthetic demonstration states. External LLM integrations, paid AI services, live record search, and action execution are outside this scope.
 
-### Proposed assistant interaction
+### M02.7 assistant interaction
 
-Consider a shell panel with example prompts and clearly labeled demonstration responses. In a later implementation, resolve requests against approved application actions and present the proposed target, relevant amounts or recipients, and expected effect where applicable. Let the user review and cancel before executing consequential actions. Recheck permissions and tenant context on the server when an action is confirmed.
+The eligible header icon opens a free-form conversation. When a navigation request identifies one eligible registry page, the assistant revalidates access and opens it in a new tab. The destination tab independently validates the destination and restores the corresponding synthetic company and user context. The original page, panel, and conversation stay open. When a browser blocks automatic opening, the assistant offers a new-tab link that rechecks access. Preserve the Command Center, its deterministic search and shortcuts, and existing navigation controls. [Assistant preview](AI_ASSISTANT.md#m027-preview)
+
+Future actions present the exact target, affected values or recipients, and expected effect. Users can review and cancel where confirmation is required. Recheck scope and permissions on confirmation and immediately before execution. [Action integrity](AI_GOVERNANCE_AND_SECURITY.md#business-action-integrity)
 
 ## Pattern references
 

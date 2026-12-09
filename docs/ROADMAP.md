@@ -23,7 +23,7 @@ Security and quality assurance run across M01 to M14. Each milestone includes re
 
 ## M02 work breakdown
 
-The project owner closed M01 after GitHub synchronization. M02 is the current milestone. The owner approved all three M02.1 documentation stages, the M02.2 design system, the M02.3 shell, the M02.4 Global Command Center with its final typo tolerance, the M02.5 operational Dashboard and requirements, and M02.6 Productivity & Personalization. M02.7 is next and awaits separate owner authorization.
+The project owner closed M01 after GitHub synchronization. M02 is the current milestone. The owner approved all three M02.1 documentation stages, the M02.2 design system, the M02.3 shell, the M02.4 Global Command Center, the M02.5 operational Dashboard and requirements, M02.6 Productivity & Personalization, and the M02.7 AI Assistant Interface and its final refinements. M02.8 is next and awaits separate owner authorization.
 
 | Stage | Intended outcome | Status |
 | --- | --- | --- |
@@ -35,10 +35,10 @@ The project owner closed M01 after GitHub synchronization. M02 is the current mi
 | M02.4 — Global Command Center | Add accessible local page and action discovery with keyboard shortcuts, synonyms, categories, and recent pages. | Complete |
 | M02.5 — Dashboard | Demonstrate a synthetic operational dashboard, ETA, alerts, resource availability, and conditional finance and activity. Document the owner-confirmed lifecycle, departure actions, and split billing requirements. | Complete and owner-approved |
 | M02.6 — Productivity & Personalization | Add Favorites, available Quick Create previews, browser-local preferences, widget arrangement, and Dashboard column visibility. | Complete and owner-approved |
-| M02.7 — AI Assistant Interface | Design the integrated assistant interface and clearly labeled synthetic demonstration states. | Next, awaiting owner authorization |
-| M02.8 — Final Quality Assurance | Verify shell accessibility and responsiveness, task paths, both themes and densities, reduced motion, command discovery, and clear demonstration labels. Include manual screen-reader testing of shared components and shell interactions. | Planned |
+| M02.7 — AI Assistant Interface | Deliver a local conversational preview, scoped synthetic access, and future memory, learning, and governance requirements. | Complete and owner-approved |
+| M02.8 — Final Quality Assurance | Verify shell accessibility and responsiveness, task paths, both themes and densities, reduced motion, command discovery, and clear demonstration labels. Include manual screen-reader testing of shared components and shell interactions. | Next, awaiting owner authorization |
 
-Business record search and actions follow the relevant modules. M03 owns authenticated preference integration and M04 owns future order table Saved Views. Future assistant implementation requires separate approval. [Personalization](PERSONALIZATION.md) · [Design system](DESIGN_SYSTEM.md#m022-rendered-review) · [Navigation](NAVIGATION.md)
+Business record search and actions follow the relevant modules. M03 owns authenticated preferences and AI access foundations. M04 owns future order table Saved Views. M11 covers future AI integration, approved memory and proactive assistance, governance interfaces, and automation. Verify mandatory protections before exposing real customer data. [Personalization](PERSONALIZATION.md) · [Assistant delivery dependencies](AI_ASSISTANT.md#delivery-dependencies)
 
 M02 may prepare a local navigation registry and a clearly labeled synthetic capability context for the customer application shell. Its design and implementation scope remains customer-facing. [Delivery boundaries](PLATFORM_ADMINISTRATION.md#delivery-boundaries)
 

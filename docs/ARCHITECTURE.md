@@ -82,6 +82,12 @@ Preferences reuse a typed browser preference store with stable snapshots, schema
 
 An authenticated M03 entry may resolve account preferences against the active authorized company. M04 owns saved views on business data, including shared view access and field authorization. [Future Saved Views](PERSONALIZATION.md#future-saved-views-and-regional-preferences)
 
+## M02.7 assistant preview
+
+The workspace shell hosts an eligible-only assistant with a desktop non-modal panel and narrow-screen Radix modal. A typed local provider consumes one message and minimal synthetic scope. It returns plain text and an optional registry reference. In-memory conversations are limited and scoped by demo company and user. The submission handler revalidates and opens the destination during user activation. The receiving shell validates the route and synthetic workspace selector independently before applying it as tab-local context. [Assistant preview](AI_ASSISTANT.md)
+
+Future orchestration must independently enforce identity, tenant scope, entitlements, user access, retrieval, memory validation, action validation and confirmation, execution, audit, and usage controls. A provider adapter supplies model responses within this boundary. M03 establishes authenticated company and entitlement foundations. M11 integrates approved provider, memory, evaluation, and governance services. [Memory and learning](AI_MEMORY_AND_LEARNING.md) · [Provider-independent security](AI_GOVERNANCE_AND_SECURITY.md#provider-independent-security)
+
 ## Confirmed resilience and audit architecture requirements
 
 - Isolate development, staging, and production with distinct databases and credentials. Plan least-privilege application access and controlled migration and recovery access. Protect database backups, document and object storage, and required configuration through encrypted, isolated backup and recovery boundaries. [Data protection](DATA_PROTECTION.md)

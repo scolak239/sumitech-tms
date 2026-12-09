@@ -10,7 +10,7 @@ SumiTech is building the product independently as a bootstrapped business. The p
 
 **Keep it simple. Make it powerful.** Design for transportation professionals who spend 8–10 hours per day in operational software. Make frequent work fast to find, keep information readable across long shifts, and use consistent, accessible interaction patterns across modules. [UX principles](UX_PRINCIPLES.md)
 
-The Global Command Center is a core capability for finding available pages and actions, with authorized record discovery to follow as business modules ship. The future SumiTech AI Assistant supports navigation, permitted information lookup, and authorized application actions. Consequential actions require appropriate user confirmation. M02 covers the assistant interface and labeled demonstrations. [Navigation and assistant requirements](NAVIGATION.md)
+The Global Command Center is a core capability for finding available pages and actions, with authorized record discovery to follow as business modules ship. The owner confirmed a free-form SumiTech AI Assistant that adapts to authorized company and personal knowledge, corrections, feedback, and verified outcomes. Future proactive assistance and supported actions use governed autonomy, validated application services, and appropriate confirmation. M02.7 delivers the local conversational preview and documents the boundaries for live capabilities. [AI Assistant](AI_ASSISTANT.md) · [Memory and learning](AI_MEMORY_AND_LEARNING.md)
 
 ## Confirmed internal platform direction
 
