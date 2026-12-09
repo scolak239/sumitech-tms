@@ -25,6 +25,8 @@ export const modules = {
 export type ModuleId = keyof typeof modules;
 export type Capability = `${ModuleId}.view` | "orders.create" | "dashboard.financials.view" | "dashboard.activity.view";
 export type WorkspacePath = typeof dashboardPath | `${typeof dashboardPath}/${string}`;
+export type QuickActionId = "create-order" | "create-customer" | "create-partner" | "create-driver" | "create-employee"
+  | "create-vehicle" | "create-trailer" | "create-invoice" | "create-expense" | "upload-document";
 
 type NavigationLabel = { id: string; label: string; icon: LucideIcon; keywords?: readonly string[] };
 
@@ -37,7 +39,7 @@ export type Destination = NavigationLabel & {
   synonyms?: readonly string[];
   suggestionPriority?: number;
   favoriteEligible: boolean;
-  quickAction?: "create-order";
+  quickAction?: QuickActionId;
 };
 
 export type NavigationGroup = NavigationLabel & { children: readonly NavigationItem[] };
@@ -136,7 +138,12 @@ export const destinations = indexDestinations(navigation);
 const destinationByPath = new Map<string, DestinationEntry>(
   destinations.map((entry) => [entry.destination.href, entry]),
 );
+const destinationById = new Map(destinations.map(({ destination }) => [destination.id, destination]));
 
 export function getDestination(pathname: string) {
   return destinationByPath.get(pathname);
+}
+
+export function getDestinationById(id: string) {
+  return destinationById.get(id);
 }

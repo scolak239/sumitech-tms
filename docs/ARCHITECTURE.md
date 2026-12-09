@@ -76,6 +76,12 @@ For live orders, preserve the original commercial shipment independently of oper
 
 Preserve the original transport customer, parent billing record, and shipment rate reference separately from the child Bill To Customer, approved leg allocations, and leg costs. Model pickup, delivery, and handover locations separately from commercial parties. A scoped and audited child override changes the child billing relationship. M08 defines validated allocations and invoices. Keep split creation, reference continuity, resource changes, and critical audit writes within a reliable transactional boundary with server-side authorization and tenant scoping. [Split Order](SPLIT_ORDER.md)
 
+## M02.6 personalization
+
+Preferences reuse a typed browser preference store with stable snapshots, schema validation, scoped local storage, and an in-memory fallback. Theme, density, sidebar mode, and recent history retain their existing storage conventions. The versioned personal layout is keyed by the synthetic user and company. The registry supplies destination and action metadata. A typed Dashboard presentation registry applies the existing access projection to widget and column choices after company resolution. The widget layout and table preferences are presentation inputs to the existing calculations. [Personalization](PERSONALIZATION.md)
+
+An authenticated M03 entry may resolve account preferences against the active authorized company. M04 owns saved views on business data, including shared view access and field authorization. [Future Saved Views](PERSONALIZATION.md#future-saved-views-and-regional-preferences)
+
 ## Confirmed resilience and audit architecture requirements
 
 - Isolate development, staging, and production with distinct databases and credentials. Plan least-privilege application access and controlled migration and recovery access. Protect database backups, document and object storage, and required configuration through encrypted, isolated backup and recovery boundaries. [Data protection](DATA_PROTECTION.md)

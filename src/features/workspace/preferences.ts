@@ -1,56 +1,31 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getDemoWorkspace } from "./demo-workspaces";
+import { browserPreference } from "./browser-preference";
+import { demoUser, getDemoWorkspace } from "./demo-workspaces";
+import { parsePersonalPreferences, preferenceKey, type PersonalPreferences } from "./personalization";
 
-function browserPreference<Value extends string>(key: string, normalize: (value: string | null) => Value) {
-  const fallback = normalize(null);
-  const listeners = new Set<() => void>();
-  let temporaryValue: Value | undefined;
+const workspace = browserPreference("sumitech-demo-workspace", (id) => getDemoWorkspace(id).id, String);
+const sidebar = browserPreference("sumitech-sidebar", (value) => value === "collapsed" ? "collapsed" : "expanded", String);
+const personalStores = new Map<string, ReturnType<typeof browserPreference<PersonalPreferences>>>();
 
-  function getSnapshot() {
-    if (temporaryValue !== undefined) return temporaryValue;
-    try {
-      return normalize(window.localStorage.getItem(key));
-    } catch {
-      return fallback;
-    }
-  }
-
-  function subscribe(listener: () => void) {
-    function onStorage(event: StorageEvent) {
-      if (event.key === key || event.key === null) {
-        temporaryValue = undefined;
-        listener();
-      }
-    }
-
-    listeners.add(listener);
-    window.addEventListener("storage", onStorage);
-    return () => {
-      listeners.delete(listener);
-      window.removeEventListener("storage", onStorage);
-    };
-  }
-
-  return {
-    getSnapshot,
-    getServerSnapshot: () => fallback,
-    subscribe,
-    set(value: Value) {
-      try {
-        window.localStorage.setItem(key, value);
-        temporaryValue = undefined;
-      } catch {
-        temporaryValue = value;
-      }
-      listeners.forEach((listener) => listener());
-    },
-  };
+export function personalPreferenceStore(userId: string, workspaceId: string) {
+  const key = preferenceKey(userId, workspaceId);
+  const existing = personalStores.get(key);
+  if (existing) return existing;
+  const store = browserPreference(key, parsePersonalPreferences);
+  personalStores.set(key, store);
+  return store;
 }
 
-const workspace = browserPreference("sumitech-demo-workspace", (id) => getDemoWorkspace(id).id);
-const sidebar = browserPreference("sumitech-sidebar", (value) => value === "collapsed" ? "collapsed" : "expanded");
+export function usePersonalPreferences(workspaceId: string) {
+  const store = personalPreferenceStore(demoUser.id, workspaceId);
+  return useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
+}
+
+export function updatePersonalPreferences(workspaceId: string, change: (value: PersonalPreferences) => PersonalPreferences) {
+  if (getActiveDemoWorkspace().id === workspaceId) personalPreferenceStore(demoUser.id, workspaceId).update(change);
+}
 
 export function getActiveDemoWorkspace() {
   return getDemoWorkspace(workspace.getSnapshot());

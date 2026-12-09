@@ -95,3 +95,7 @@ The Command Center uses the shared Radix dialog, input, button variants, semanti
 ## M02.5 operational presentation
 
 Place four compact KPI cards in one row where space permits. Prioritize the Transport Orders table, with a labeled horizontal scroll region for constrained screens. Reuse shared density and semantic indicators. Expose lifecycle, ETA interpretation, and alerts as separate labeled values. Use text for missing assignments and inapplicable equipment. Give the activity bars a visible Pickup and Delivery legend, exact counts, and semantic headers. [Dashboard](DASHBOARD.md)
+
+## M02.6 personalization controls
+
+Use the existing star icon and pressed state for Favorites, Radix menus for the header and collapsed rail, and shared dialogs for widget and column choices. Provide labeled up/down buttons, an ordered preview, and explicit reset, cancel, and save controls. Keep the Dashboard's full-width KPI group and order table, and compact the remaining widget rows as items are hidden. [Personalization](PERSONALIZATION.md)

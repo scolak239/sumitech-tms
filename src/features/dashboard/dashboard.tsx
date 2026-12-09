@@ -3,13 +3,17 @@
 import { ArrowUpRight, CircleCheck, CircleX, ClipboardCheck, Clock3, Truck, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/fields";
 import { Badge, Card, StatusIndicator } from "@/components/ui/surface";
-import { useHydratedDemoWorkspace } from "../workspace/preferences";
+import type { DemoWorkspace } from "../workspace/demo-workspaces";
+import { updatePersonalPreferences, useHydratedDemoWorkspace, usePersonalPreferences } from "../workspace/preferences";
+import { CustomizeColumns, CustomizeDashboard } from "./customize-dashboard";
 import { dashboardFixtures } from "./fixtures";
 import { getDestination } from "../workspace/navigation";
 import { dashboardAccess, deriveDashboard, formatCount, formatCurrency, formatPeriod, formatTimestamp, periods, reportTimeZone, severityLabels, snapshotLabel, type Period } from "./model";
 import { OrdersTable } from "./order-table";
+import { defaultDashboardLayout, eligibleWidgets, visibleColumns, widgetRows, type DashboardLayout, type WidgetId } from "./presentation";
 
 const kpis = [
   { key: "pending", label: "Pending Orders", icon: Clock3, context: "Current backlog" },
@@ -162,91 +166,146 @@ function ActivityChart({ chart }: Pick<Projection, "chart">) {
   );
 }
 
-function SupplementaryWidgets({ financials, activity }: Pick<Projection, "financials" | "activity">) {
-  if (!financials && !activity) return null;
+function FinancialSummary({ financials }: Pick<Projection, "financials">) {
+  if (!financials) return null;
   return (
-    <div className="grid min-w-0 items-start gap-4 xl:grid-cols-2">
-      {financials && (
-        <Panel id="financial-summary" title="Financial summary" description="Synthetic posted amounts · Selected period">
-          <dl className="grid gap-3 p-4 sm:grid-cols-3">
-            {[
-              { label: "Revenue", cents: financials.revenueCents },
-              { label: "Transport costs", cents: financials.transportCostCents },
-              { label: "Gross profit", cents: financials.grossProfitCents },
-            ].map(({ label, cents }) => <div key={label}><dt className="text-meta text-muted-foreground">{label}</dt><dd className="text-section font-semibold tabular-nums">{formatCurrency(cents)}</dd></div>)}
-          </dl>
-        </Panel>
+    <Panel id="financial-summary" title="Financial summary" description="Synthetic posted amounts · Selected period">
+      <dl className="grid gap-3 p-4 sm:grid-cols-3">
+        {[
+          { label: "Revenue", cents: financials.revenueCents },
+          { label: "Transport costs", cents: financials.transportCostCents },
+          { label: "Gross profit", cents: financials.grossProfitCents },
+        ].map(({ label, cents }) => <div key={label}><dt className="text-meta text-muted-foreground">{label}</dt><dd className="text-section font-semibold tabular-nums">{formatCurrency(cents)}</dd></div>)}
+      </dl>
+    </Panel>
+  );
+}
+
+function RecentActivity({ activity }: Pick<Projection, "activity">) {
+  if (!activity) return null;
+  return (
+    <Panel id="recent-activity" title="Recent operational activity" description="Recorded in the selected period · CET">
+      {activity.length ? <ul className="divide-y divide-border">
+        {activity.map(({ id, orderId, description, recordedAt, actualAt, actor, href }) => (
+          <li key={id} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2">
+            <div>
+              <p className="text-body font-medium">{description}</p>
+              <p className="text-meta text-muted-foreground"><OrderReference id={orderId} href={href} /> · {actor.name} ({actor.kind})</p>
+            </div>
+            <div className="text-meta tabular-nums text-muted-foreground sm:text-end">
+              {actualAt && actualAt !== recordedAt && <p>Actual <time dateTime={actualAt}>{formatTimestamp(actualAt)}</time></p>}
+              <p>Recorded <time dateTime={recordedAt}>{formatTimestamp(recordedAt)}</time></p>
+            </div>
+          </li>
+        ))}
+      </ul> : <DashboardEmpty>No recorded activity in the selected period.</DashboardEmpty>}
+    </Panel>
+  );
+}
+
+function OrderKpis({ data }: { data: Projection }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {kpis.map(({ key, label, icon: Icon, context }) => (
+        <Card key={key} className="p-3.5">
+          <div className="flex items-start justify-between gap-2">
+            <h2 className="text-body font-medium">
+              {data.orderLinks[key] ? <Link href={data.orderLinks[key]} className="inline-flex items-center gap-1 rounded-control hover:text-selected-foreground hover:underline">{label}<ArrowUpRight aria-hidden="true" className="size-3.5" /></Link> : label}
+            </h2>
+            <Icon aria-hidden="true" className="hidden size-4 shrink-0 text-muted-foreground sm:block" />
+          </div>
+          <p className="mt-1.5 text-2xl font-semibold tabular-nums">{formatCount(data.counts[key])}</p>
+          <p className="text-meta text-muted-foreground">{context}</p>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function DashboardToolbar({ workspace, period, onPeriod, customize }: {
+  workspace?: DemoWorkspace;
+  period: Period;
+  onPeriod?: (period: Period) => void;
+  customize?: ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+      <div className="min-w-0 space-y-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1"><h1 className="text-title font-semibold tracking-tight">Dashboard</h1><Badge tone="info">Synthetic data</Badge></div>
+        <p className="text-body text-muted-foreground">{workspace ? `${workspace.name} · Snapshot ${snapshotLabel} CET` : "Loading workspace data"}</p>
+      </div>
+      <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
+        <div className="w-full space-y-1 sm:w-50">
+          <label htmlFor="dashboard-period" className="text-meta font-medium">Reporting period</label>
+          <Select id="dashboard-period" value={period} disabled={!workspace} className="min-h-11 lg:min-h-control" onChange={(event) => {
+            const value = event.target.value;
+            if (value === "today" || value === "week" || value === "month") onPeriod?.(value);
+          }}>
+            {Object.entries(periods).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </Select>
+          <p role="status" className="text-meta text-muted-foreground">{formatPeriod(period)} · {reportTimeZone}</p>
+        </div>
+        {customize}
+      </div>
+    </div>
+  );
+}
+
+function WorkspaceDashboard({ workspace }: { workspace: DemoWorkspace }) {
+  const preferences = usePersonalPreferences(workspace.id);
+  const [period, setPeriod] = useState(preferences.defaultPeriod);
+  const layout = preferences.dashboard;
+  const access = dashboardAccess(workspace);
+  const data = deriveDashboard(dashboardFixtures(workspace.id), access, period);
+  const widgets = eligibleWidgets(layout, access).filter(({ id }) => !layout.hiddenWidgets.includes(id));
+  const alertsVisible = widgets.some(({ id }) => id === "operational-alerts");
+
+  function save(update: Partial<DashboardLayout>) {
+    updatePersonalPreferences(workspace.id, (value) => ({ ...value, dashboard: { ...value.dashboard, ...update } }));
+  }
+
+  const content = {
+    "order-kpis": <OrderKpis data={data} />,
+    "transport-orders": <OrdersTable rows={data.rows} visibleColumns={visibleColumns(layout, access)} ordersHref={data.ordersHref}
+      alertsVisible={alertsVisible} configuration={<CustomizeColumns key={workspace.id} layout={layout} access={access} onSave={save} />} />,
+    "operational-alerts": <Alerts alerts={data.alerts} />,
+    "upcoming-stops": <Upcoming upcoming={data.upcoming} />,
+    "resource-availability": <ResourceAvailability resources={data.resources} />,
+    "transport-activity": <ActivityChart chart={data.chart} />,
+    "financial-summary": <FinancialSummary financials={data.financials} />,
+    "recent-activity": <RecentActivity activity={data.activity} />,
+  } satisfies Record<WidgetId, ReactNode>;
+
+  return (
+    <div className="min-w-0 space-y-4 sm:space-y-5">
+      <DashboardToolbar workspace={workspace} period={period} onPeriod={setPeriod}
+        customize={data.canReadOrders && <CustomizeDashboard key={workspace.id} layout={layout} access={access} onSave={save} />} />
+      {!data.canReadOrders && <Card><DashboardEmpty>Operational order information is unavailable in this demo workspace.</DashboardEmpty></Card>}
+      {data.canReadOrders && !widgets.length && (
+        <Card className="space-y-3 p-4">
+          <h2 className="text-section font-semibold">All Dashboard widgets are hidden</h2>
+          <Button variant="outline" onClick={() => save({
+            widgetOrder: defaultDashboardLayout.widgetOrder, hiddenWidgets: defaultDashboardLayout.hiddenWidgets,
+          })}>Restore default layout</Button>
+        </Card>
       )}
-      {activity && (
-        <Panel id="recent-activity" title="Recent operational activity" description="Recorded in the selected period · CET">
-          {activity.length ? <ul className="divide-y divide-border">
-            {activity.map(({ id, orderId, description, recordedAt, actualAt, actor, href }) => (
-              <li key={id} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2">
-                <div>
-                  <p className="text-body font-medium">{description}</p>
-                  <p className="text-meta text-muted-foreground"><OrderReference id={orderId} href={href} /> · {actor.name} ({actor.kind})</p>
-                </div>
-                <div className="text-meta tabular-nums text-muted-foreground sm:text-end">
-                  {actualAt && actualAt !== recordedAt && <p>Actual <time dateTime={actualAt}>{formatTimestamp(actualAt)}</time></p>}
-                  <p>Recorded <time dateTime={recordedAt}>{formatTimestamp(recordedAt)}</time></p>
-                </div>
-              </li>
-            ))}
-          </ul> : <DashboardEmpty>No recorded activity in the selected period.</DashboardEmpty>}
-        </Panel>
-      )}
+      {widgetRows(widgets).map((row) => row.length === 1 ? (
+        <div key={row[0].id} data-widget={row[0].id}>{content[row[0].id]}</div>
+      ) : (
+        <div key={row[0].id} className="grid min-w-0 items-start gap-4 xl:grid-cols-2">
+          {row.map(({ id }) => <div key={id} data-widget={id} className="min-w-0">{content[id]}</div>)}
+        </div>
+      ))}
     </div>
   );
 }
 
 export function Dashboard() {
   const workspace = useHydratedDemoWorkspace();
-  const [period, setPeriod] = useState<Period>("today");
-  const data = workspace && deriveDashboard(dashboardFixtures(workspace.id), dashboardAccess(workspace), period);
-
-  return (
+  return workspace ? <WorkspaceDashboard workspace={workspace} /> : (
     <div className="min-w-0 space-y-4 sm:space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-        <div className="min-w-0 space-y-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1"><h1 className="text-title font-semibold tracking-tight">Dashboard</h1><Badge tone="info">Synthetic data</Badge></div>
-          <p className="text-body text-muted-foreground">{workspace ? `${workspace.name} · Snapshot ${snapshotLabel} CET` : "Loading workspace data"}</p>
-        </div>
-        <div className="w-full space-y-1 sm:w-50">
-          <label htmlFor="dashboard-period" className="text-meta font-medium">Reporting period</label>
-          <Select id="dashboard-period" value={period} disabled={!workspace} className="min-h-11 lg:min-h-control" onChange={(event) => {
-            const value = event.target.value;
-            if (value === "today" || value === "week" || value === "month") setPeriod(value);
-          }}>
-            {Object.entries(periods).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </Select>
-          <p role="status" className="text-meta text-muted-foreground">{formatPeriod(period)} · {reportTimeZone}</p>
-        </div>
-      </div>
-
-      {!data && <OrdersTable rows={[]} visibleKinds={[]} loading />}
-      {data && !data.canReadOrders && <Card><DashboardEmpty>Operational order information is unavailable in this demo workspace.</DashboardEmpty></Card>}
-      {data?.canReadOrders && (
-        <>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {kpis.map(({ key, label, icon: Icon, context }) => (
-              <Card key={key} className="p-3.5">
-                <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-body font-medium">
-                    {data.orderLinks[key] ? <Link href={data.orderLinks[key]} className="inline-flex items-center gap-1 rounded-control hover:text-selected-foreground hover:underline">{label}<ArrowUpRight aria-hidden="true" className="size-3.5" /></Link> : label}
-                  </h2>
-                  <Icon aria-hidden="true" className="hidden size-4 shrink-0 text-muted-foreground sm:block" />
-                </div>
-                <p className="mt-1.5 text-2xl font-semibold tabular-nums">{formatCount(data.counts[key])}</p>
-                <p className="text-meta text-muted-foreground">{context}</p>
-              </Card>
-            ))}
-          </div>
-          <OrdersTable rows={data.rows} visibleKinds={data.visibleKinds} ordersHref={data.ordersHref} />
-          <div className="grid min-w-0 gap-4 xl:grid-cols-2"><Alerts alerts={data.alerts} /><Upcoming upcoming={data.upcoming} /></div>
-          <div className="grid min-w-0 items-start gap-4 xl:grid-cols-2"><ResourceAvailability resources={data.resources} /><ActivityChart chart={data.chart} /></div>
-          <SupplementaryWidgets financials={data.financials} activity={data.activity} />
-        </>
-      )}
+      <DashboardToolbar period="today" />
+      <OrdersTable rows={[]} loading />
     </div>
   );
 }

@@ -25,7 +25,7 @@ M02.1B documents protected environments, backup and recovery, safe record deleti
 
 The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** delivered shared UI primitives, persistent theme and density preferences, and the development Component Showcase. The owner accepted the rendered desktop light and dark direction as the design foundation. [Design system](docs/DESIGN_SYSTEM.md)
 
-**M02.3 — Application Shell & Navigation** delivered the responsive shell, shared route registry, and three synthetic company contexts. **M02.4 — Global Command Center** delivered capability-aware search, recent destinations, and typo tolerance. The owner approved **M02.5 — Dashboard** as complete, including the synthetic operational overview, ETA and alerts, and conditional summaries. **M02.6 — Productivity & Personalization** is the next implementation task and awaits separate owner authorization. [Dashboard](docs/DASHBOARD.md) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
+**M02.3 — Application Shell & Navigation** delivered the responsive shell, shared route registry, and three synthetic company contexts. **M02.4 — Global Command Center** delivered capability-aware search, recent destinations, and typo tolerance. The owner approved **M02.5 — Dashboard** and **M02.6 — Productivity & Personalization** as complete. M02.6 adds Favorites, Quick Create, Dashboard and column customization, and workspace preferences. **M02.7 — AI Assistant Interface** is the next implementation task and awaits separate owner authorization. [Dashboard](docs/DASHBOARD.md) · [Personalization](docs/PERSONALIZATION.md) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
 
 The order lifecycle, manual ETA, and relay and split workflows are documented for their respective modules. [Order lifecycle](docs/ORDER_LIFECYCLE.md) · [ETA and alerts](docs/ETA_AND_ALERTS.md) · [Split Order](docs/SPLIT_ORDER.md)
 
@@ -42,6 +42,8 @@ Open the workspace dashboard and compare Today, This Week, and This Month. Switc
 
 Select **Search workspace**, or press `Ctrl+K` on Windows and Linux or `Cmd+K` on macOS. Try `new load`, `waiting orders`, or `theme`. Switch from Demo Transport to Demo Logistics and search `accounting` to see capability filtering. [Search behavior](docs/NAVIGATION.md#m024-local-search)
 
+Select the star beside a breadcrumb to pin a page. Use **Create** for the Create Order preview, **Customize Dashboard** for widgets, **Columns** in Transport Orders, and **Preferences** in the profile menu to manage workspace defaults. [Personalization](docs/PERSONALIZATION.md)
+
 Use Ctrl+C to stop the server. The foundation, workspace preview, and showcase run without environment variables. When a later feature needs local configuration, use the comments in `.env.example` and keep real values in the ignored `.env.local` file.
 
 Run the local checks below. The type check generates Next.js route types before invoking TypeScript. The command search suite checks ranking, typo tolerance, and capability restrictions.
@@ -51,6 +53,7 @@ npm.cmd run lint
 npm.cmd run typecheck
 npm.cmd run test:command-search
 npm.cmd run test:dashboard
+npm.cmd run test:personalization
 npm.cmd run build
 ```
 
@@ -78,6 +81,7 @@ $env:NEXT_SWC_PATH = Join-Path (Get-Location).Path '.cache\next-swc'
 | [Design system](docs/DESIGN_SYSTEM.md) | Proposed light and dark tokens, density, and interaction patterns |
 | [Navigation](docs/NAVIGATION.md) | Approved sidebar, Global Command Center, and future AI Assistant |
 | [Dashboard](docs/DASHBOARD.md) | Operational widgets, reporting definitions, and demo capabilities |
+| [Personalization](docs/PERSONALIZATION.md) | Favorites, Quick Create, Dashboard layout, columns, and workspace preferences |
 | [Order lifecycle](docs/ORDER_LIFECYCLE.md) | Multi-stop operations, configurable columns, and planned quick actions |
 | [ETA and alerts](docs/ETA_AND_ALERTS.md) | Manual estimation without GPS and independent alert severity |
 | [Split Order](docs/SPLIT_ORDER.md) | Relay legs, handover, trailer handling, POD, and shipment integrity |

@@ -48,7 +48,7 @@ M02.1A documents these requirements. M02 may prepare future-ready customer navig
 
 Use M02 to design the responsive web application shell and shared UI patterns with synthetic content. Use M03 to establish authentication and company management before handling company-scoped records. A candidate pilot would then let authorized staff manage a basic transport order, plan its dispatch, and refer to relevant fleet, driver, customer, or partner information. The owner will confirm the pilot boundary, workflows, and acceptance criteria before implementation.
 
-The proposed productivity scope for M02 covers shell-level favorites, recent pages, appearance and density preferences, and shared interaction patterns. Record previews and editing, saved filters, configurable columns, and persistence of module list state follow the relevant business modules. [Productivity scope](UX_PRINCIPLES.md#proposed-productivity-and-personalization-scope)
+M02.6 covers capability-filtered personal Favorites, the Create Order preview shortcut, local navigation defaults, recent page presentation, and Dashboard widget and column choices. Live record previews and editing, filters, and shared table views follow the relevant business modules. [Personalization](PERSONALIZATION.md) · [Productivity scope](UX_PRINCIPLES.md#proposed-productivity-and-personalization-scope)
 
 ## Order management, dispatch, and dashboard
 

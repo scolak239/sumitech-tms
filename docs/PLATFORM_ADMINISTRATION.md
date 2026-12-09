@@ -109,6 +109,8 @@ Expose a limited capability result for customer presentation. Expose grant sourc
 
 ### Dynamic customer application
 
+Personal dashboard layouts, column visibility, favorites, recent pages, and landing choices are individual preferences. Apply the same effective company policy before presenting or activating any of them. M02.6 uses a synthetic browser-local demonstration. M03 will define authenticated preference persistence with separate personal and company ownership. [Preference scope](PERSONALIZATION.md#preference-scope-and-entry)
+
 Use the same access policy for sidebar navigation, Global Command Center results, favorites, recent pages, Quick Create actions, dashboard widgets, direct application routes, API endpoints, AI Assistant actions, and future mobile applications. Navigation and dashboard widgets should adapt to responsibilities and effective permissions. Clear or hide stale entries when capability or company context changes. Protected operations always receive a server-side authorization check.
 
 M02 may prepare a local navigation registry and a mock capability context with explicitly labeled synthetic data. These are demonstration mechanisms. Production access decisions belong to the server-side policy. [Customer navigation](NAVIGATION.md#dynamic-customer-navigation)

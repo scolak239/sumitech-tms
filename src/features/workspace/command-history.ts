@@ -1,80 +1,54 @@
 "use client";
 
-import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { browserPreference } from "./browser-preference";
 import { demoUser } from "./demo-workspaces";
+import { getDestinationById } from "./navigation";
 import { getActiveDemoWorkspace } from "./preferences";
 
-const keyPrefix = `sumitech-command-recents:v1:${demoUser.id}:`;
-const changeEvent = "sumitech-command-recents-change";
 const limit = 6;
-const memory = new Map<string, string>();
 
-function read(key: string) {
-  if (memory.has(key)) return memory.get(key) ?? "";
-  try {
-    return window.localStorage.getItem(key) ?? "";
-  } catch {
-    return "";
-  }
-}
-
-export function parseRecentIds(raw: string, eligible: ReadonlySet<string>) {
+export function parseRecentIds(raw: string | null, eligible?: ReadonlySet<string>) {
   if (!raw || raw.length > 4096) return [];
-
-  let parsed: unknown;
   try {
-    parsed = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const unique = new Set<string>();
+    for (const id of parsed) {
+      if (typeof id === "string" && (eligible ? eligible.has(id) : getDestinationById(id))) unique.add(id);
+      if (unique.size === limit) break;
+    }
+    return [...unique];
   } catch {
     return [];
   }
-  if (!Array.isArray(parsed)) return [];
-
-  const unique = new Set<string>();
-  for (const id of parsed) {
-    if (typeof id === "string" && eligible.has(id)) unique.add(id);
-    if (unique.size === limit) break;
-  }
-  return [...unique];
 }
 
-function subscribe(notify: () => void) {
-  function onStorage(event: StorageEvent) {
-    if (event.key === null) memory.clear();
-    else if (event.key.startsWith(keyPrefix)) memory.delete(event.key);
-    else return;
-    notify();
-  }
+const stores = new Map<string, ReturnType<typeof browserPreference<string[]>>>();
 
-  window.addEventListener("storage", onStorage);
-  window.addEventListener(changeEvent, notify);
-  return () => {
-    window.removeEventListener("storage", onStorage);
-    window.removeEventListener(changeEvent, notify);
-  };
+export function recentDestinationStore(userId: string, workspaceId: string) {
+  const key = `sumitech-command-recents:v1:${userId}:${workspaceId}`;
+  const existing = stores.get(key);
+  if (existing) return existing;
+  const store = browserPreference(key, parseRecentIds);
+  stores.set(key, store);
+  return store;
 }
 
-const empty = () => "";
+export function recordRecentDestination(ids: readonly string[], currentId: string, eligible: ReadonlySet<string>) {
+  return [currentId, ...ids.filter((id) => id !== currentId && eligible.has(id))].slice(0, limit);
+}
 
-export function useRecentDestinations(workspaceId: string, currentId: string | undefined, eligible: ReadonlySet<string>) {
-  const key = `${keyPrefix}${workspaceId}`;
-  const snapshot = useSyncExternalStore(subscribe, useCallback(() => read(key), [key]), empty);
+export function useRecentDestinations(workspaceId: string, currentId: string | undefined, eligible: ReadonlySet<string>, showRecents: boolean) {
+  const store = recentDestinationStore(demoUser.id, workspaceId);
+  const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
 
   useEffect(() => {
     if (!currentId || !eligible.has(currentId) || getActiveDemoWorkspace().id !== workspaceId) return;
+    const previous = store.getSnapshot();
+    const next = recordRecentDestination(previous, currentId, eligible);
+    if (next.length !== previous.length || next.some((id, index) => id !== previous[index])) store.set(next);
+  }, [store, workspaceId, currentId, eligible]);
 
-    const previous = read(key);
-    const ids = parseRecentIds(previous, eligible).filter((id) => id !== currentId);
-    const next = JSON.stringify([currentId, ...ids].slice(0, limit));
-    if (previous === next) return;
-
-    try {
-      window.localStorage.setItem(key, next);
-      memory.delete(key);
-    } catch {
-      memory.set(key, next);
-    }
-    window.dispatchEvent(new Event(changeEvent));
-  }, [key, workspaceId, currentId, eligible]);
-
-  return parseRecentIds(snapshot, eligible);
+  return showRecents ? snapshot.filter((id) => eligible.has(id)) : [];
 }

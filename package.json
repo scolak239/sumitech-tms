@@ -9,7 +9,8 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test:command-search": "tsc --ignoreConfig --strict --target ES2022 --module Node16 --rootDir src/features/workspace --outDir .cache/command-search-tests src/features/workspace/command-search.ts && node --test tests/command-search.test.mjs",
-    "test:dashboard": "tsc --ignoreConfig --strict --target ES2022 --module Node16 --rootDir src/features --outDir .cache/dashboard-tests src/features/dashboard/fixtures.ts && node --test tests/dashboard.test.mjs"
+    "test:dashboard": "tsc --ignoreConfig --strict --target ES2022 --module Node16 --rootDir src/features --outDir .cache/dashboard-tests src/features/dashboard/fixtures.ts src/features/dashboard/format-duration.ts && node --test tests/dashboard.test.mjs",
+    "test:personalization": "tsc --ignoreConfig --strict --target ES2022 --module Node16 --rootDir src/features --outDir .cache/personalization-tests src/features/workspace/command-history.ts src/features/workspace/command-search.ts && node --test tests/personalization.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-alert-dialog": "1.2.4",

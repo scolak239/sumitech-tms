@@ -3,7 +3,6 @@
 import { Building2, Check, ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen, Settings, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { useId, useRef, useState, type ReactNode, type Ref } from "react";
-import { DensitySelect, ThemeSelect } from "@/components/display-preferences";
 import { Button, IconButton } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
@@ -13,7 +12,10 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CommandCenter } from "./command-center";
 import { demoUser, demoWorkspaces, type DemoWorkspace } from "./demo-workspaces";
+import { FavoriteToggle } from "./favorite-toggle";
 import { dashboard, getDestination, settings } from "./navigation";
+import { PersonalPreferencesForm } from "./personal-preferences";
+import { QuickCreate } from "./quick-create";
 
 function Breadcrumbs({ pathname }: { pathname: string }) {
   const entry = getDestination(pathname);
@@ -48,7 +50,7 @@ function WorkspaceSwitcher({ workspace, onWorkspaceChange }: { workspace: DemoWo
         <Button
           variant="outline"
           aria-label={`Switch workspace, current ${workspace.name}`}
-          className="min-h-11 w-40 justify-start gap-1.5 px-2.5 sm:w-43 lg:min-h-control"
+          className="min-h-11 w-40 min-w-0 shrink justify-start gap-1.5 px-2.5 sm:w-43 lg:min-h-control"
         >
           <Building2 aria-hidden="true" className="hidden text-muted-foreground sm:block" />
           <span className="min-w-0 flex-1 truncate text-start">{workspace.name}</span>
@@ -120,9 +122,10 @@ function ProfileMenu({ workspace, onPreferences }: { workspace: DemoWorkspace; o
   );
 }
 
-export function WorkspaceHeader({ pathname, workspace, onWorkspaceChange, collapsed, onToggle, mobileToggle, desktopToggleRef }: {
+export function WorkspaceHeader({ pathname, workspace, ready, onWorkspaceChange, collapsed, onToggle, mobileToggle, desktopToggleRef }: {
   pathname: string;
   workspace: DemoWorkspace;
+  ready: boolean;
   onWorkspaceChange: (id: string) => void;
   collapsed: boolean;
   onToggle: () => void;
@@ -133,6 +136,7 @@ export function WorkspaceHeader({ pathname, workspace, onWorkspaceChange, collap
   const SidebarIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   const preferencesOrigin = useRef<HTMLElement | null>(null);
+  const destination = getDestination(pathname)?.destination;
 
   function showPreferences(returnTo: HTMLElement | null) {
     preferencesOrigin.current = returnTo;
@@ -153,9 +157,13 @@ export function WorkspaceHeader({ pathname, workspace, onWorkspaceChange, collap
             <TooltipContent>{toggleLabel}</TooltipContent>
           </Tooltip>
         </div>
-        <div className="col-span-2 col-start-1 row-start-2 min-w-0 py-0.5 sm:col-span-1 sm:col-start-2 sm:row-start-1"><Breadcrumbs pathname={pathname} /></div>
+        <div className="col-span-2 col-start-1 row-start-2 flex min-w-0 items-center gap-1 py-0.5 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+          <Breadcrumbs pathname={pathname} />
+          {ready && destination && <FavoriteToggle workspace={workspace} destinationId={destination.id} />}
+        </div>
         <CommandCenter workspace={workspace} pathname={pathname} onPreferences={showPreferences} />
         <div className="col-span-2 col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-2 sm:col-span-1 sm:col-start-4">
+          {ready && <QuickCreate workspace={workspace} />}
           <WorkspaceSwitcher workspace={workspace} onWorkspaceChange={onWorkspaceChange} />
           <ProfileMenu workspace={workspace} onPreferences={showPreferences} />
         </div>
@@ -166,12 +174,12 @@ export function WorkspaceHeader({ pathname, workspace, onWorkspaceChange, collap
           preferencesOrigin.current?.focus({ preventScroll: true });
         }}>
           <DialogTitle>Profile and preferences</DialogTitle>
-          <DialogDescription>Synthetic profile and browser-local display preferences.</DialogDescription>
+          <DialogDescription>Browser-local preferences for {workspace.name}.</DialogDescription>
           <dl className="grid gap-3 rounded-panel bg-surface-secondary p-3 text-body sm:grid-cols-2">
             <div><dt className="text-meta text-muted-foreground">Name</dt><dd className="font-medium">{demoUser.name}</dd></div>
             <div><dt className="text-meta text-muted-foreground">Role in {workspace.name}</dt><dd className="font-medium">{workspace.role}</dd></div>
           </dl>
-          <div className="flex flex-wrap gap-3"><ThemeSelect /><DensitySelect /></div>
+          <PersonalPreferencesForm key={workspace.id} workspace={workspace} />
         </DialogContent>
       </Dialog>
     </header>

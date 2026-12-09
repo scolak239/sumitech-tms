@@ -10,8 +10,9 @@ import { cn } from "@/lib/utils";
 import { useRecentDestinations } from "./command-history";
 import { getCommandGroups, getWorkspaceCommands, isCommandAvailable, type WorkspaceCommand } from "./command-search";
 import type { DemoWorkspace } from "./demo-workspaces";
+import { FavoriteToggle } from "./favorite-toggle";
 import { getDestination } from "./navigation";
-import { getActiveDemoWorkspace } from "./preferences";
+import { getActiveDemoWorkspace, usePersonalPreferences } from "./preferences";
 
 const subscribeToPlatform = () => () => {};
 const defaultShortcut = () => "Ctrl+K";
@@ -21,17 +22,19 @@ function focusWorkspaceMain() {
   document.getElementById("workspace-main")?.focus({ preventScroll: true });
 }
 
-function Palette({ workspaceId, commands, recentIds, currentId, onActivate, inputRef }: {
-  workspaceId: string;
+function Palette({ workspace, commands, recentIds, favoriteIds, currentId, onActivate, inputRef }: {
+  workspace: DemoWorkspace;
   commands: readonly WorkspaceCommand[];
   recentIds: readonly string[];
+  favoriteIds: readonly string[];
   currentId?: string;
   onActivate: (command: WorkspaceCommand) => void;
   inputRef: Ref<HTMLInputElement>;
 }) {
+  const workspaceId = workspace.id;
   const [search, setSearch] = useState({ workspaceId, query: "", selectedId: "" });
   const query = search.workspaceId === workspaceId ? search.query : "";
-  const groups = getCommandGroups(commands, query, recentIds, currentId);
+  const groups = getCommandGroups(commands, query, recentIds, currentId, favoriteIds);
   const results = groups.flatMap((group) => group.commands);
   const selected = (search.workspaceId === workspaceId && results.find(({ id }) => id === search.selectedId)) || results[0];
   const listId = useId();
@@ -135,11 +138,14 @@ function Palette({ workspaceId, commands, recentIds, currentId, onActivate, inpu
           </div>
         )}
       </div>
-      <p id={helpId} className="flex shrink-0 flex-wrap gap-x-4 gap-y-1 border-t border-border px-3 py-2 text-meta text-muted-foreground sm:px-4">
-        <span><kbd className="font-sans">↑ ↓</kbd> Move</span>
-        <span><kbd className="font-sans">Enter</kbd> Open</span>
-        <span><kbd className="font-sans">Esc</kbd> Close</span>
-      </p>
+      <div className="flex min-h-11 shrink-0 items-center justify-between gap-2 border-t border-border px-3 py-1 sm:px-4">
+        <p id={helpId} className="flex flex-wrap gap-x-4 gap-y-1 text-meta text-muted-foreground">
+          <span><kbd className="font-sans">↑ ↓</kbd> Move</span>
+          <span><kbd className="font-sans">Enter</kbd> Open</span>
+          <span><kbd className="font-sans">Esc</kbd> Close</span>
+        </p>
+        {selected?.kind === "page" && <FavoriteToggle workspace={workspace} destinationId={selected.id} />}
+      </div>
     </>
   );
 }
@@ -154,7 +160,8 @@ export function CommandCenter({ workspace, pathname, onPreferences }: {
   const commands = useMemo(() => getWorkspaceCommands(workspace), [workspace]);
   const pageIds = useMemo(() => new Set(commands.flatMap((command) => command.kind === "page" ? [command.id] : [])), [commands]);
   const currentId = getDestination(pathname)?.destination.id;
-  const recentIds = useRecentDestinations(workspace.id, currentId, pageIds);
+  const { favoriteIds, showRecents } = usePersonalPreferences(workspace.id);
+  const recentIds = useRecentDestinations(workspace.id, currentId, pageIds, showRecents);
   const shortcut = useSyncExternalStore(subscribeToPlatform, platformShortcut, defaultShortcut);
   const trigger = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -241,7 +248,7 @@ export function CommandCenter({ workspace, pathname, onPreferences }: {
         onOpenAutoFocus={(event) => { event.preventDefault(); inputRef.current?.focus(); }}
         onCloseAutoFocus={onCloseAutoFocus}
       >
-        <Palette workspaceId={workspace.id} commands={commands} recentIds={recentIds} currentId={currentId} inputRef={inputRef} onActivate={activate} />
+        <Palette workspace={workspace} commands={commands} recentIds={recentIds} favoriteIds={favoriteIds} currentId={currentId} inputRef={inputRef} onActivate={activate} />
       </DialogContent>
     </Dialog>
   );

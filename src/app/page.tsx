@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { dashboardPath } from "@/features/workspace/navigation";
+import { WorkspaceEntry } from "@/features/workspace/workspace-entry";
 
 export default function Home() {
   return (
@@ -27,9 +27,7 @@ export default function Home() {
           M01 - Project Foundation
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href={dashboardPath} className={buttonVariants()}>
-            Open workspace <ArrowRight aria-hidden="true" />
-          </Link>
+          <WorkspaceEntry />
           {process.env.NODE_ENV === "development" && (
             <Link href="/dev/components" className={buttonVariants({ variant: "outline" })}>
               Open component showcase <ArrowRight aria-hidden="true" />

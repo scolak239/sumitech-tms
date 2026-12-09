@@ -9,7 +9,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { getDemoWorkspace, isVisibleInDemo, visibleNavigation } from "./demo-workspaces";
 import { dashboardPath, getDestination, navigation } from "./navigation";
-import { useDemoWorkspace, useSidebarPresentation } from "./preferences";
+import { visibleFavorites } from "./personalization";
+import { useDemoWorkspace, useHydratedDemoWorkspace, usePersonalPreferences, useSidebarPresentation } from "./preferences";
 import { WorkspaceHeader } from "./workspace-header";
 import { WorkspaceBrand, WorkspaceNavigation } from "./workspace-navigation";
 import { WorkspaceUnavailable } from "./workspace-page";
@@ -18,6 +19,8 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [workspace, selectWorkspace] = useDemoWorkspace();
+  const ready = useHydratedDemoWorkspace()?.id === workspace.id;
+  const preferences = usePersonalPreferences(workspace.id);
   const [presentation, setPresentation] = useSidebarPresentation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileTitle = useRef<HTMLHeadingElement>(null);
@@ -26,6 +29,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const entry = getDestination(pathname);
   const unavailable = entry && !isVisibleInDemo(entry.destination, workspace);
   const items = visibleNavigation(navigation, workspace);
+  const favorites = ready && preferences.showFavorites ? visibleFavorites(preferences.favoriteIds, workspace) : undefined;
   const activeAncestors = unavailable ? [] : entry?.ancestors.map(({ id }) => id) ?? [];
 
   useEffect(() => {
@@ -53,13 +57,14 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           <div className="flex min-h-14 items-center border-b border-border px-2">
             <div className="w-full"><WorkspaceBrand collapsed={collapsed} /></div>
           </div>
-          <WorkspaceNavigation id="desktop-navigation" items={items} pathname={pathname} activeAncestors={activeAncestors} collapsed={collapsed} />
+          <WorkspaceNavigation id="desktop-navigation" items={items} favorites={favorites} pathname={pathname} activeAncestors={activeAncestors} collapsed={collapsed} />
         </aside>
         <div className="min-w-0">
           <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
             <WorkspaceHeader
               pathname={pathname}
               workspace={workspace}
+              ready={ready}
               onWorkspaceChange={changeWorkspace}
               collapsed={collapsed}
               desktopToggleRef={desktopToggle}
@@ -88,7 +93,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
                 <DialogTitle ref={mobileTitle} tabIndex={-1} className="text-body">Workspace navigation</DialogTitle>
                 <DialogDescription className="sr-only">Choose a destination in {workspace.name}.</DialogDescription>
               </div>
-              <WorkspaceNavigation items={items} pathname={pathname} activeAncestors={activeAncestors} onNavigate={() => setMobileOpen(false)} />
+              <WorkspaceNavigation items={items} favorites={favorites} pathname={pathname} activeAncestors={activeAncestors} onNavigate={() => setMobileOpen(false)} />
             </DialogContent>
           </Dialog>
           <main id="workspace-main" tabIndex={-1} className={cn("mx-auto w-full px-4 py-6 lg:py-8", pathname === dashboardPath ? "max-w-[104rem]" : "max-w-[78rem] sm:px-6")}>

@@ -168,10 +168,14 @@ function fuzzyMatches(commands: readonly WorkspaceCommand[], query: string) {
     .map(({ command }) => command);
 }
 
-function initialGroups(commands: readonly WorkspaceCommand[], recentIds: readonly string[], currentId?: string): CommandGroup[] {
+function initialGroups(commands: readonly WorkspaceCommand[], recentIds: readonly string[], currentId: string | undefined, favoriteIds: readonly string[]): CommandGroup[] {
   const used = new Set(currentId ? [currentId] : []);
   const byId = new Map(commands.map((command) => [command.id, command]));
   const groups = [
+    { label: "Favorites", candidates: [...new Set(favoriteIds)].flatMap((id) => {
+      const command = byId.get(id);
+      return command?.kind === "page" && command.destination.favoriteEligible ? [command] : [];
+    }), limit: 6 },
     { label: "Recent", candidates: recentIds.flatMap((id) => byId.get(id) ?? []), limit: 4 },
     { label: "Suggested", candidates: commands.filter((command) => command.suggestionPriority !== undefined)
       .sort((a, b) => (a.suggestionPriority ?? 0) - (b.suggestionPriority ?? 0)), limit: 3 },
@@ -185,9 +189,9 @@ function initialGroups(commands: readonly WorkspaceCommand[], recentIds: readonl
   });
 }
 
-export function getCommandGroups(commands: readonly WorkspaceCommand[], input: string, recentIds: readonly string[], currentId?: string): CommandGroup[] {
+export function getCommandGroups(commands: readonly WorkspaceCommand[], input: string, recentIds: readonly string[], currentId?: string, favoriteIds: readonly string[] = []): CommandGroup[] {
   const query = normalize(input);
-  if (!query) return initialGroups(commands, recentIds, currentId);
+  if (!query) return initialGroups(commands, recentIds, currentId, favoriteIds);
 
   const words = query.split(" ");
   const ranked = commands.map((command) => ({ command, score: rankCommand(command, query, words) }))

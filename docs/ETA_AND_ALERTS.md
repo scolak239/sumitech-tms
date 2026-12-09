@@ -24,7 +24,7 @@ Decide input validation, threshold policies, and exception handling during imple
 
 ## M02.5 presentation choices
 
-The table distinguishes Pickup ETA, Delivery ETA, and actual arrival by name. The fixtures use exact appointments with zero tolerance. A fresh estimate equal to the appointment is **On time**. A fresh estimate of 12:05 for a 12:00 appointment is **5 min late**. The difference is shown in whole elapsed minutes, with differences under one minute shown as **<1 min**. Appointment windows are planned for later work.
+The table distinguishes Pickup ETA, Delivery ETA, and actual arrival by name. The fixtures use exact appointments with zero tolerance. A fresh estimate equal to the appointment is **On time**. A fresh estimate of 12:05 for a 12:00 appointment is **5 min late**. Differences use whole elapsed days, hours, and minutes as applicable, with a nonzero difference under one minute shown as **<1 min**. For example, 90 minutes appears as **1h 30min** and 1,530 minutes as **1d 1h 30min**, with **early** or **late** added from the exact comparison. Appointment windows are planned for later work.
 
 The demo marks estimates more than 90 minutes old as stale and displays their last estimated time with a stale label. Freshness and differences from the appointment are independent of alert severity and future alert thresholds. The alert widget shows scoped descriptions that explain the reason for an alert, plus order references, severity, and permitted links. Alert automation, updates, acknowledgement, and resolution follow M05.
 

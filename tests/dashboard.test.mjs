@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { formatDurationMinutes } from "../.cache/dashboard-tests/dashboard/format-duration.js";
 import { dashboardFixtures, emptyDashboard } from "../.cache/dashboard-tests/dashboard/fixtures.js";
 import { dashboardAccess, deriveDashboard, lifecycleLabels, orderGroup, periodBounds, presentEta } from "../.cache/dashboard-tests/dashboard/model.js";
 import { getDemoWorkspace } from "../.cache/dashboard-tests/workspace/demo-workspaces.js";
@@ -204,6 +205,24 @@ test("an exact noon appointment reports a 12:05 ETA as five minutes late indepen
   assert.deepEqual(row.alerts.map(({ id }) => id), ["dt-a7"]);
   const withoutAlerts = deriveDashboard({ ...fixtures, alerts: [] }, dashboardAccess(transport), "today");
   assert.deepEqual(withoutAlerts.rows.find(({ id }) => id === row.id).eta, row.eta);
+});
+
+test("ETA durations show completed minutes and preserve the sub-minute indicator", () => {
+  for (const [minutes, expected] of [[0, "0 min"], [0.5, "<1 min"], [1, "1 min"], [5, "5 min"], [45, "45 min"], [59.9, "59 min"]]) {
+    assert.equal(formatDurationMinutes(minutes), expected);
+  }
+});
+
+test("ETA durations format hours and omit zero units", () => {
+  for (const [minutes, expected] of [[60, "1h"], [61, "1h 1min"], [90, "1h 30min"], [1300, "21h 40min"], [1439, "23h 59min"]]) {
+    assert.equal(formatDurationMinutes(minutes), expected);
+  }
+});
+
+test("ETA durations format days with their remaining hours and minutes", () => {
+  for (const [minutes, expected] of [[1440, "1d"], [1445, "1d 5min"], [1500, "1d 1h"], [1530, "1d 1h 30min"], [2880, "2d"]]) {
+    assert.equal(formatDurationMinutes(minutes), expected);
+  }
 });
 
 test("manual ETA and contextual alerts remain visible with Live Tracking unavailable or unauthorized", () => {

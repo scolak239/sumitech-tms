@@ -8,7 +8,7 @@ M02.5 uses synthetic data. Each demo company has one fixture set for orders, sto
 
 ## M02.5 reporting choices
 
-The demonstration snapshot is **8 December 2026 at 10:00 CET**, in `Europe/Ljubljana`. Today uses the local calendar day. This Week runs Monday to Sunday. This Month is the local calendar month. Period calculations use inclusive starts and exclusive ends. The selected period remains in the dashboard when switching demo companies and defaults to Today on a new visit.
+The demonstration snapshot is **8 December 2026 at 10:00 CET**, in `Europe/Ljubljana`. Today uses the local calendar day. This Week runs Monday to Sunday. This Month is the local calendar month. Period calculations use inclusive starts and exclusive ends. The selected period remains in the dashboard when switching demo companies. A new visit starts with the active workspace's preferred reporting period, or Today by default. [Personalization](PERSONALIZATION.md#preference-scope-and-entry)
 
 | Widget | Definition |
 | --- | --- |
@@ -26,7 +26,7 @@ The demonstration snapshot is **8 December 2026 at 10:00 CET**, in `Europe/Ljubl
 
 ## Order table and capability boundaries
 
-The table shows Order ID, Customer, Pickup / Delivery route and appointment times, Driver, Truck, Trailer, Next-stop ETA, Status, and Alerts. An absent assignment reads **Unassigned**. Equipment that operates without a trailer reads **Not required**. The first unarrived stop supplies the next-stop ETA. Once all stops have arrived, the table shows the last actual arrival. [ETA and alert interpretation](ETA_AND_ALERTS.md)
+The table shows Order ID, Customer, Pickup / Delivery route and appointment times, Driver, Truck, Trailer, Next-stop ETA, Status, and Alerts. An absent assignment reads **Unassigned**. Equipment that operates without a trailer reads **Not required**. The first unarrived stop supplies the next-stop ETA. Once all stops have arrived, the table shows the last actual arrival. Fresh ETA differences use compact elapsed units such as **5 min late**, **21h 40min late**, or **1d 1h 30min early**. [ETA and alert interpretation](ETA_AND_ALERTS.md)
 
 Apply the registry's synthetic entitlements, company configuration, availability, and capabilities before projecting dashboard data. Order access gates the overview. The Truck, Trailer, and Driver columns and their snapshots require their respective route capabilities. Alert and activity scopes gate their text, count contributions, and links. Financial summaries require both Finance and a dedicated display capability. Recent activity requires a separate display capability. Rendering waits for the selected workspace before exposing data. The browser only demonstrates visibility rules. Production server-side enforcement follows M03. [Security and privacy](SECURITY.md)
 
@@ -37,6 +37,10 @@ Apply the registry's synthetic entitlements, company configuration, availability
 | Demo Freight | Order and driver information. Truck and trailer values, fleet summaries, Finance, and recent activity require capabilities missing from this context. |
 
 At narrow widths KPI cards form two rows and the order table scrolls within its labeled region. Lifecycle status and alert severity have separate indicators. The reporting selector and navigation work by keyboard. Manual screen-reader testing remains in M02.8.
+
+## M02.6 presentation preferences
+
+Customize Dashboard uses the typed widget registry to preview, reorder, show, and hide eligible widgets. The default retains the approved layout and Operational Alerts. Transport Orders keeps Order ID visible and offers a separate reset for its optional columns. Preferences are local to the demo user and workspace. Hiding an alert surface leaves alert state and calculations intact. [Dashboard layout and columns](PERSONALIZATION.md#dashboard-layout-and-columns)
 
 ## Synthetic lifecycle examples
 

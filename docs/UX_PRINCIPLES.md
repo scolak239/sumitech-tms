@@ -38,11 +38,13 @@ During implementation, verify representative tasks with keyboard-only use, a scr
 | Quick Create and contextual actions | Define a shared menu and contextual action patterns. Surface only available shell actions in the working interface. Use clearly marked synthetic demonstrations where needed to review the design. | Register real create and record actions as modules ship and enforce their authorization. |
 | Keyboard shortcuts and search | Apply shared keyboard conventions to the shell and Global Command Center. | Extend registered page and action shortcuts as modules add workflows. |
 | Side panels | Define accessible patterns for previews and editing during component design. | Implement record previews, editing, validation, and save behavior in the owning modules. |
-| Table controls | Define readable table, column, sort, filter, pagination, and state patterns using synthetic data. | Implement saved filters, configurable columns, sorting, filtering, and state restoration with real module lists. |
-| Theme, density, and preferences | Offer light, dark, and system theme options and compact and comfortable density. Use browser-local presentation preferences in M02. Available page pins remain part of the shell proposal. | Evaluate account-level and cross-device preferences once identity and company context are available. |
+| Table controls | Provide personal column visibility for the synthetic Dashboard order table. Keep its identifier visible and preserve semantic headers. | Implement saved filters, configurable columns, sorting, filtering, and state restoration with real module lists. |
+| Theme, density, and preferences | Offer light, dark, and system theme options and compact and comfortable density. Keep workspace pins, entry defaults, and Dashboard presentation in browser-local preferences. | Evaluate account-level and cross-device preferences once identity and company context are available. |
 | Feedback states | Use shared loading, empty, success, and error patterns for shell interactions and documented synthetic examples. | Apply states to module workflows and preserve filters, sorting, pagination, and scroll position on return where practical. |
 
 The [navigation proposal](NAVIGATION.md) defines the staged Global Command Center and AI Assistant scope.
+
+M02.6 uses a compact Favorites disclosure, context-aware Create menu, and explicit up/down controls with a Dashboard layout preview. Users can cancel unsaved layout changes and restore defaults. [Personalization](PERSONALIZATION.md)
 
 ## Confirmed history and recovery requirements
 

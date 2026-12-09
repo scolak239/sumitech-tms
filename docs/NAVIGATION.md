@@ -39,13 +39,15 @@ The expandable group uses shared order data with filtered views. Evaluate option
 
 The Dashboard links to the existing eligible order views and module previews through the shared registry. Future order list and detail surfaces should offer status-aware, permission-aware quick actions for ETA, stop events, and Split Order. [Dashboard](DASHBOARD.md) · [Order actions](ORDER_LIFECYCLE.md#future-configurable-order-tables-and-actions)
 
+In M02.6, Favorites sits below Dashboard and adapts to the expanded sidebar, collapsed rail, and mobile drawer. The header Create menu and Command Center use the same registry and capability checks. Only the Create Order preview is offered in Quick Create. A preferred landing page applies from the general **Open workspace** link, and direct routes keep their normal behavior. [Personalization](PERSONALIZATION.md)
+
 ## M02.3 shell and routes
 
 The shared App Router layout under `/workspace` renders the sidebar, header, breadcrumbs, and main landmark. `/workspace` opens Dashboard. Registered destinations such as `/workspace/orders/pending` and `/workspace/fleet/vehicles` use one route-driven placeholder. Groups organize their children without landing pages. Unknown workspace paths use the workspace not-found page.
 
 `src/features/workspace/navigation.ts` is the typed registry for sidebar entries, breadcrumbs, route identifiers, icons, modules, descriptions, capability metadata, preview availability, synonyms, keywords, favorite eligibility, and commands. The header opens the Global Command Center from any workspace destination.
 
-**Switch workspace** lists the synthetic companies with their roles and marks the active company. The avatar opens a demo profile menu with the current role, Preferences, and Settings. Preferences opens the existing dialog with the shared theme and density controls. The desktop rail preference and selected synthetic company are stored in the browser.
+**Switch workspace** lists the synthetic companies with their roles and marks the active company. The avatar opens a demo profile menu with the current role, Preferences, and Settings. Preferences opens the existing dialog with theme, density, workspace settings, and a shortcut reference. The desktop rail preference and selected synthetic company are stored in the browser.
 
 The same demo user has a different role in Demo Transport, Demo Logistics, and Demo Freight. The shell tests each destination against synthetic module availability, entitlements, company settings, and user capabilities. Groups with zero visible children are omitted. Switching to a company where the current page is hidden returns to Dashboard. Opening a hidden destination directly shows a demo-unavailable state with a Dashboard link. Browser state drives demonstration presentation only. Production authorization and tenant isolation belong to the server-side policy planned for M03. [Architecture](ARCHITECTURE.md#m023-customer-workspace) · [Platform access policy](PLATFORM_ADMINISTRATION.md#confirmed-permission-hierarchy)
 
@@ -76,7 +78,7 @@ The Global Command Center is a core capability accessible from every application
 
 ### M02.4 local search
 
-Open from the header or press `Ctrl+K` on Windows and Linux or `Cmd+K` on macOS. The shortcut leaves editable fields and other open dialogs and menus alone. Search receives focus. Arrow keys move through the results, Enter opens the selection, and Escape restores focus to the opener. Tab moves between search and the close control. Opening a page moves focus into the destination's main region. Display preferences opens the existing dialog.
+Open from the header or press `Ctrl+K` on Windows and Linux or `Cmd+K` on macOS. The shortcut leaves editable fields and other open dialogs and menus alone. Search receives focus. Arrow keys move through the results, Enter opens the selection, and Escape restores focus to the opener. Tab reaches the star for an eligible selected result and the close control. Opening a page moves focus into the destination's main region. Display preferences opens the existing dialog.
 
 The palette reads canonical pages from the workspace registry, uses their parent paths for context and categories, and labels module pages as previews. It filters by synthetic entitlements, company settings, technical availability, and capabilities before ranking or counting. It checks the current workspace and capability again when opening a result. Open results use the new context after a workspace change. Browser-side checks describe the demo presentation. Server-side authorization and tenant isolation remain part of M03.
 
