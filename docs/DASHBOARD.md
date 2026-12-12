@@ -36,7 +36,7 @@ Apply the registry's synthetic entitlements, company configuration, availability
 | Demo Logistics | Operational data and recent activity, including manual ETA and its alerts without Live Tracking. Finance and GPS-specific alerts are unavailable. |
 | Demo Freight | Order and driver information. Truck and trailer values, fleet summaries, Finance, and recent activity require capabilities missing from this context. |
 
-At narrow widths KPI cards form two rows and the order table scrolls within its labeled region. Lifecycle status and alert severity have separate indicators. The reporting selector and navigation work by keyboard. Manual screen-reader testing remains in M02.8.
+At narrow widths KPI cards form two rows and the order table scrolls within its labeled region. Lifecycle status and alert severity have separate indicators. The reporting selector and navigation work by keyboard. The owner reported passing the M02.8 review of Dashboard cards, values and table headings. [Owner accessibility verification](M02_QA_REPORT.md#accessibility-owner-verification)
 
 ## M02.6 presentation preferences
 

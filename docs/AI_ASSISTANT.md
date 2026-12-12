@@ -42,4 +42,4 @@ Planned workflows include navigation and product help, order search and lifecycl
 | M12 | Approved assistance in the mobile application. |
 | M13 | Expanded testing for injection, isolation, memory, authorization, data leakage, action integrity, performance, and reliability. |
 
-Applicable production protections must be verified before exposing real customer information to AI functionality. Provider choice, persistent storage, consent and retention designs, and detailed production policies remain open. Manual screen-reader testing is scheduled for M02.8. [Roadmap](ROADMAP.md)
+Applicable production protections must be verified before exposing real customer information to AI functionality. Provider choice, persistent storage, consent and retention designs, and detailed production policies remain open. The owner reported passing the M02.8 manual review of the Assistant composer, controls and responses. [Owner accessibility verification](M02_QA_REPORT.md#accessibility-owner-verification)

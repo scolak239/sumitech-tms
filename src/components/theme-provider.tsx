@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ThemeProvider as NextThemeProvider } from "next-themes";
+import { themeStorageKey } from "@/lib/theme";
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
@@ -10,7 +11,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       defaultTheme="system"
       enableSystem
       disableTransitionOnChange
-      storageKey="sumitech-theme"
+      storageKey={themeStorageKey}
     >
       {children}
     </NextThemeProvider>

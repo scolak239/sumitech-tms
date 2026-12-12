@@ -1,18 +1,42 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dashboardAccess } from "../.cache/personalization-tests/dashboard/model.js";
-import { dashboardWidgets, defaultDashboardLayout, eligibleColumns, eligibleWidgets, normalizeDashboardLayout, visibleColumns, widgetRows } from "../.cache/personalization-tests/dashboard/presentation.js";
-import { parseRecentIds, recentDestinationStore, recordRecentDestination } from "../.cache/personalization-tests/workspace/command-history.js";
-import { getCommandGroups, getWorkspaceCommands } from "../.cache/personalization-tests/workspace/command-search.js";
-import { getDemoWorkspace } from "../.cache/personalization-tests/workspace/demo-workspaces.js";
-import { availableQuickActions, defaultPersonalPreferences, landingDestinations, movePreference, parsePersonalPreferences, resolveWorkspaceEntry, toggleFavorite, visibleFavorites } from "../.cache/personalization-tests/workspace/personalization.js";
-import { personalPreferenceStore } from "../.cache/personalization-tests/workspace/preferences.js";
+import { runInNewContext } from "node:vm";
+import { dashboardAccess } from "../.cache/personalization-tests/features/dashboard/model.js";
+import { dashboardWidgets, defaultDashboardLayout, eligibleColumns, eligibleWidgets, normalizeDashboardLayout, visibleColumns, widgetRows } from "../.cache/personalization-tests/features/dashboard/presentation.js";
+import { parseRecentIds, recentDestinationStore, recordRecentDestination } from "../.cache/personalization-tests/features/workspace/command-history.js";
+import { getCommandGroups, getWorkspaceCommands } from "../.cache/personalization-tests/features/workspace/command-search.js";
+import { getDemoWorkspace } from "../.cache/personalization-tests/features/workspace/demo-workspaces.js";
+import { availableQuickActions, defaultPersonalPreferences, landingDestinations, movePreference, parsePersonalPreferences, resolveWorkspaceEntry, toggleFavorite, visibleFavorites } from "../.cache/personalization-tests/features/workspace/personalization.js";
+import { personalPreferenceStore } from "../.cache/personalization-tests/features/workspace/preferences.js";
+import { initializeThemePreference, themeStorageKey } from "../.cache/personalization-tests/lib/theme.js";
+import { cn } from "../.cache/personalization-tests/lib/utils.js";
 
 const transport = getDemoWorkspace("transport");
 const logistics = getDemoWorkspace("logistics");
 const freight = getDemoWorkspace("freight");
 const ids = (items) => items.map(({ id }) => id);
 const stored = (value) => parsePersonalPreferences(JSON.stringify({ version: 1, ...value }));
+
+test("theme bootstrap removes malformed preferences and preserves supported values", () => {
+  for (const [value, expected] of [["stale-theme", null], ["", null], ["light", "light"], ["dark", "dark"], ["system", "system"], [null, null]]) {
+    let storedTheme = value;
+    runInNewContext(initializeThemePreference, { localStorage: {
+      getItem(key) { assert.equal(key, themeStorageKey); return storedTheme; },
+      removeItem(key) { assert.equal(key, themeStorageKey); storedTheme = null; },
+    } });
+    assert.equal(storedTheme, expected);
+  }
+  assert.doesNotThrow(() => runInNewContext(initializeThemePreference, {
+    get localStorage() { throw new Error("storage blocked"); },
+  }));
+});
+
+test("semantic size defaults yield to explicit control sizes while retaining responsive overrides", () => {
+  assert.equal(cn("min-h-control min-w-control", "min-h-11 min-w-11 lg:min-h-control lg:min-w-control"),
+    "min-h-11 min-w-11 lg:min-h-control lg:min-w-control");
+  assert.equal(cn("min-h-11", "min-h-control"), "min-h-control");
+  assert.equal(cn("h-row", "h-12"), "h-12");
+});
 
 function installBrowser(t, blocked = false) {
   const previous = globalThis.window;

@@ -11,7 +11,7 @@ SumiTech TMS is an independent, bootstrapped commercial SaaS product for transpo
 | Development language | English |
 | Development team | Solo founder supported by AI development tools |
 | Initial infrastructure budget | EUR 0 |
-| Current milestone | M02 - Application Shell & UI Design |
+| Milestone status | M02 complete. M03 next, awaiting owner authorization. |
 
 ## Current scope
 
@@ -25,7 +25,7 @@ M02.1B documents protected environments, backup and recovery, safe record deleti
 
 The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** delivered shared UI primitives, persistent theme and density preferences, and the development Component Showcase. The owner accepted the rendered desktop light and dark direction as the design foundation. [Design system](docs/DESIGN_SYSTEM.md)
 
-**M02.3 — Application Shell & Navigation** delivered the responsive shell, shared route registry, and synthetic company contexts. **M02.4 — Global Command Center** delivered capability-aware search, recent destinations, and typo tolerance. The owner approved **M02.5 — Dashboard**, **M02.6 — Productivity & Personalization**, and **M02.7 — AI Assistant Interface** as complete. M02.7 delivers the local conversational preview, keyboard submission, eligible new-tab navigation, and future memory, learning, and governance requirements. **M02.8 — Final Quality Assurance** is next and awaits separate owner authorization. [Dashboard](docs/DASHBOARD.md) · [Personalization](docs/PERSONALIZATION.md) · [AI Assistant](docs/AI_ASSISTANT.md) · [Roadmap](docs/ROADMAP.md#m02-work-breakdown)
+**M02.3 — Application Shell & Navigation** delivered the responsive shell, shared route registry, and synthetic company contexts. **M02.4 — Global Command Center** delivered capability-aware search, recent destinations, and typo tolerance. **M02.5 — Dashboard**, **M02.6 — Productivity & Personalization**, and **M02.7 — AI Assistant Interface** are owner-approved. M02.7 delivers the local conversational preview, keyboard submission, eligible new-tab navigation, and future memory, learning, and governance requirements. The owner approved **M02.8 — Final Quality Assurance** and closed **M02 — Application Shell & UI Design** after the functional and manual accessibility review. **M03 — Authentication, Company Management & Platform Administration** awaits separate owner authorization. [Dashboard](docs/DASHBOARD.md) · [Personalization](docs/PERSONALIZATION.md) · [AI Assistant](docs/AI_ASSISTANT.md) · [M02 QA](docs/M02_QA_REPORT.md) · [M03 readiness](docs/M03_READINESS.md)
 
 The order lifecycle, manual ETA, and relay and split workflows are documented for their respective modules. [Order lifecycle](docs/ORDER_LIFECYCLE.md) · [ETA and alerts](docs/ETA_AND_ALERTS.md) · [Split Order](docs/SPLIT_ORDER.md)
 
@@ -96,5 +96,7 @@ $env:NEXT_SWC_PATH = Join-Path (Get-Location).Path '.cache\next-swc'
 | [Audit trail](docs/AUDIT_TRAIL.md) | Business history, administrative events, write reliability, and audit access |
 | [Security](docs/SECURITY.md) | Security and privacy requirements and future verification |
 | [Development log](docs/DEVELOPMENT_LOG.md) | Setup and completed development work |
+| [M02 QA report](docs/M02_QA_REPORT.md) | Foundation verification, findings, and owner closure checks |
+| [M03 readiness](docs/M03_READINESS.md) | Reusable foundations, open decisions, and proposed implementation sequence |
 | [Funding](docs/FUNDING.md) | Grant, eligibility, expense, and evidence tracking |
 | [Decision record](docs/DECISIONS.md) | Confirmed and proposed decisions |

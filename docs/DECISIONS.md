@@ -51,7 +51,11 @@ The owner gave final approval to M02.1, M02.1A, and M02.1B as documentation stag
 | D041 | Treat memory, learning, and controlled adaptation as core AI requirements. Exclude AI from Basic and require independent authorization, scoped oversight, and security safeguards for every AI-enabled subscription. | Plan provider-independent memory and governance. Confirm detailed production policy, retention, entitlement, and autonomy implementation during M03 and M11. [Memory and learning](AI_MEMORY_AND_LEARNING.md) · [Governance](AI_GOVERNANCE_AND_SECURITY.md) |
 | D042 | Preserve the owner-approved M02.7 visual design, submit with Enter or Send, and open uniquely resolved eligible pages directly in a new tab. | Revalidate access on submission and arrival, preserve the original conversation, and offer a link when blocked. Future clear, authorized, low-risk requests should avoid redundant steps while honoring applicable confirmation and governance. [AI Assistant](AI_ASSISTANT.md#navigation-and-provider-boundary) |
 
-The owner gave final approval to M02.7 and authorized repository synchronization. M02.8 remains the next task and requires separate owner authorization. [Final verification](DEVELOPMENT_LOG.md#december-9-2026--m027-final-owner-approval)
+The owner gave final approval to M02.7, authorized repository synchronization, and subsequently authorized M02.8 quality assurance. [M02.7 verification](DEVELOPMENT_LOG.md#december-9-2026--m027-final-owner-approval)
+
+## Confirmed on December 12, 2026
+
+The owner approved M02.8 and authorized repository synchronization and closure of M02. The approval covers the verified synthetic application foundation and the owner-reported functional and manual accessibility results. M03 is the next milestone. Its implementation sequence, architecture, infrastructure and spending decisions require separate approval. The existing real-customer-data readiness gate continues to apply. [M02 QA](M02_QA_REPORT.md) · [M03 readiness](M03_READINESS.md) · [Data protection gate](DATA_PROTECTION.md#privacy-and-readiness-before-customer-data)
 
 ## Accepted provisional engineering targets on December 7, 2026
 

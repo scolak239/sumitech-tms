@@ -36,10 +36,12 @@ Assistant conversation state is separate from browser-local display and navigati
 
 Versioned browser-local storage holds stable IDs, ordering, and presentation choices. For a missing, invalid, or unsupported payload, use defaults. Deduplicate known IDs, discard removed entries, and append new widgets in registry order with default visibility. The same browser preference utility backs the shell and existing recent history and provides an in-memory fallback when writes are blocked. Values in memory last for the current page session.
 
+On page load, unsupported stored theme values fall back to System, and unsupported density values fall back to Comfortable. Supported appearance values retain their existing storage keys and scope.
+
 Compute availability from the demo company's effective capabilities before using any preference. Widget and column configuration use the same Dashboard access result as presentation. The browser data and capability checks demonstrate the experience using synthetic records. M03 establishes authenticated account storage, company membership and tenant scoping, and server-side authorization. A future authenticated workspace entry can resolve an account preference after checking current access. [Architecture](ARCHITECTURE.md#m026-personalization) · [Security](SECURITY.md)
 
 ## Future Saved Views and regional preferences
 
 M04 will plan real order table Saved Views. A view can carry a stable ID, name, owning module, visible column IDs and order, sort and filter settings, density, owner, personal or shared visibility, and default selection. Example views include My Active Orders, Today's Pickups, Today's Deliveries, Missing POD, Late Orders, Unassigned Orders, and Split Orders. Shared views require tenant scoping, authorized ownership and sharing, and field-level checks at load and execution. The Dashboard's typed column choices provide the initial presentation structure.
 
-Future account preferences will address language, user time zone, date and time formats, distance and speed units, and number formatting. M02.6 exposes only supported controls. Dashboard appointment calculations, report periods, and company currency semantics follow M02.5. Manual screen-reader testing is scheduled for M02.8.
+Future account preferences will address language, user time zone, date and time formats, distance and speed units, and number formatting. M02.6 exposes only supported controls. Dashboard appointment calculations, report periods, and company currency semantics follow M02.5. The owner reported passing the M02.8 review of Preferences labels and selected values and the Customize Dashboard dialog and controls. [Owner accessibility verification](M02_QA_REPORT.md#accessibility-owner-verification)
