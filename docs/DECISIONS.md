@@ -57,6 +57,17 @@ The owner gave final approval to M02.7, authorized repository synchronization, a
 
 The owner approved M02.8 and authorized repository synchronization and closure of M02. The approval covers the verified synthetic application foundation and the owner-reported functional and manual accessibility results. M03 is the next milestone. Its implementation sequence, architecture, infrastructure and spending decisions require separate approval. The existing real-customer-data readiness gate continues to apply. [M02 QA](M02_QA_REPORT.md) · [M03 readiness](M03_READINESS.md) · [Data protection gate](DATA_PROTECTION.md#privacy-and-readiness-before-customer-data)
 
+## Confirmed on December 15, 2026
+
+The owner authorized M03.1 architecture and threat-model planning. [Planning record](DEVELOPMENT_LOG.md#december-15-2026--m031-architecture-planning)
+
+### M03.1 owner approval and M03.2 authorization
+
+- Continue with Next.js App Router as a modular monolith and PostgreSQL as the primary relational database. Use shared tenant-scoped tables and tenant-aware keys and foreign keys. Apply PostgreSQL row-level security in addition to mandatory server-side authorization.
+- Separate database migration, restricted application runtime and backup/recovery responsibilities. Evaluate Drizzle ORM and node-postgres first. Final tooling acceptance requires compatibility and security evidence.
+- The owner authorized bounded M03.2 local feasibility and implementation with synthetic data and the EUR 0 initial infrastructure budget. Inspect host compatibility first. Stop for owner review if the setup requires Windows elevation, security-policy changes, WSL2, Docker, external provisioning or additional system configuration.
+- Preserve the confirmed M02 and M03 requirements and the real-customer-data gate. Authentication, hosting, commercial infrastructure, paid services and later tasks require separate approval. [Decision matrix](M03_ARCHITECTURE_PROPOSAL.md#decision-matrix) · [Owner decision checklist](M03_IMPLEMENTATION_PLAN.md#owner-decision-checklist)
+
 ## Accepted provisional engineering targets on December 7, 2026
 
 | ID | Target | Validation required |

@@ -2,7 +2,7 @@
 
 ## Assessment
 
-The owner closed M02 after final QA. The workspace provides the frontend foundation for M03 and remains a synthetic preview. Its company selector, fixed identities, client-side capabilities, browser preferences, static placeholders, and fixtures are suitable for development and QA. M03 implementation has not started. The sequence and technical choices below are **proposals pending separate owner approval**. [M02 QA report](M02_QA_REPORT.md) · [Approved M03 direction](ROADMAP.md#approved-m03-direction)
+The owner closed M02 after final QA. The workspace provides the frontend foundation for M03 and remains a synthetic preview. Its company selector, fixed identities, client-side capabilities, browser preferences, static placeholders, and fixtures are suitable for development and QA. The owner approved the M03.1 architecture direction and authorized bounded local M03.2 work. The readiness summary below is preserved as the M02 handoff. The implementation plan and decision record describe the current scope, pending choices and acceptance gates. [M02 QA report](M02_QA_REPORT.md) · [Approved M03 direction](ROADMAP.md#approved-m03-direction) · [M03 implementation plan](M03_IMPLEMENTATION_PLAN.md) · [Architecture proposal](M03_ARCHITECTURE_PROPOSAL.md) · [Threat model](THREAT_MODEL.md) · [Infrastructure and costs](INFRASTRUCTURE_AND_COSTS.md)
 
 ## Confirmed project requirements
 

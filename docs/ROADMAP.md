@@ -23,7 +23,7 @@ Security and quality assurance run across M01 to M14. Each milestone includes re
 
 ## M02 work breakdown
 
-M01 and **M02 — Application Shell & UI Design** are complete. On December 12, 2026, the owner approved M02.8 after the functional and manual accessibility review and authorized M02 closure. **M03 — Authentication, Company Management & Platform Administration** is next and awaits separate authorization. [M02 QA report](M02_QA_REPORT.md) · [M03 readiness](M03_READINESS.md)
+M01 and **M02 — Application Shell & UI Design** are complete. On December 12, 2026, the owner approved M02.8 after the functional and manual accessibility review and authorized M02 closure. In **M03 — Authentication, Company Management & Platform Administration**, M03.1 is owner-approved and bounded local M03.2 work is authorized. [M02 QA report](M02_QA_REPORT.md) · [M03 implementation plan](M03_IMPLEMENTATION_PLAN.md)
 
 | Stage | Intended outcome | Status |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ The owner approved **M03 — Authentication, Company Management & Platform Admin
 
 Detailed implementation, permission matrices, entitlement precedence edge cases, commercial terms, retention policies, and production infrastructure choices remain subject to future review. [Platform administration requirements](PLATFORM_ADMINISTRATION.md)
 
-The proposed M03 implementation sequence remains pending owner approval. [M03 readiness assessment](M03_READINESS.md)
+The owner approved **M03.1 — Architecture, Threat Model & Technical Decision Planning** and authorized bounded **M03.2 — PostgreSQL & Database Foundation** work. Validate local host compatibility before configuration. Tooling acceptance depends on evidence. The remaining M03 subtasks, authentication provider, hosted infrastructure and spending still require separate approval. [M03 readiness assessment](M03_READINESS.md) · [Sequence and acceptance gates](M03_IMPLEMENTATION_PLAN.md)
 
 ## Data protection and audit delivery
 
