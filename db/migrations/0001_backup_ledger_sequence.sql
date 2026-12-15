@@ -1,0 +1,1 @@
+GRANT SELECT ON SEQUENCE sumitech_migrations.__drizzle_migrations_id_seq TO sumitech_backup;

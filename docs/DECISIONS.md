@@ -68,6 +68,11 @@ The owner authorized M03.1 architecture and threat-model planning. [Planning rec
 - The owner authorized bounded M03.2 local feasibility and implementation with synthetic data and the EUR 0 initial infrastructure budget. Inspect host compatibility first. Stop for owner review if the setup requires Windows elevation, security-policy changes, WSL2, Docker, external provisioning or additional system configuration.
 - Preserve the confirmed M02 and M03 requirements and the real-customer-data gate. Authentication, hosting, commercial infrastructure, paid services and later tasks require separate approval. [Decision matrix](M03_ARCHITECTURE_PROPOSAL.md#decision-matrix) · [Owner decision checklist](M03_IMPLEMENTATION_PLAN.md#owner-decision-checklist)
 
+### M03.2 approved database tooling
+
+- The owner approved PostgreSQL as the primary relational database, Drizzle as the migration runner and verified development tool, and typed node-postgres for parameterized server-side database operations with validated boundaries. The verified versions are PostgreSQL 18.7, Drizzle ORM 0.45.4, and node-postgres 8.23.1.
+- The Drizzle TypeScript schema probe hit 70 upstream declaration diagnostics with the existing compiler checks. Keep Drizzle in the JavaScript migration and seed CLI and preserve strict TypeScript, declaration checking, and unmodified third-party packages. Production deployment remains a separate decision. [Database foundation and evidence](M03_DATABASE_FOUNDATION.md)
+
 ## Accepted provisional engineering targets on December 7, 2026
 
 | ID | Target | Validation required |
