@@ -29,9 +29,12 @@ export default function Home() {
         <div className="mt-4 flex flex-wrap gap-2">
           <WorkspaceEntry />
           {process.env.NODE_ENV === "development" && (
-            <Link href="/dev/components" className={buttonVariants({ variant: "outline" })}>
-              Open component showcase <ArrowRight aria-hidden="true" />
-            </Link>
+            <>
+              <Link href="/auth/login" className={buttonVariants({ variant: "outline" })}>Sign in to a local test account</Link>
+              <Link href="/dev/components" className={buttonVariants({ variant: "outline" })}>
+                Open component showcase <ArrowRight aria-hidden="true" />
+              </Link>
+            </>
           )}
         </div>
       </section>

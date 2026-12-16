@@ -73,6 +73,13 @@ The owner authorized M03.1 architecture and threat-model planning. [Planning rec
 - The owner approved PostgreSQL as the primary relational database, Drizzle as the migration runner and verified development tool, and typed node-postgres for parameterized server-side database operations with validated boundaries. The verified versions are PostgreSQL 18.7, Drizzle ORM 0.45.4, and node-postgres 8.23.1.
 - The Drizzle TypeScript schema probe hit 70 upstream declaration diagnostics with the existing compiler checks. Keep Drizzle in the JavaScript migration and seed CLI and preserve strict TypeScript, declaration checking, and unmodified third-party packages. Production deployment remains a separate decision. [Database foundation and evidence](M03_DATABASE_FOUNDATION.md)
 
+### M03.3 approved authentication tooling
+
+- The local foundation selects Better Auth 1.7.30 for maintained credential hashing, database sessions, and email verification and reset codes on PostgreSQL. App-owned identity, invitation, tenant authorization, and audit remain separate from library configuration. The App Router exposes the selected account operations through a narrow server boundary. [Evaluation and design](M03_AUTHENTICATION_FOUNDATION.md)
+- Keep the required SQLite ambient module from the official Bun type package as a type-check input. Strict mode and declaration checks remain enabled. The authentication process uses Node.js and the existing Windows toolchain.
+- Use a synthetic local inbox, 24-hour invitations, ten-minute codes, per-account throttling, thirty-minute idle expiry, and one-day or seven-day absolute session expiry according to Remember me. Provider activation, production delivery, and the privileged MFA rollout require their own gates. [Session and release boundaries](M03_AUTHENTICATION_FOUNDATION.md#implemented-behavior)
+- The owner approved the local Better Auth foundation, browser restart and sign-out behavior, optional email storage, and browser password-manager compatibility. The owner authorized the M03.3 synchronization and local M03.4 company membership work. [Final authentication review](M03_AUTHENTICATION_FOUNDATION.md#final-owner-review-and-sign-in-preferences)
+
 ## Accepted provisional engineering targets on December 7, 2026
 
 | ID | Target | Validation required |

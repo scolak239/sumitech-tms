@@ -53,6 +53,8 @@ Copy [.env.example](../.env.example) to `.env.m032.local` only if that file does
 
 Run the migration, seed, and database checks from the repository root.
 
+On a new checkout with M03.3 migrations, create the dedicated authentication role first. [Authentication role setup](M03_AUTHENTICATION_FOUNDATION.md#local-test-process)
+
 ```powershell
 npm.cmd run db:migrate
 npm.cmd run db:seed

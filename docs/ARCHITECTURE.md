@@ -97,11 +97,17 @@ Future orchestration must independently enforce identity, tenant scope, entitlem
 
 Operational backups, validated recovery procedures, critical audit logging, and verified production access controls are required before real customer data. [Pre-customer readiness](DATA_PROTECTION.md#privacy-and-readiness-before-customer-data)
 
+## M03.3 authentication boundary
+
+The local identity module uses Better Auth for credentials, cookies, database sessions, and verification and recovery codes. The application owns the identity reference, invitation acceptance, local rate limits, account status check, and global audit. A dedicated PostgreSQL login can access the authentication schema and insert identity references during onboarding. Tenant database access remains behind the separate runtime role and row policies. [Architecture and access model](M03_AUTHENTICATION_FOUNDATION.md)
+
+The authenticated account page displays only the signed-in identity and its sessions. The synthetic M02 workspace and authenticated routes have separate data paths. Later work adds trusted company selection, authorization, and the authenticated workspace. [M03 implementation plan](M03_IMPLEMENTATION_PLAN.md)
+
 ## Proposed backend capabilities
 
 | Capability | Proposed direction |
 | --- | --- |
-| Persistence | PostgreSQL is the planned database. Implementation, tenancy, and database enforcement require approval. |
+| Persistence | PostgreSQL is the approved relational database. Synthetic database-level tenant isolation is verified. Production deployment requires separate review. |
 | Server API | A validated, authenticated server-side boundary for clients and approved integrations |
 | Identity and access | Secure authentication, company membership, and role-based permissions with server-side enforcement |
 | Audit logging | Record security and business events needed for accountability, with controlled access and retention |
@@ -113,5 +119,5 @@ Database implementation, authentication providers, hosting, and other backend in
 ## Assumptions and open decisions
 
 - One application deployment is expected to be manageable during early development. Revisit the deployment model when usage, reliability, or operational requirements warrant it.
-- The identity provider, session strategy, tenant model, database enforcement, and audit storage design require review before identity or tenant data is implemented.
+- The owner approved the local M03.3 identity and session foundation. Production authentication, authorization, and audit storage policy require later verification.
 - Hosting, data residency, backup objectives, background processing, and integration providers remain open pending workload, privacy, and budget requirements.

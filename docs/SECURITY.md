@@ -55,6 +55,12 @@ Require operational production backups, successfully tested recovery, critical a
 - Review secret exposure, dependency changes, logging behavior, validation, and session handling as those surfaces are introduced.
 - Before handling real customer data, establish and verify the applicable privacy obligations, retention and deletion processes, incident response, access controls, and recovery procedures.
 
+## M03.3 local authentication controls
+
+- Authentication routes require the configured loopback development mode. Browser account mutations require a same-origin request and a typed server operation. Protected account actions resolve a current database session and check account status and inactivity server-side.
+- Password reset and email verification use expiring, one-use codes. Invitation credentials are purpose-limited and digest-protected. The dedicated authentication login cannot read tenant tables or modify existing audit records. Generic responses and PostgreSQL limits address enumeration and repeated login and recovery attempts within this synthetic environment.
+- Production verification covers HTTPS cookie custody, trusted proxy configuration, external abuse controls, compromised-password screening, approved email, and privileged MFA and recovery. [Authentication foundation](M03_AUTHENTICATION_FOUNDATION.md)
+
 ## Open security decisions
 
-Identity and session design, tenant enforcement, audit events and retention periods, hosting and data residency, backup and recovery objectives, and incident ownership require owner review. The M01 documentation establishes requirements. System controls will be implemented and verified in later approved work.
+The owner approved the local authentication foundation. Production identity and session policy, tenant enforcement, audit retention, hosting and data residency, backup and recovery objectives, and incident ownership require verification at their assigned stages.

@@ -23,7 +23,7 @@ Security and quality assurance run across M01 to M14. Each milestone includes re
 
 ## M02 work breakdown
 
-M01 and **M02 — Application Shell & UI Design** are complete. On December 12, 2026, the owner approved M02.8 after the functional and manual accessibility review and authorized M02 closure. In **M03 — Authentication, Company Management & Platform Administration**, M03.1 and M03.2 are owner-approved, and M03.3 is authorized. [M02 QA report](M02_QA_REPORT.md) · [M03 implementation plan](M03_IMPLEMENTATION_PLAN.md)
+M01 and **M02 — Application Shell & UI Design** are complete. On December 12, 2026, the owner approved M02.8 after the functional and manual accessibility review and authorized M02 closure. In **M03 — Authentication, Company Management & Platform Administration**, M03.1 through M03.3 are owner-approved, and M03.4 is authorized. [M02 QA report](M02_QA_REPORT.md) · [M03 implementation plan](M03_IMPLEMENTATION_PLAN.md)
 
 | Stage | Intended outcome | Status |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ The owner approved **M03 — Authentication, Company Management & Platform Admin
 
 Detailed implementation, permission matrices, entitlement precedence edge cases, commercial terms, retention policies, and production infrastructure choices remain subject to future review. [Platform administration requirements](PLATFORM_ADMINISTRATION.md)
 
-The owner approved **M03.1 — Architecture, Threat Model & Technical Decision Planning** and **M03.2 — PostgreSQL & Database Foundation**. M03.2 verified Windows compatibility, role restrictions, tenant isolation, and local recovery using synthetic data. The owner authorized **M03.3 — Authentication & Session Management** under the existing architecture and budget. Later M03 subtasks, external providers, hosted infrastructure, and spending require separate approval. [M03 readiness assessment](M03_READINESS.md) · [Sequence and acceptance gates](M03_IMPLEMENTATION_PLAN.md) · [Database verification](M03_DATABASE_FOUNDATION.md)
+The owner approved **M03.1 — Architecture, Threat Model & Technical Decision Planning**, **M03.2 — PostgreSQL & Database Foundation**, and **M03.3 — Authentication & Session Management**. M03.3 provides approved local invitation-based authentication, revocable sessions, and optional sign-in preferences. The owner authorized **M03.4 — Multi-Tenant Architecture & Company Membership**. Later M03 subtasks, external providers, hosted infrastructure, and spending require separate approval. [M03 readiness assessment](M03_READINESS.md) · [Sequence and acceptance gates](M03_IMPLEMENTATION_PLAN.md) · [Database verification](M03_DATABASE_FOUNDATION.md) · [Authentication foundation](M03_AUTHENTICATION_FOUNDATION.md)
 
 ## Data protection and audit delivery
 

@@ -9,6 +9,7 @@ const connections = {
   runtime: { variable: "SUMITECH_DB_RUNTIME_URL", role: "sumitech_runtime" },
   migration: { variable: "SUMITECH_DB_MIGRATION_URL", role: "sumitech_migrator" },
   backup: { variable: "SUMITECH_DB_BACKUP_URL", role: "sumitech_backup" },
+  auth: { variable: "SUMITECH_DB_AUTH_URL", role: "sumitech_auth" },
 } as const;
 
 type ConnectionKind = keyof typeof connections;
@@ -28,10 +29,10 @@ export function readLocalDatabaseUrl(kind: ConnectionKind, env = process.env) {
   return url.href;
 }
 
-export function openLocalDatabasePool(kind: ConnectionKind) {
+export function openLocalDatabasePool(kind: ConnectionKind, maxConnections?: number) {
   const pool = new Pool({
     connectionString: readLocalDatabaseUrl(kind),
-    max: kind === "runtime" ? 4 : 1,
+    max: maxConnections ?? (kind === "runtime" || kind === "auth" ? 4 : 1),
     connectionTimeoutMillis: 5_000,
     idleTimeoutMillis: 10_000,
   });

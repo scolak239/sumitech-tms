@@ -11,7 +11,7 @@ SumiTech TMS is an independent, bootstrapped commercial SaaS product for transpo
 | Development language | English |
 | Development team | Solo founder supported by AI development tools |
 | Initial infrastructure budget | EUR 0 |
-| Milestone status | M02, M03.1, and M03.2 complete. M03.3 authentication and sessions authorized. |
+| Milestone status | M02 and M03.1 through M03.3 complete. M03.4 company membership and tenant context authorized. |
 
 ## Current scope
 
@@ -25,7 +25,7 @@ M02.1B documents protected environments, backup and recovery, safe record deleti
 
 The owner approved M02.1, M02.1A, and M02.1B as completed documentation stages. **M02.2 — Design System & UI Components** delivered shared UI primitives, persistent theme and density preferences, and the development Component Showcase. The owner accepted the rendered desktop light and dark direction as the design foundation. [Design system](docs/DESIGN_SYSTEM.md)
 
-**M02.3 — Application Shell & Navigation** delivered the responsive shell, shared route registry, and synthetic company contexts. **M02.4 — Global Command Center** delivered capability-aware search, recent destinations, and typo tolerance. **M02.5 — Dashboard**, **M02.6 — Productivity & Personalization**, and **M02.7 — AI Assistant Interface** are owner-approved. M02.7 delivers the local conversational preview, keyboard submission, eligible new-tab navigation, and future memory, learning, and governance requirements. The owner approved **M02.8 — Final Quality Assurance** and closed **M02 — Application Shell & UI Design** after the functional and manual accessibility review. **M03.1** and **M03.2** are owner-approved. The database foundation uses PostgreSQL, Drizzle migrations, and typed node-postgres access. **M03.3** is authorized for local authentication and sessions. Production hosting and spending remain separate owner decisions. [Dashboard](docs/DASHBOARD.md) · [Personalization](docs/PERSONALIZATION.md) · [AI Assistant](docs/AI_ASSISTANT.md) · [M02 QA](docs/M02_QA_REPORT.md) · [M03 implementation plan](docs/M03_IMPLEMENTATION_PLAN.md)
+**M02.3 — Application Shell & Navigation** delivered the responsive shell, shared route registry, and synthetic company contexts. **M02.4 — Global Command Center** delivered capability-aware search, recent destinations, and typo tolerance. **M02.5 — Dashboard**, **M02.6 — Productivity & Personalization**, and **M02.7 — AI Assistant Interface** are owner-approved. M02.7 delivers the local conversational preview, keyboard submission, eligible new-tab navigation, and future memory, learning, and governance requirements. The owner approved **M02.8 — Final Quality Assurance** and closed **M02 — Application Shell & UI Design** after the functional and manual accessibility review. The owner approved **M03.1** architecture, **M03.2** PostgreSQL, Drizzle migrations and typed node-postgres access, and **M03.3** local authentication and sessions. **M03.4** company membership and trusted tenant context are authorized. Production hosting and spending remain separate owner decisions. [Dashboard](docs/DASHBOARD.md) · [Personalization](docs/PERSONALIZATION.md) · [AI Assistant](docs/AI_ASSISTANT.md) · [M02 QA](docs/M02_QA_REPORT.md) · [M03 implementation plan](docs/M03_IMPLEMENTATION_PLAN.md)
 
 The order lifecycle, manual ETA, and relay and split workflows are documented for their respective modules. [Order lifecycle](docs/ORDER_LIFECYCLE.md) · [ETA and alerts](docs/ETA_AND_ALERTS.md) · [Split Order](docs/SPLIT_ORDER.md)
 
@@ -63,6 +63,8 @@ npm.cmd run build
 To preview the production build locally, stop the development server and run `npm.cmd run start`. See the [development log](docs/DEVELOPMENT_LOG.md) for verified versions and setup observations.
 
 The local PostgreSQL environment runs separately from the web preview. Use the database foundation guide for Windows setup, the migration and seed commands, the database regression suite, and backup and recovery. [Local PostgreSQL guide](docs/M03_DATABASE_FOUNDATION.md)
+
+The local authentication preview uses an invitation and synthetic inbox. Run it on port 3061 under the documented local settings. [Authentication setup](docs/M03_AUTHENTICATION_FOUNDATION.md#local-test-process)
 
 ### Windows compiler fallback
 
