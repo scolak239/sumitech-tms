@@ -18,7 +18,9 @@
     "test:database": "npm run db:compile && node --env-file=.env.m032.local --test tests/database.test.mjs",
     "dev:auth": "node scripts/m033-preview.mjs",
     "auth:local": "npm run db:compile && node --env-file=.env.m032.local --env-file=.env.m033.local scripts/m033-operator.mjs",
-    "test:auth": "npm run db:compile && tsc --ignoreConfig --strict --target ES2022 --module Node16 --rootDir src/features/auth --outDir .cache/auth-preference-tests src/features/auth/remembered-email.ts && node --env-file=.env.m032.local --env-file=.env.m033.local --test tests/authentication.test.mjs tests/remembered-email.test.mjs"
+    "test:auth": "npm run db:compile && tsc --ignoreConfig --strict --target ES2022 --module Node16 --rootDir src/features/auth --outDir .cache/auth-preference-tests src/features/auth/remembered-email.ts && node --env-file=.env.m032.local --env-file=.env.m033.local --test tests/authentication.test.mjs tests/remembered-email.test.mjs",
+    "tenant:seed": "npm run db:compile && node --env-file=.env.m032.local scripts/m034-seed.mjs",
+    "test:tenant": "npm run db:compile && node --env-file=.env.m032.local --env-file=.env.m033.local --test tests/tenant-membership.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-alert-dialog": "1.2.4",

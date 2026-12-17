@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, open, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
 
 export function isSyntheticEmail(email: string) {
@@ -12,6 +12,18 @@ export async function writeLocalCode(email: string, purpose: "email-verification
   }
   const inbox = join(process.cwd(), ".cache", "m033-inbox");
   await mkdir(inbox, { recursive: true, mode: 0o700 });
-  await writeFile(join(inbox, randomUUID() + ".json"),
-    JSON.stringify({ email, purpose, code, issuedAt: new Date().toISOString() }), { flag: "wx", mode: 0o600 });
+  const entry = join(inbox, randomUUID());
+  const draft = entry + ".tmp";
+  const file = await open(draft, "wx", 0o600);
+  try {
+    try {
+      await file.writeFile(JSON.stringify({ email, purpose, code, issuedAt: new Date().toISOString() }));
+    } finally {
+      await file.close();
+    }
+    await rename(draft, entry + ".json");
+  } catch (error) {
+    await rm(draft, { force: true });
+    throw error;
+  }
 }

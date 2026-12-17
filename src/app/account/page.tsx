@@ -1,5 +1,7 @@
 import { headers } from "next/headers";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { buttonVariants } from "@/components/ui/button";
 import { AccessFrame } from "@/features/auth/access-frame";
 import { SessionControls } from "@/features/auth/session-controls";
 import { readAccount } from "@/server/auth/identity";
@@ -20,7 +22,7 @@ export default async function AccountPage() {
     <AccessFrame title="Your account">
       <p className="break-all font-medium">{identity.name}</p>
       <p className="break-all text-sm text-muted-foreground">{identity.email}</p>
-      <p className="mt-3 text-sm text-muted-foreground">Company access is assigned separately.</p>
+      <Link prefetch={false} className={buttonVariants({ variant: "outline", className: "mt-4" })} href="/account/companies">Your companies</Link>
       <SessionControls sessions={sessions.map((session) => ({
         id: session.id,
         started: displayDate.format(session.createdAt) + " UTC",

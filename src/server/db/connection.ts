@@ -29,11 +29,11 @@ export function readLocalDatabaseUrl(kind: ConnectionKind, env = process.env) {
   return url.href;
 }
 
-export function openLocalDatabasePool(kind: ConnectionKind, maxConnections?: number) {
+export function openLocalDatabasePool(kind: ConnectionKind, maxConnections?: number, connectionTimeoutMillis = 5_000) {
   const pool = new Pool({
     connectionString: readLocalDatabaseUrl(kind),
     max: maxConnections ?? (kind === "runtime" || kind === "auth" ? 4 : 1),
-    connectionTimeoutMillis: 5_000,
+    connectionTimeoutMillis,
     idleTimeoutMillis: 10_000,
   });
   pool.on("error", () => { console.error("An idle local database connection was closed."); });
@@ -53,47 +53,66 @@ export function assertLocalDatabaseTarget(kind: ConnectionKind, target: Record<s
   }
 }
 
-declare const verifiedTenant: unique symbol;
-/** Issued by a trusted server authorization step in a later milestone. Never cast client input to this type. */
-export type VerifiedTenantScope = Readonly<{ tenantId: string; [verifiedTenant]: true }>;
-
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type ScopedTransaction = Pick<PoolClient, "query">;
+type CompanyPrincipal = Readonly<{ id: string; sessionId: string }>;
+type Company = Readonly<{ id: string; name: string }>;
+type CompanyOperation = "view" | "select";
 
 export function createRuntimeDatabase() {
   const pool = openLocalDatabasePool("runtime");
-  return {
-    async withTenantTransaction<T>(scope: VerifiedTenantScope, work: (transaction: ScopedTransaction) => Promise<T>) {
-      if (typeof scope?.tenantId !== "string" || !uuid.test(scope.tenantId)) {
-        throw new Error("A verified tenant scope is required.");
-      }
-      const { tenantId } = scope;
-      let client: PoolClient | undefined;
-      let discard = false;
-      try {
-        client = await pool.connect();
-        await client.query("begin");
-        const target = await client.query(localTargetQuery);
-        assertLocalDatabaseTarget("runtime", target.rows[0]);
-        await client.query("select set_config('sumitech.tenant_id', $1, true)", [tenantId]);
-        const company = await client.query<{ id: string }>("select id from sumitech.companies where id = $1", [tenantId]);
-        if (!company.rows.length) throw new Error("Tenant scope unavailable.");
-        const result = await work(client);
-        const commit = await client.query("commit");
-        if (commit.command !== "COMMIT") throw new Error("The transaction was rolled back.");
-        return result;
-      } catch {
-        if (client) {
-          try {
-            await client.query("rollback");
-          } catch {
-            discard = true;
-          }
+
+  async function transaction<T>(work: (client: ScopedTransaction) => Promise<T>) {
+    let client: PoolClient | undefined;
+    let discard = false;
+    try {
+      client = await pool.connect();
+      await client.query("begin");
+      const target = await client.query(localTargetQuery);
+      assertLocalDatabaseTarget("runtime", target.rows[0]);
+      const result = await work(client);
+      const commit = await client.query("commit");
+      if (commit.command !== "COMMIT") throw new Error("The transaction was rolled back.");
+      return result;
+    } catch {
+      if (client) {
+        try {
+          await client.query("rollback");
+        } catch {
+          discard = true;
         }
-        throw new Error("The database operation could not be completed.");
-      } finally {
-        client?.release(discard);
       }
+      throw new Error("The database operation could not be completed.");
+    } finally {
+      client?.release(discard);
+    }
+  }
+
+  return {
+    async listCompanies(principal: CompanyPrincipal) {
+      return transaction(async (client) => {
+        const { rows } = await client.query<Company>(
+          "select id, name from sumitech.list_permitted_companies($1, $2)", [principal.id, principal.sessionId],
+        );
+        return rows;
+      });
+    },
+    async withTenantTransaction<T>(
+      principal: CompanyPrincipal, selector: string, operation: CompanyOperation,
+      work: (client: ScopedTransaction, company: Company) => Promise<T>,
+    ) {
+      if (!principal || !uuid.test(principal.id) || !uuid.test(principal.sessionId)) return null;
+      const tenantId = uuid.test(selector) ? selector : null;
+      return transaction(async (client) => {
+        const { rows } = await client.query<{ permitted: boolean }>(
+          "select sumitech.prepare_company_access($1, $2, $3, $4) as permitted",
+          [principal.id, principal.sessionId, tenantId, operation],
+        );
+        if (!rows[0]?.permitted) return null;
+        const company = await client.query<Company>("select id, name from sumitech.companies where id = $1", [tenantId]);
+        if (!company.rows[0]) throw new Error("Company scope unavailable.");
+        return work(client, company.rows[0]);
+      });
     },
     close: () => pool.end(),
   };

@@ -14,7 +14,8 @@ const day = 86_400;
 
 function createAuthRuntime(origin: string, secret: string) {
   const pool = openLocalDatabasePool("auth");
-  const locks = openLocalDatabasePool("auth", 2);
+  // A reset can arrive while code delivery and another credential request hold both clients.
+  const locks = openLocalDatabasePool("auth", 2, 15_000);
   const digest = (purpose: string, value: string) =>
     createHmac("sha256", secret).update(purpose).update("\0").update(value).digest("hex");
   const auth = betterAuth({

@@ -61,6 +61,11 @@ Require operational production backups, successfully tested recovery, critical a
 - Password reset and email verification use expiring, one-use codes. Invitation credentials are purpose-limited and digest-protected. The dedicated authentication login cannot read tenant tables or modify existing audit records. Generic responses and PostgreSQL limits address enumeration and repeated login and recovery attempts within this synthetic environment.
 - Production verification covers HTTPS cookie custody, trusted proxy configuration, external abuse controls, compromised-password screening, approved email, and privileged MFA and recovery. [Authentication foundation](M03_AUTHENTICATION_FOUNDATION.md)
 
+## M03.4 local company controls
+
+- The app authorizes each company request using a Better Auth session, the current verified account, an active company and membership, and an allowed operation. A transaction shares locks on those records through the authorized query or audited selection. Company URLs request scope and are checked independently.
+- Forced row-level security and reduced runtime grants protect tenant access. Application connections cannot assume the migration, backup, or guard roles. The authentication login has no tenant table reads. Company responses use private, noncached data. [Tenant foundation](M03_TENANT_MEMBERSHIP_FOUNDATION.md)
+
 ## Open security decisions
 
 The owner approved the local authentication foundation. Production identity and session policy, tenant enforcement, audit retention, hosting and data residency, backup and recovery objectives, and incident ownership require verification at their assigned stages.

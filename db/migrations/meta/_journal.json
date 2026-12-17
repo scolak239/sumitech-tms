@@ -5,6 +5,8 @@
     { "idx": 0, "version": "7", "when": 1797336000000, "tag": "0000_foundation", "breakpoints": true },
     { "idx": 1, "version": "7", "when": 1797336001000, "tag": "0001_backup_ledger_sequence", "breakpoints": true },
     { "idx": 2, "version": "7", "when": 1797336002000, "tag": "0002_authentication_foundation", "breakpoints": true },
-    { "idx": 3, "version": "7", "when": 1797336003000, "tag": "0003_authentication_audit_transitions", "breakpoints": true }
+    { "idx": 3, "version": "7", "when": 1797336003000, "tag": "0003_authentication_audit_transitions", "breakpoints": true },
+    { "idx": 4, "version": "7", "when": 1797336004000, "tag": "0004_company_membership", "breakpoints": true },
+    { "idx": 5, "version": "7", "when": 1797336005000, "tag": "0005_trusted_company_access", "breakpoints": true }
   ]
 }

@@ -8,25 +8,29 @@ import {
 import { actorA, actorB, spareUser, tenantA, tenantB, testMembershipId } from "../scripts/m032-fixtures.mjs";
 
 const pool = openLocalDatabasePool("runtime");
+const migration = openLocalDatabasePool("migration");
 const runtime = createRuntimeDatabase();
 const backup = openLocalDatabasePool("backup");
-after(async () => { await Promise.all([pool.end(), runtime.close(), backup.end()]); });
+after(async () => { await Promise.all([pool.end(), migration.end(), runtime.close(), backup.end()]); });
 
 async function setTenant(client, tenantId) {
   await client.query("select set_config('sumitech.tenant_id', $1, true)", [tenantId]);
 }
 
-async function withRollback(work) {
-  const client = await pool.connect();
+async function withTransaction(work, { role = "migration", commit = false } = {}) {
+  const client = await (role === "migration" ? migration : pool).connect();
   try {
     await client.query("begin");
     const target = await client.query(localTargetQuery);
-    assertLocalDatabaseTarget("runtime", target.rows[0]);
-    return await work(client);
+    assertLocalDatabaseTarget(role, target.rows[0]);
+    const result = await work(client);
+    if (commit) await client.query("commit");
+    return result;
   } finally {
     try { await client.query("rollback"); } finally { client.release(); }
   }
 }
+const withRollback = withTransaction;
 
 const byTenantMembership = "from sumitech.company_memberships where tenant_id = $1 and id = $2";
 const insertMembership = "insert into sumitech.company_memberships (tenant_id, id, user_id, state) values ($1, $2, $3, 'active')";
@@ -80,8 +84,8 @@ test("runtime connects without owner, bypass, administrative or schema-creation 
   `);
   assert.equal(policies.rowCount, 3);
   assert.ok(policies.rows.every((row) => row.relrowsecurity && row.relforcerowsecurity && row.owner === "sumitech_migrator"));
-  await assert.rejects(withRollback((client) => client.query("create table sumitech.scope_probe (id integer)")), { code: "42501" });
-  await assert.rejects(withRollback((client) => client.query("set role sumitech_migrator")), { code: "42501" });
+  await assert.rejects(withRollback((client) => client.query("create table sumitech.scope_probe (id integer)"), { role: "runtime" }), { code: "42501" });
+  await assert.rejects(withRollback((client) => client.query("set role sumitech_migrator"), { role: "runtime" }), { code: "42501" });
   await assert.rejects(pool.query("select id from sumitech.user_identities"), { code: "42501" });
 });
 
@@ -95,9 +99,13 @@ test("missing and malformed tenant context deny tenant reads and writes", async 
       await assert.rejects(client.query(insertMembership, [tenantA.id, testMembershipId, spareUser]), { code: "42501" });
     });
   }
-  await assert.rejects(runtime.withTenantTransaction({}, () => assert.fail()), /verified tenant scope is required/);
-  await assert.rejects(runtime.withTenantTransaction({ tenantId: randomUUID() }, () => assert.fail()),
-    { message: "The database operation could not be completed." });
+  assert.equal(await runtime.withTenantTransaction(null, tenantA.id, "view", () => assert.fail()), null);
+  assert.equal(await runtime.withTenantTransaction({ id: randomUUID(), sessionId: randomUUID() }, tenantA.id, "view", () => assert.fail()), null);
+  await withRollback(async (client) => {
+    await setTenant(client, tenantA.id);
+    assert.equal((await client.query("select id from sumitech.companies")).rowCount, 0);
+    await assert.rejects(client.query(insertMembership, [tenantA.id, testMembershipId, spareUser]), { code: "42501" });
+  }, { role: "runtime" });
 });
 
 test("valid tenant context confines reads, updates and deletes to that tenant", async () => {
@@ -139,10 +147,10 @@ test("tenant-aware keys allow a shared identity while rejecting cross-tenant aud
 });
 
 test("tenant context clears on the same pooled connection after commit and rollback", async () => {
-  const begin = await pool.query("select pg_backend_pid() as pid");
+  const begin = await migration.query("select pg_backend_pid() as pid");
   const initialPid = begin.rows[0].pid;
   for (const [id, end] of [[tenantA.id, "commit"], [tenantB.id, "rollback"]]) {
-    const client = await pool.connect();
+    const client = await migration.connect();
     try {
       await client.query("begin");
       await setTenant(client, id);
@@ -153,7 +161,7 @@ test("tenant context clears on the same pooled connection after commit and rollb
       await client.query("rollback");
       client.release();
     }
-    const result = await pool.query(`
+    const result = await migration.query(`
       select pg_backend_pid() as pid, sumitech.current_tenant_id() as tenant,
         (select count(*)::int from sumitech.companies) as visible_count
     `);
@@ -169,12 +177,12 @@ test("runtime and backup roles cannot rewrite or delete audit history", async ()
     await withRollback(async (client) => {
       await setTenant(client, tenantA.id);
       await assert.rejects(client.query(query), { code: "42501" });
-    });
+    }, { role: "runtime" });
     await assert.rejects(backup.query(query), { code: "42501" });
   }
   const target = await backup.query(localTargetQuery);
   assertLocalDatabaseTarget("backup", target.rows[0]);
-  assert.deepEqual((await backup.query("select id from sumitech.companies order by id")).rows.map(({ id }) => id), fixtureTenants);
+  assert.deepEqual((await backup.query("select id from sumitech.companies where id = any($1) order by id", [fixtureTenants])).rows.map(({ id }) => id), fixtureTenants);
   await assert.rejects(insertAudit(backup, tenantA.id, actorA.id), { code: "42501" });
   const sequence = "sumitech_migrations.__drizzle_migrations_id_seq";
   assert.ok((await backup.query("select last_value from sumitech_migrations.__drizzle_migrations_id_seq")).rows[0].last_value);
@@ -182,22 +190,23 @@ test("runtime and backup roles cannot rewrite or delete audit history", async ()
 });
 
 test("a critical synthetic membership change and its audit event commit or roll back together", async () => {
-  const scope = { tenantId: tenantA.id };
   const original = await backup.query("select state " + byTenantMembership, [tenantA.id, actorA.id]);
   const previous = original.rows[0].state;
   const next = previous === "active" ? "suspended" : "active";
   const change = (client, state) => client.query("update sumitech.company_memberships set state = $1 where tenant_id = $2 and id = $3",
     [state, tenantA.id, actorA.id]);
-  const committedId = await runtime.withTenantTransaction(scope, async (client) => {
+  const committedId = await withTransaction(async (client) => {
+    await setTenant(client, tenantA.id);
     assert.equal((await change(client, next)).rowCount, 1);
     return (await insertAudit(client, tenantA.id, actorA.id)).rows[0].id;
-  });
+  }, { commit: true });
 
   const rejectedId = randomUUID();
-  await assert.rejects(runtime.withTenantTransaction(scope, async (client) => {
+  await assert.rejects(withTransaction(async (client) => {
+    await setTenant(client, tenantA.id);
     assert.equal((await change(client, previous)).rowCount, 1);
     await insertAudit(client, tenantA.id, actorB.id, rejectedId);
-  }), { message: "The database operation could not be completed." });
+  }, { commit: true }), { code: "23503" });
 
   const persisted = await backup.query("select state " + byTenantMembership, [tenantA.id, actorA.id]);
   assert.equal(persisted.rows[0].state, next);
@@ -208,7 +217,8 @@ test("a critical synthetic membership change and its audit event commit or roll 
   assert.equal(events.rows[0].actor_membership_id, actorA.id);
   assert.equal(events.rows[0].event_time.toISOString(), "2026-12-15T12:00:00.000Z");
   assert.ok(events.rows[0].recorded_at instanceof Date);
-  await runtime.withTenantTransaction({ tenantId: tenantB.id }, async (client) => {
+  await withRollback(async (client) => {
+    await setTenant(client, tenantB.id);
     assert.equal((await client.query("select id from sumitech.tenant_audit_events where id = $1", [committedId])).rowCount, 0);
   });
 });

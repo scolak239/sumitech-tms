@@ -11,7 +11,7 @@ SumiTech TMS is an independent, bootstrapped commercial SaaS product for transpo
 | Development language | English |
 | Development team | Solo founder supported by AI development tools |
 | Initial infrastructure budget | EUR 0 |
-| Milestone status | M02 and M03.1 through M03.3 complete. M03.4 company membership and tenant context authorized. |
+| Milestone status | M02 and M03.1 through M03.4 complete and owner-approved. M03.5 authorization foundation is authorized. |
 
 ## Current scope
 
@@ -65,6 +65,8 @@ To preview the production build locally, stop the development server and run `np
 The local PostgreSQL environment runs separately from the web preview. Use the database foundation guide for Windows setup, the migration and seed commands, the database regression suite, and backup and recovery. [Local PostgreSQL guide](docs/M03_DATABASE_FOUNDATION.md)
 
 The local authentication preview uses an invitation and synthetic inbox. Run it on port 3061 under the documented local settings. [Authentication setup](docs/M03_AUTHENTICATION_FOUNDATION.md#local-test-process)
+
+The authenticated account includes a synthetic company directory and company selection. Use the tenant foundation guide to provision review accounts and exercise single-company, multiple-company, and denied access. [Company review setup](docs/M03_TENANT_MEMBERSHIP_FOUNDATION.md#company-selection-and-local-review)
 
 ### Windows compiler fallback
 

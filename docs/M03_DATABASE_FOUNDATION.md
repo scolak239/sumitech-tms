@@ -55,6 +55,8 @@ Run the migration, seed, and database checks from the repository root.
 
 On a new checkout with M03.3 migrations, create the dedicated authentication role first. [Authentication role setup](M03_AUTHENTICATION_FOUNDATION.md#local-test-process)
 
+On a new checkout with M03.4 migrations, bootstrap the non-login membership guard before migration too. [Membership role setup](M03_TENANT_MEMBERSHIP_FOUNDATION.md#company-selection-and-local-review)
+
 ```powershell
 npm.cmd run db:migrate
 npm.cmd run db:seed

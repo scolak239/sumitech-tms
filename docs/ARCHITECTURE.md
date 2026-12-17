@@ -101,7 +101,11 @@ Operational backups, validated recovery procedures, critical audit logging, and 
 
 The local identity module uses Better Auth for credentials, cookies, database sessions, and verification and recovery codes. The application owns the identity reference, invitation acceptance, local rate limits, account status check, and global audit. A dedicated PostgreSQL login can access the authentication schema and insert identity references during onboarding. Tenant database access remains behind the separate runtime role and row policies. [Architecture and access model](M03_AUTHENTICATION_FOUNDATION.md)
 
-The authenticated account page displays only the signed-in identity and its sessions. The synthetic M02 workspace and authenticated routes have separate data paths. Later work adds trusted company selection, authorization, and the authenticated workspace. [M03 implementation plan](M03_IMPLEMENTATION_PLAN.md)
+The authenticated account page displays the signed-in identity and its sessions and links to the M03.4 company directory. The synthetic M02 workspace and authenticated routes have separate data paths. [M03 implementation plan](M03_IMPLEMENTATION_PLAN.md)
+
+## M03.4 company authorization boundary
+
+The platform-owned identity UUID joins the Better Auth user to its independent company memberships. The server verifies the database-backed session and uses explicitly scoped company URLs. A restricted PostgreSQL transaction rechecks and locks the relevant account, session, company, and membership rows before setting the tenant context. The app runtime role projects company identity through forced row-level security. A narrowly granted non-login role owns the reviewed lookup and audit functions. [Tenant foundation](M03_TENANT_MEMBERSHIP_FOUNDATION.md)
 
 ## Proposed backend capabilities
 

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ThemeProvider } from "@/components/theme-provider";
-import { DEFAULT_DENSITY, initializeDensity } from "@/lib/density";
-import { initializeThemePreference } from "@/lib/theme";
+import { AppearanceBootstrap, ThemeProvider } from "@/components/theme-provider";
+import { DEFAULT_DENSITY } from "@/lib/density";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +13,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-density={DEFAULT_DENSITY} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: initializeThemePreference + "\n" + initializeDensity }} />
+        <AppearanceBootstrap />
       </head>
       <body className="bg-background font-sans text-foreground antialiased">
         <ThemeProvider>{children}</ThemeProvider>

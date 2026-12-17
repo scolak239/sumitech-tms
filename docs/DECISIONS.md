@@ -80,6 +80,12 @@ The owner authorized M03.1 architecture and threat-model planning. [Planning rec
 - Use a synthetic local inbox, 24-hour invitations, ten-minute codes, per-account throttling, thirty-minute idle expiry, and one-day or seven-day absolute session expiry according to Remember me. Provider activation, production delivery, and the privileged MFA rollout require their own gates. [Session and release boundaries](M03_AUTHENTICATION_FOUNDATION.md#implemented-behavior)
 - The owner approved the local Better Auth foundation, browser restart and sign-out behavior, optional email storage, and browser password-manager compatibility. The owner authorized the M03.3 synchronization and local M03.4 company membership work. [Final authentication review](M03_AUTHENTICATION_FOUNDATION.md#final-owner-review-and-sign-in-preferences)
 
+### M03.4 company context for owner review
+
+- Use the existing global UUID and app-owned company memberships, with an explicit company selector in each destination URL. Keep company membership separate from credentials and global account status.
+- Use a narrowly granted non-login function owner for the minimal company directory and operation check. The runtime verifies membership inside its transaction and receives only the necessary company fields. Keep forced RLS and retain historical membership rows after removal.
+- Use a deferred last-owner check with serialized eligibility writes. Preserve separate audit attribution for local provisioning, successful authenticated selection, and neutral denial. Detailed grants and ownership workflows remain assigned to later milestones. [Company context and ownership](M03_TENANT_MEMBERSHIP_FOUNDATION.md)
+
 ## Accepted provisional engineering targets on December 7, 2026
 
 | ID | Target | Validation required |

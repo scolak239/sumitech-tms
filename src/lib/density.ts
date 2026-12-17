@@ -16,11 +16,17 @@ export function getDensity(): Density {
   return normalizeDensity(document.documentElement.dataset.density);
 }
 
-export const initializeDensity = `try {
-  if (localStorage.getItem(${JSON.stringify(DENSITY_STORAGE_KEY)}) === "compact") {
-    document.documentElement.dataset.density = "compact";
+export function restoreDensityPreference(storageKey: string) {
+  try {
+    if (localStorage.getItem(storageKey) === "compact") {
+      document.documentElement.dataset.density = "compact";
+    }
+  } catch {
+    // The document starts with comfortable density.
   }
-} catch {}`;
+}
+
+export const initializeDensity = `(${restoreDensityPreference.toString()})(${JSON.stringify(DENSITY_STORAGE_KEY)});`;
 
 export function setDensity(density: Density) {
   document.documentElement.dataset.density = density;

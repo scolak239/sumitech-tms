@@ -65,3 +65,7 @@ Critical design risks can defeat isolation or integrity of sensitive operations.
 ## M03.3 implementation evidence
 
 The local authentication foundation supplies evidence for the session, credential, CSRF, audit, and tenant trust boundaries in T05, T06, and T09. It validates sessions against current state, limits credentials and recovery requests in PostgreSQL, requires the configured Origin for browser mutations, keeps the local inbox off the web, and grants the authentication login no tenant table reads. Hosted ingress, approved email, privileged MFA, monitoring, and cross-company authorization retain their release gates. [Authentication verification](M03_AUTHENTICATION_FOUNDATION.md)
+
+## M03.4 implementation evidence
+
+The local company foundation exercises tenant boundary B3, stale session and membership threats, cross-tab selectors, pool reuse, authorization denials, and concurrent ownership changes. An authorized transaction holds relevant row locks through its read or audited selection. Revocation then takes effect for later requests. Runtime cannot write tenant tables or read authentication sessions. Explicit scope and audit attribution prevent a denied request from confirming the identity of a foreign company. [Tenant threat verification](M03_TENANT_MEMBERSHIP_FOUNDATION.md)
